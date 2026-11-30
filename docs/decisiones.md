@@ -1116,6 +1116,16 @@ Mide cuántos títulos recomendados quedan sin tarjeta por el tope de 3 (propues
 
 Archivos: `backend/chatbot/orquestador.py`, `backend/chatbot/tests_marcadores.py`, `backend/chatbot/README.md`
 
+### 30/11/2026 — Chatbot: Ollama frío ya no deja al turno sin búsquedas
+
+En el set dorado del 25/11/2026, dos turnos respondieron «no pude buscar»: Ollama tenía el modelo descargado, `buscar_semantico` esperó la carga (12 a 15 s) y el plazo cortó la tanda de tools. Se perdió también `descubrir`, que ya había traído 10 títulos.
+
+- **Se conserva lo que terminó.** `_correr_tools` anota cada tool apenas termina en una lista compartida con `_buscar`. Si el plazo corta, el modelo recibe esas con su resultado y las que faltan como `tool_failed`.
+- **Espera corta con el modelo frío (Gonza).** `PRESUPUESTO_CARGA` baja de 20 a 5 s. Si no cargó, la búsqueda semántica falla, el bot responde con las otras tools y `_vector_de` vuelve a pedir la carga en el worker (`calentar_modelo`). Descartados: no esperar nada (el primer mensaje nunca usaría la búsqueda semántica) y dejar la espera larga.
+- **`chatear` calienta Ollama** antes del primer mensaje, como hace el panel al abrirse (`PrepararChatView`), para medir el chat y no la carga.
+
+Archivos: `backend/chatbot/orquestador.py`, `backend/catalogo/services/embeddings.py`, `backend/catalogo/services/semantica.py`, `backend/chatbot/management/commands/chatear.py`, `backend/chatbot/tests_plazo.py`, `backend/catalogo/tests_plazo.py`, `backend/chatbot/tests_chatear_golden.py`, `backend/chatbot/tests_orquestador.py`
+
 ### 14/12/2026 — Chatbot: piso de nota 6, géneros de series por keyword y sin marcado de tools
 
 Pasada sobre los hallazgos de la medición del piso de nota (38 consultas por piso, de punta a punta con DeepSeek, y 44 búsquedas sueltas).

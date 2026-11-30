@@ -12,6 +12,10 @@ argumentos, y cuánto tardó el primer texto y el turno completo. Si la pregunta
 `verifica`, además chequea sola las tools y las tarjetas. No guarda nada.
 Para comparar con thinking, se corre de nuevo con `LLM_THINKING=true`.
 
+Antes del primer mensaje carga el modelo de Ollama, como hace el panel al abrirse
+(`PrepararChatView`): si no, la primera búsqueda semántica lo encuentra frío y mide
+la carga en vez del chat.
+
 Es síncrono, como todo comando de Django: `async_to_sync` corre `responder()`, que
 es async, y espera a que termine.
 """
@@ -29,6 +33,7 @@ from django.db import transaction
 from django.utils import timezone
 
 from catalogo.presupuesto import contar_llamadas
+from catalogo.services.embeddings import EmbeddingProviderError, generar_vector
 from chatbot.eventos import ErrorDelTurno, Estado, Resultado, Texto
 from chatbot.llm import Vuelta, crear_proveedor
 from chatbot.marcadores import TOPE_TARJETAS
@@ -293,6 +298,7 @@ class Command(BaseCommand):
         if chat is None:
             raise CommandError("Ese usuario no existe o no tiene chat.")
 
+        self._calentar_ollama()
         if opciones["golden"]:
             self._golden(chat, opciones["golden"])
             return
@@ -305,6 +311,23 @@ class Command(BaseCommand):
                 self._turno(chat, texto, opciones)
         except EOFError:
             pass
+
+    def _calentar_ollama(self):
+        """Carga el modelo de embeddings y espera. Si Ollama no responde, sigue igual.
+
+        El panel lo pide en segundo plano al abrirse (`pedir_carga_del_modelo`, en el
+        worker de Celery). Acá se hace directo porque el comando puede correr sin
+        worker, y se espera a que termine para que el primer turno sea como los demás.
+        """
+        inicio = time.perf_counter()
+        try:
+            generar_vector("calentar", timeout=60, reintentos=0)
+        except EmbeddingProviderError:
+            self.stderr.write(
+                "[Ollama no respondió: la búsqueda semántica va a fallar]"
+            )
+            return
+        self.stdout.write(f"[Ollama listo en {time.perf_counter() - inicio:.1f} s]")
 
     def _turno(self, chat, texto, opciones):
         """Corre un turno. Solo con `--guardar` lo guarda, como lo hace la vista.

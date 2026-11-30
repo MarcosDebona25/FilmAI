@@ -23,9 +23,12 @@ _DIMENSIONES = 1024
 # `generar_vector`, porque nadie lo espera y un fallo pasajero se puede reintentar.
 PRESUPUESTO_CHAT = {"timeout": 3, "reintentos": 0}
 # Con el modelo sin cargar: la carga midió entre 2 y 24 s según la memoria libre.
-# Cortar antes es peor que esperar, porque Ollama abandona la carga. Deja lugar
-# dentro de los 25 s del turno para el resto de la respuesta.
-PRESUPUESTO_CARGA = {"timeout": 20, "reintentos": 0}
+# Se espera poco a propósito (Gonza, 30/11/2026): esperar toda la carga dejaba sin
+# tiempo a las demás tools del turno, y el bot respondía «no pude buscar». Si no
+# carga a tiempo, la búsqueda falla y el bot contesta con lo demás. Ollama abandona
+# la carga al cortar, así que `semantica._vector_de` la vuelve a pedir en el worker
+# (`calentar_modelo`), para el mensaje siguiente.
+PRESUPUESTO_CARGA = {"timeout": 5, "reintentos": 0}
 # Solo para saber si el modelo está cargado: si esto no responde, Ollama está caído.
 _TIMEOUT_ESTADO = 1
 
