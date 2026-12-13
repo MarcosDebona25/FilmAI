@@ -834,7 +834,7 @@
       "file_type": "code",
       "norm_label": "rellenotmdbtests",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L321"
+      "source_location": "L325"
     },
     {
       "id": "frontend_app_profile_page_campo",
@@ -4643,7 +4643,7 @@
       "file_type": "code",
       "norm_label": "serviciofalso",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L306"
+      "source_location": "L310"
     },
     {
       "id": "backend_listas_tests_sugerencias_sugerenciasdevistastests",
@@ -4695,7 +4695,7 @@
       "file_type": "code",
       "norm_label": "paginatests",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L833"
+      "source_location": "L837"
     },
     {
       "id": "agents_skills_security_audit_validate_findings_jsonstructureerror",
@@ -5449,7 +5449,7 @@
       "file_type": "code",
       "norm_label": "materializarmostradastests",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L958"
+      "source_location": "L962"
     },
     {
       "id": "backend_catalogo_tests_similares_mezclaconpesostests",
@@ -5462,7 +5462,7 @@
       "file_type": "code",
       "norm_label": "mezclaconpesostests",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L550"
+      "source_location": "L554"
     },
     {
       "id": "backend_catalogo_tests_similares_presupuestodelrellenotests",
@@ -5475,7 +5475,7 @@
       "file_type": "code",
       "norm_label": "presupuestodelrellenotests",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L464"
+      "source_location": "L468"
     },
     {
       "id": "backend_usuarios_test_seed_real_serviciofalso",
@@ -5735,7 +5735,7 @@
       "file_type": "code",
       "norm_label": "armarpooltests",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L590"
+      "source_location": "L594"
     },
     {
       "id": "backend_catalogo_tests_similares_candidatostests",
@@ -17038,7 +17038,7 @@
       "file_type": "code",
       "norm_label": "item_tmdb()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L279"
+      "source_location": "L283"
     },
     {
       "id": "backend_catalogo_tests_similares_rellenotmdbtests_rellenar",
@@ -17050,7 +17050,7 @@
       "file_type": "code",
       "norm_label": ".rellenar()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L324"
+      "source_location": "L328"
     },
     {
       "id": "backend_catalogo_tests_similares_rellenotmdbtests_test_arma_tarjetas_con_la_forma_de_un_item_de_lista",
@@ -17062,7 +17062,7 @@
       "file_type": "code",
       "norm_label": ".test_arma_tarjetas_con_la_forma_de_un_item_de_lista()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L328"
+      "source_location": "L332"
     },
     {
       "id": "backend_catalogo_tests_similares_rellenotmdbtests_test_descarta_adulto_pocos_votos_y_sin_poster",
@@ -17074,7 +17074,7 @@
       "file_type": "code",
       "norm_label": ".test_descarta_adulto_pocos_votos_y_sin_poster()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L397"
+      "source_location": "L401"
     },
     {
       "id": "backend_catalogo_tests_similares_rellenotmdbtests_test_descarta_las_semillas_lo_excluido_y_los_repetidos",
@@ -17086,7 +17086,7 @@
       "file_type": "code",
       "norm_label": ".test_descarta_las_semillas_lo_excluido_y_los_repetidos()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L412"
+      "source_location": "L416"
     },
     {
       "id": "backend_catalogo_tests_similares_rellenotmdbtests_test_el_mismo_id_en_pelicula_y_en_serie_son_dos_titulos",
@@ -17098,7 +17098,7 @@
       "file_type": "code",
       "norm_label": ".test_el_mismo_id_en_pelicula_y_en_serie_son_dos_titulos()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L426"
+      "source_location": "L430"
     },
     {
       "id": "backend_catalogo_tests_similares_rellenotmdbtests_test_intercala_una_de_cada_semilla",
@@ -17110,7 +17110,7 @@
       "file_type": "code",
       "norm_label": ".test_intercala_una_de_cada_semilla()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L375"
+      "source_location": "L379"
     },
     {
       "id": "backend_catalogo_tests_similares_rellenotmdbtests_test_marca_el_titulo_que_quedo_en_ingles",
@@ -17122,7 +17122,7 @@
       "file_type": "code",
       "norm_label": ".test_marca_el_titulo_que_quedo_en_ingles()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L360"
+      "source_location": "L364"
     },
     {
       "id": "backend_catalogo_tests_similares_rellenotmdbtests_test_si_tmdb_falla_devuelve_lo_que_tenia_y_avisa_que_quedo_incompleto",
@@ -17134,7 +17134,7 @@
       "file_type": "code",
       "norm_label": ".test_si_tmdb_falla_devuelve_lo_que_tenia_y_avisa_que_quedo_incompleto()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L433"
+      "source_location": "L437"
     },
     {
       "id": "backend_catalogo_tests_similares_rellenotmdbtests_test_sin_semillas_no_llama_a_tmdb",
@@ -17146,7 +17146,7 @@
       "file_type": "code",
       "norm_label": ".test_sin_semillas_no_llama_a_tmdb()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L458"
+      "source_location": "L462"
     },
     {
       "id": "backend_catalogo_tests_similares_rellenotmdbtests_test_una_semilla_que_tmdb_no_conoce_se_saltea",
@@ -17158,7 +17158,7 @@
       "file_type": "code",
       "norm_label": ".test_una_semilla_que_tmdb_no_conoce_se_saltea()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L447"
+      "source_location": "L451"
     },
     {
       "id": "backend_catalogo_tests_similares_rellenotmdbtests_test_una_serie_usa_name_y_first_air_date",
@@ -17170,7 +17170,7 @@
       "file_type": "code",
       "norm_label": ".test_una_serie_usa_name_y_first_air_date()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L350"
+      "source_location": "L354"
     },
     {
       "id": "backend_catalogo_tests_similares_rellenotmdbtests_test_usa_como_mucho_tres_semillas",
@@ -17182,7 +17182,7 @@
       "file_type": "code",
       "norm_label": ".test_usa_como_mucho_tres_semillas()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L368"
+      "source_location": "L372"
     },
     {
       "id": "backend_catalogo_tests_similares_serie_tmdb",
@@ -17194,7 +17194,7 @@
       "file_type": "code",
       "norm_label": "serie_tmdb()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L293"
+      "source_location": "L297"
     },
     {
       "id": "frontend_app_error_errorpage",
@@ -36178,7 +36178,7 @@
       "file_type": "code",
       "norm_label": ".get_recommendations()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L313"
+      "source_location": "L317"
     },
     {
       "id": "backend_catalogo_tests_similares_serviciofalso_init",
@@ -36190,7 +36190,7 @@
       "file_type": "code",
       "norm_label": ".__init__()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L309"
+      "source_location": "L313"
     },
     {
       "id": "backend_listas_tests_sugerencias_basesugerencias_setup",
@@ -36334,7 +36334,7 @@
       "file_type": "code",
       "norm_label": ".pool()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L836"
+      "source_location": "L840"
     },
     {
       "id": "backend_catalogo_tests_similares_paginatests_test_corta_de_a_diez_y_respeta_el_orden_del_pool",
@@ -36346,7 +36346,7 @@
       "file_type": "code",
       "norm_label": ".test_corta_de_a_diez_y_respeta_el_orden_del_pool()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L878"
+      "source_location": "L882"
     },
     {
       "id": "backend_catalogo_tests_similares_paginatests_test_el_tamano_de_la_pagina_se_puede_pedir",
@@ -36358,7 +36358,7 @@
       "file_type": "code",
       "norm_label": ".test_el_tamano_de_la_pagina_se_puede_pedir()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L894"
+      "source_location": "L898"
     },
     {
       "id": "backend_catalogo_tests_similares_paginatests_test_las_tarjetas_de_tmdb_van_como_llegaron_y_tambien_se_excluyen",
@@ -36370,7 +36370,7 @@
       "file_type": "code",
       "norm_label": ".test_las_tarjetas_de_tmdb_van_como_llegaron_y_tambien_se_excluyen()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L912"
+      "source_location": "L916"
     },
     {
       "id": "backend_catalogo_tests_similares_paginatests_test_localiza_el_titulo_y_marca_lo_que_quedo_en_ingles",
@@ -36382,7 +36382,7 @@
       "file_type": "code",
       "norm_label": ".test_localiza_el_titulo_y_marca_lo_que_quedo_en_ingles()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L930"
+      "source_location": "L934"
     },
     {
       "id": "backend_catalogo_tests_similares_paginatests_test_no_hace_una_consulta_por_tarjeta",
@@ -36394,7 +36394,7 @@
       "file_type": "code",
       "norm_label": ".test_no_hace_una_consulta_por_tarjeta()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L944"
+      "source_location": "L948"
     },
     {
       "id": "backend_catalogo_tests_similares_paginatests_test_pasada_la_ultima_pagina_no_hay_resultados",
@@ -36406,7 +36406,7 @@
       "file_type": "code",
       "norm_label": ".test_pasada_la_ultima_pagina_no_hay_resultados()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L891"
+      "source_location": "L895"
     },
     {
       "id": "backend_catalogo_tests_similares_paginatests_test_saca_lo_excluido_antes_de_cortar",
@@ -36418,7 +36418,7 @@
       "file_type": "code",
       "norm_label": ".test_saca_lo_excluido_antes_de_cortar()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L897"
+      "source_location": "L901"
     },
     {
       "id": "backend_catalogo_tests_similares_paginatests_test_una_produccion_borrada_despues_de_armar_el_pool_se_saltea",
@@ -36430,7 +36430,7 @@
       "file_type": "code",
       "norm_label": ".test_una_produccion_borrada_despues_de_armar_el_pool_se_saltea()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L951"
+      "source_location": "L955"
     },
     {
       "id": "backend_catalogo_tests_similares_paginatests_test_una_tarjeta_local_tiene_la_forma_de_un_item_de_lista",
@@ -36442,7 +36442,7 @@
       "file_type": "code",
       "norm_label": ".test_una_tarjeta_local_tiene_la_forma_de_un_item_de_lista()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L859"
+      "source_location": "L863"
     },
     {
       "id": "agents_skills_security_audit_validate_findings_canonicalkey",
@@ -40762,7 +40762,7 @@
       "file_type": "code",
       "norm_label": ".test_encola_solo_las_tarjetas_de_tmdb()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L967"
+      "source_location": "L971"
     },
     {
       "id": "backend_catalogo_tests_similares_materializarmostradastests_test_si_no_se_puede_encolar_la_respuesta_sigue",
@@ -40774,7 +40774,7 @@
       "file_type": "code",
       "norm_label": ".test_si_no_se_puede_encolar_la_respuesta_sigue()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L982"
+      "source_location": "L986"
     },
     {
       "id": "backend_catalogo_tests_similares_materializarmostradastests_test_sin_tarjetas_de_tmdb_no_encola_nada",
@@ -40786,7 +40786,7 @@
       "file_type": "code",
       "norm_label": ".test_sin_tarjetas_de_tmdb_no_encola_nada()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L973"
+      "source_location": "L977"
     },
     {
       "id": "backend_catalogo_tests_similares_mezclaconpesostests_test_la_misma_semilla_da_el_mismo_orden",
@@ -40798,7 +40798,7 @@
       "file_type": "code",
       "norm_label": ".test_la_misma_semilla_da_el_mismo_orden()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L553"
+      "source_location": "L557"
     },
     {
       "id": "backend_catalogo_tests_similares_mezclaconpesostests_test_la_primera_pagina_trae_sobre_todo_a_los_mas_cercanos",
@@ -40810,7 +40810,7 @@
       "file_type": "code",
       "norm_label": ".test_la_primera_pagina_trae_sobre_todo_a_los_mas_cercanos()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L571"
+      "source_location": "L575"
     },
     {
       "id": "backend_catalogo_tests_similares_mezclaconpesostests_test_no_es_el_orden_exacto_por_distancia",
@@ -40822,7 +40822,7 @@
       "file_type": "code",
       "norm_label": ".test_no_es_el_orden_exacto_por_distancia()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L584"
+      "source_location": "L588"
     },
     {
       "id": "backend_catalogo_tests_similares_mezclaconpesostests_test_otra_semilla_da_otro_orden_con_los_mismos_elementos",
@@ -40834,7 +40834,7 @@
       "file_type": "code",
       "norm_label": ".test_otra_semilla_da_otro_orden_con_los_mismos_elementos()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L561"
+      "source_location": "L565"
     },
     {
       "id": "backend_catalogo_tests_similares_nombre_vectordelnombretests_responder",
@@ -40858,7 +40858,7 @@
       "file_type": "code",
       "norm_label": ".servicio()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L471"
+      "source_location": "L475"
     },
     {
       "id": "backend_catalogo_tests_similares_presupuestodelrellenotests_test_el_tope_del_relleno_no_le_quita_presupuesto_al_resto_del_pedido",
@@ -40870,7 +40870,7 @@
       "file_type": "code",
       "norm_label": ".test_el_tope_del_relleno_no_le_quita_presupuesto_al_resto_del_pedido()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L532"
+      "source_location": "L536"
     },
     {
       "id": "backend_catalogo_tests_similares_presupuestodelrellenotests_test_los_reintentos_tambien_cuentan_y_nunca_pasan_de_seis",
@@ -40882,7 +40882,7 @@
       "file_type": "code",
       "norm_label": ".test_los_reintentos_tambien_cuentan_y_nunca_pasan_de_seis()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L509"
+      "source_location": "L513"
     },
     {
       "id": "backend_catalogo_tests_similares_presupuestodelrellenotests_test_tres_semillas_con_respaldo_en_ingles_son_seis_llamadas",
@@ -40894,7 +40894,7 @@
       "file_type": "code",
       "norm_label": ".test_tres_semillas_con_respaldo_en_ingles_son_seis_llamadas()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L489"
+      "source_location": "L493"
     },
     {
       "id": "backend_chatbot_tests_orquestador_presupuestodetmdbtests_llamar_a_tmdb",
@@ -42802,7 +42802,7 @@
       "file_type": "code",
       "norm_label": ".armar()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L593"
+      "source_location": "L597"
     },
     {
       "id": "backend_catalogo_tests_similares_armarpooltests_sin_mezclar",
@@ -42814,7 +42814,7 @@
       "file_type": "code",
       "norm_label": ".sin_mezclar()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L601"
+      "source_location": "L605"
     },
     {
       "id": "backend_catalogo_tests_similares_armarpooltests_test_con_menos_de_veinte_cercanos_tmdb_completa_en_el_medio",
@@ -42826,7 +42826,7 @@
       "file_type": "code",
       "norm_label": ".test_con_menos_de_veinte_cercanos_tmdb_completa_en_el_medio()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L625"
+      "source_location": "L629"
     },
     {
       "id": "backend_catalogo_tests_similares_armarpooltests_test_con_veinte_cercanos_no_se_llama_a_tmdb",
@@ -42838,7 +42838,7 @@
       "file_type": "code",
       "norm_label": ".test_con_veinte_cercanos_no_se_llama_a_tmdb()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L614"
+      "source_location": "L618"
     },
     {
       "id": "backend_catalogo_tests_similares_armarpooltests_test_el_nombre_inclina_el_vector_y_queda_anotado",
@@ -42850,7 +42850,7 @@
       "file_type": "code",
       "norm_label": ".test_el_nombre_inclina_el_vector_y_queda_anotado()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L796"
+      "source_location": "L800"
     },
     {
       "id": "backend_catalogo_tests_similares_armarpooltests_test_el_orden_depende_solo_de_la_semilla_de_azar",
@@ -42862,7 +42862,7 @@
       "file_type": "code",
       "norm_label": ".test_el_orden_depende_solo_de_la_semilla_de_azar()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L679"
+      "source_location": "L683"
     },
     {
       "id": "backend_catalogo_tests_similares_armarpooltests_test_el_pool_se_puede_guardar_como_json",
@@ -42874,7 +42874,7 @@
       "file_type": "code",
       "norm_label": ".test_el_pool_se_puede_guardar_como_json()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L822"
+      "source_location": "L826"
     },
     {
       "id": "backend_catalogo_tests_similares_armarpooltests_test_el_pool_tiene_sesenta_como_mucho",
@@ -42886,7 +42886,7 @@
       "file_type": "code",
       "norm_label": ".test_el_pool_tiene_sesenta_como_mucho()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L672"
+      "source_location": "L676"
     },
     {
       "id": "backend_catalogo_tests_similares_armarpooltests_test_el_umbral_de_cercania_es_el_del_diseno",
@@ -42898,7 +42898,7 @@
       "file_type": "code",
       "norm_label": ".test_el_umbral_de_cercania_es_el_del_diseno()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L610"
+      "source_location": "L614"
     },
     {
       "id": "backend_catalogo_tests_similares_armarpooltests_test_estricto_da_el_mismo_orden_con_cualquier_semilla_de_azar",
@@ -42910,7 +42910,7 @@
       "file_type": "code",
       "norm_label": ".test_estricto_da_el_mismo_orden_con_cualquier_semilla_de_azar()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L722"
+      "source_location": "L726"
     },
     {
       "id": "backend_catalogo_tests_similares_armarpooltests_test_estricto_no_mezcla_y_ordena_por_distancia_exacta",
@@ -42922,7 +42922,7 @@
       "file_type": "code",
       "norm_label": ".test_estricto_no_mezcla_y_ordena_por_distancia_exacta()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L691"
+      "source_location": "L695"
     },
     {
       "id": "backend_catalogo_tests_similares_armarpooltests_test_filtra_los_candidatos_por_tipo",
@@ -42934,7 +42934,7 @@
       "file_type": "code",
       "norm_label": ".test_filtra_los_candidatos_por_tipo()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L785"
+      "source_location": "L789"
     },
     {
       "id": "backend_catalogo_tests_similares_armarpooltests_test_si_tmdb_falla_queda_lo_local_y_el_pool_incompleto",
@@ -42946,7 +42946,7 @@
       "file_type": "code",
       "norm_label": ".test_si_tmdb_falla_queda_lo_local_y_el_pool_incompleto()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L776"
+      "source_location": "L780"
     },
     {
       "id": "backend_catalogo_tests_similares_armarpooltests_test_sin_estricto_sigue_mezclando",
@@ -42958,7 +42958,7 @@
       "file_type": "code",
       "norm_label": ".test_sin_estricto_sigue_mezclando()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L732"
+      "source_location": "L736"
     },
     {
       "id": "backend_catalogo_tests_similares_armarpooltests_test_sin_ninguna_semilla_con_vector_el_pool_es_solo_de_tmdb",
@@ -42970,7 +42970,7 @@
       "file_type": "code",
       "norm_label": ".test_sin_ninguna_semilla_con_vector_el_pool_es_solo_de_tmdb()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L757"
+      "source_location": "L761"
     },
     {
       "id": "backend_catalogo_tests_similares_armarpooltests_test_tmdb_no_repite_lo_que_ya_vino_del_catalogo_ni_las_semillas",
@@ -42982,7 +42982,7 @@
       "file_type": "code",
       "norm_label": ".test_tmdb_no_repite_lo_que_ya_vino_del_catalogo_ni_las_semillas()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L648"
+      "source_location": "L652"
     },
     {
       "id": "backend_catalogo_tests_similares_armarpooltests_test_un_nombre_que_no_se_pudo_embeber_deja_el_pool_incompleto",
@@ -42994,7 +42994,7 @@
       "file_type": "code",
       "norm_label": ".test_un_nombre_que_no_se_pudo_embeber_deja_el_pool_incompleto()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L812"
+      "source_location": "L816"
     },
     {
       "id": "backend_catalogo_tests_similares_armarpooltests_test_un_titulo_que_no_esta_en_el_catalogo_se_arma_solo_con_tmdb",
@@ -43006,7 +43006,7 @@
       "file_type": "code",
       "norm_label": ".test_un_titulo_que_no_esta_en_el_catalogo_se_arma_solo_con_tmdb()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L766"
+      "source_location": "L770"
     },
     {
       "id": "backend_catalogo_tests_similares_armarpooltests_test_una_semilla_sin_vector_deja_el_pool_incompleto",
@@ -43018,7 +43018,7 @@
       "file_type": "code",
       "norm_label": ".test_una_semilla_sin_vector_deja_el_pool_incompleto()",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L744"
+      "source_location": "L748"
     },
     {
       "id": "backend_catalogo_tests_similares_basesimilares_produccion",
@@ -76771,7 +76771,7 @@
       "source_location": "L405"
     },
     {
-      "id": "backend_catalogo_tests_similares_rationale_280",
+      "id": "backend_catalogo_tests_similares_rationale_284",
       "label": "Una pel\u00edcula de `/recommendations` con lo que el motor lee.",
       "_origin": "ast",
       "community": 110,
@@ -76779,10 +76779,10 @@
       "file_type": "rationale",
       "norm_label": "una pelicula de `/recommendations` con lo que el motor lee.",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L280"
+      "source_location": "L284"
     },
     {
-      "id": "backend_catalogo_tests_similares_rationale_294",
+      "id": "backend_catalogo_tests_similares_rationale_298",
       "label": "Una serie: TMDB usa `name` y `first_air_date` en vez de `title` y\u2026",
       "_origin": "ast",
       "community": 110,
@@ -76790,10 +76790,10 @@
       "file_type": "rationale",
       "norm_label": "una serie: tmdb usa `name` y `first_air_date` en vez de `title` y...",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L294"
+      "source_location": "L298"
     },
     {
-      "id": "backend_catalogo_tests_similares_rationale_322",
+      "id": "backend_catalogo_tests_similares_rationale_326",
       "label": "Lo que completa TMDB `/recommendations` cuando hay pocos vecinos locales.",
       "_origin": "ast",
       "community": 110,
@@ -76801,7 +76801,7 @@
       "file_type": "rationale",
       "norm_label": "lo que completa tmdb `/recommendations` cuando hay pocos vecinos locales.",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L322"
+      "source_location": "L326"
     },
     {
       "id": "openspec_specs_admin_api_docs_spec",
@@ -87228,7 +87228,7 @@
       "source_location": "L219"
     },
     {
-      "id": "backend_catalogo_tests_similares_rationale_307",
+      "id": "backend_catalogo_tests_similares_rationale_311",
       "label": "Hace de `TMDBClientCache`: responde lo que se le carg\u00f3 y anota qu\u00e9 se pidi\u00f3.",
       "_origin": "ast",
       "community": 266,
@@ -87236,7 +87236,7 @@
       "file_type": "rationale",
       "norm_label": "hace de `tmdbclientcache`: responde lo que se le cargo y anota que se pidio.",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L307"
+      "source_location": "L311"
     },
     {
       "id": "backend_listas_tests_sugerencias_rationale_392",
@@ -87316,7 +87316,7 @@
       "source_location": "L65"
     },
     {
-      "id": "backend_catalogo_tests_similares_rationale_834",
+      "id": "backend_catalogo_tests_similares_rationale_838",
       "label": "Cada p\u00e1gina es un corte del pool, sin lo que el usuario ya vio.",
       "_origin": "ast",
       "community": 267,
@@ -87324,7 +87324,7 @@
       "file_type": "rationale",
       "norm_label": "cada pagina es un corte del pool, sin lo que el usuario ya vio.",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L834"
+      "source_location": "L838"
     },
     {
       "id": "agents_skills_security_audit_validate_findings",
@@ -89753,7 +89753,7 @@
       "source_location": "L1"
     },
     {
-      "id": "backend_catalogo_tests_similares_rationale_465",
+      "id": "backend_catalogo_tests_similares_rationale_469",
       "label": "El relleno no puede costar m\u00e1s de 6 llamadas a TMDB por pedido. Ac\u00e1 el cliente\u2026",
       "_origin": "ast",
       "community": 292,
@@ -89761,10 +89761,10 @@
       "file_type": "rationale",
       "norm_label": "el relleno no puede costar mas de 6 llamadas a tmdb por pedido. aca el cliente...",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L465"
+      "source_location": "L469"
     },
     {
-      "id": "backend_catalogo_tests_similares_rationale_551",
+      "id": "backend_catalogo_tests_similares_rationale_555",
       "label": "La mezcla del pool: al azar, pero favoreciendo a los m\u00e1s cercanos.",
       "_origin": "ast",
       "community": 292,
@@ -89772,10 +89772,10 @@
       "file_type": "rationale",
       "norm_label": "la mezcla del pool: al azar, pero favoreciendo a los mas cercanos.",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L551"
+      "source_location": "L555"
     },
     {
-      "id": "backend_catalogo_tests_similares_rationale_959",
+      "id": "backend_catalogo_tests_similares_rationale_963",
       "label": "Lo que TMDB aport\u00f3 y se mostr\u00f3 entra al cat\u00e1logo, para la pr\u00f3xima vez.",
       "_origin": "ast",
       "community": 292,
@@ -89783,7 +89783,7 @@
       "file_type": "rationale",
       "norm_label": "lo que tmdb aporto y se mostro entra al catalogo, para la proxima vez.",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L959"
+      "source_location": "L963"
     },
     {
       "id": "backend_usuarios_test_seed_real_rationale_19",
@@ -90448,7 +90448,7 @@
       "source_location": "L242"
     },
     {
-      "id": "backend_catalogo_tests_similares_rationale_591",
+      "id": "backend_catalogo_tests_similares_rationale_595",
       "label": "De las semillas al pool: locales cercanos, relleno de TMDB y locales lejanos.",
       "_origin": "ast",
       "community": 30,
@@ -90456,7 +90456,7 @@
       "file_type": "rationale",
       "norm_label": "de las semillas al pool: locales cercanos, relleno de tmdb y locales lejanos.",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L591"
+      "source_location": "L595"
     },
     {
       "id": "backend_catalogo_tests_similares_rationale_60",
@@ -90470,7 +90470,7 @@
       "source_location": "L60"
     },
     {
-      "id": "backend_catalogo_tests_similares_rationale_602",
+      "id": "backend_catalogo_tests_similares_rationale_606",
       "label": "Deja el pool en el orden en que se arm\u00f3, para poder mirarlo.",
       "_origin": "ast",
       "community": 30,
@@ -90478,7 +90478,7 @@
       "file_type": "rationale",
       "norm_label": "deja el pool en el orden en que se armo, para poder mirarlo.",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L602"
+      "source_location": "L606"
     },
     {
       "id": "openspec_specs_navbar_search_spec",
@@ -158433,7 +158433,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L594",
+      "source_location": "L598",
       "weight": 1.0
     },
     {
@@ -158445,7 +158445,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L597",
+      "source_location": "L601",
       "weight": 1.0
     },
     {
@@ -158457,7 +158457,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L603",
+      "source_location": "L607",
       "weight": 1.0
     },
     {
@@ -158469,36 +158469,12 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L626",
+      "source_location": "L630",
       "weight": 1.0
     },
     {
       "source": "backend_catalogo_tests_similares_armarpooltests_test_con_menos_de_veinte_cercanos_tmdb_completa_en_el_medio",
       "target": "backend_catalogo_tests_similares_basesimilares_produccion",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L627",
-      "weight": 1.0
-    },
-    {
-      "source": "backend_catalogo_tests_similares_armarpooltests_test_con_menos_de_veinte_cercanos_tmdb_completa_en_el_medio",
-      "target": "backend_catalogo_tests_similares_vector_a",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L627",
-      "weight": 1.0
-    },
-    {
-      "source": "backend_catalogo_tests_similares_armarpooltests_test_con_menos_de_veinte_cercanos_tmdb_completa_en_el_medio",
-      "target": "backend_catalogo_tests_similares_armarpooltests_armar",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -158510,6 +158486,30 @@
     },
     {
       "source": "backend_catalogo_tests_similares_armarpooltests_test_con_menos_de_veinte_cercanos_tmdb_completa_en_el_medio",
+      "target": "backend_catalogo_tests_similares_vector_a",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/catalogo/tests_similares.py",
+      "source_location": "L631",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_catalogo_tests_similares_armarpooltests_test_con_menos_de_veinte_cercanos_tmdb_completa_en_el_medio",
+      "target": "backend_catalogo_tests_similares_armarpooltests_armar",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/catalogo/tests_similares.py",
+      "source_location": "L635",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_catalogo_tests_similares_armarpooltests_test_con_menos_de_veinte_cercanos_tmdb_completa_en_el_medio",
       "target": "backend_catalogo_tests_similares_item_tmdb",
       "relation": "calls",
       "_origin": "ast",
@@ -158517,7 +158517,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L632",
+      "source_location": "L636",
       "weight": 1.0
     },
     {
@@ -158529,7 +158529,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L615",
+      "source_location": "L619",
       "weight": 1.0
     },
     {
@@ -158541,7 +158541,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L615",
+      "source_location": "L619",
       "weight": 1.0
     },
     {
@@ -158553,7 +158553,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L619",
+      "source_location": "L623",
       "weight": 1.0
     },
     {
@@ -158565,36 +158565,12 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L797",
+      "source_location": "L801",
       "weight": 1.0
     },
     {
       "source": "backend_catalogo_tests_similares_armarpooltests_test_el_nombre_inclina_el_vector_y_queda_anotado",
       "target": "backend_catalogo_tests_similares_basesimilares_produccion",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L798",
-      "weight": 1.0
-    },
-    {
-      "source": "backend_catalogo_tests_similares_armarpooltests_test_el_nombre_inclina_el_vector_y_queda_anotado",
-      "target": "backend_catalogo_tests_similares_vector_a",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L798",
-      "weight": 1.0
-    },
-    {
-      "source": "backend_catalogo_tests_similares_armarpooltests_test_el_nombre_inclina_el_vector_y_queda_anotado",
-      "target": "backend_catalogo_tests_similares_armarpooltests_armar",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -158605,19 +158581,7 @@
       "weight": 1.0
     },
     {
-      "source": "backend_catalogo_tests_similares_armarpooltests_test_el_orden_depende_solo_de_la_semilla_de_azar",
-      "target": "backend_catalogo_tests_similares_basesimilares_produccion",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L680",
-      "weight": 1.0
-    },
-    {
-      "source": "backend_catalogo_tests_similares_armarpooltests_test_el_orden_depende_solo_de_la_semilla_de_azar",
+      "source": "backend_catalogo_tests_similares_armarpooltests_test_el_nombre_inclina_el_vector_y_queda_anotado",
       "target": "backend_catalogo_tests_similares_vector_a",
       "relation": "calls",
       "_origin": "ast",
@@ -158625,12 +158589,24 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L680",
+      "source_location": "L802",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_catalogo_tests_similares_armarpooltests_test_el_nombre_inclina_el_vector_y_queda_anotado",
+      "target": "backend_catalogo_tests_similares_armarpooltests_armar",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/catalogo/tests_similares.py",
+      "source_location": "L806",
       "weight": 1.0
     },
     {
       "source": "backend_catalogo_tests_similares_armarpooltests_test_el_orden_depende_solo_de_la_semilla_de_azar",
-      "target": "backend_catalogo_tests_similares_armarpooltests_armar",
+      "target": "backend_catalogo_tests_similares_basesimilares_produccion",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -158641,6 +158617,30 @@
       "weight": 1.0
     },
     {
+      "source": "backend_catalogo_tests_similares_armarpooltests_test_el_orden_depende_solo_de_la_semilla_de_azar",
+      "target": "backend_catalogo_tests_similares_vector_a",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/catalogo/tests_similares.py",
+      "source_location": "L684",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_catalogo_tests_similares_armarpooltests_test_el_orden_depende_solo_de_la_semilla_de_azar",
+      "target": "backend_catalogo_tests_similares_armarpooltests_armar",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/catalogo/tests_similares.py",
+      "source_location": "L688",
+      "weight": 1.0
+    },
+    {
       "source": "backend_catalogo_tests_similares_armarpooltests_test_el_pool_se_puede_guardar_como_json",
       "target": "backend_catalogo_tests_similares_basesimilares_produccion",
       "relation": "calls",
@@ -158649,7 +158649,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L824",
+      "source_location": "L828",
       "weight": 1.0
     },
     {
@@ -158661,7 +158661,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L824",
+      "source_location": "L828",
       "weight": 1.0
     },
     {
@@ -158673,7 +158673,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L826",
+      "source_location": "L830",
       "weight": 1.0
     },
     {
@@ -158685,7 +158685,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L826",
+      "source_location": "L830",
       "weight": 1.0
     },
     {
@@ -158697,36 +158697,12 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L828",
+      "source_location": "L832",
       "weight": 1.0
     },
     {
       "source": "backend_catalogo_tests_similares_armarpooltests_test_el_pool_tiene_sesenta_como_mucho",
       "target": "backend_catalogo_tests_similares_basesimilares_produccion",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L673",
-      "weight": 1.0
-    },
-    {
-      "source": "backend_catalogo_tests_similares_armarpooltests_test_el_pool_tiene_sesenta_como_mucho",
-      "target": "backend_catalogo_tests_similares_vector_a",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L673",
-      "weight": 1.0
-    },
-    {
-      "source": "backend_catalogo_tests_similares_armarpooltests_test_el_pool_tiene_sesenta_como_mucho",
-      "target": "backend_catalogo_tests_similares_armarpooltests_armar",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -158737,19 +158713,7 @@
       "weight": 1.0
     },
     {
-      "source": "backend_catalogo_tests_similares_armarpooltests_test_estricto_da_el_mismo_orden_con_cualquier_semilla_de_azar",
-      "target": "backend_catalogo_tests_similares_basesimilares_produccion",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L723",
-      "weight": 1.0
-    },
-    {
-      "source": "backend_catalogo_tests_similares_armarpooltests_test_estricto_da_el_mismo_orden_con_cualquier_semilla_de_azar",
+      "source": "backend_catalogo_tests_similares_armarpooltests_test_el_pool_tiene_sesenta_como_mucho",
       "target": "backend_catalogo_tests_similares_vector_a",
       "relation": "calls",
       "_origin": "ast",
@@ -158757,12 +158721,24 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L723",
+      "source_location": "L677",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_catalogo_tests_similares_armarpooltests_test_el_pool_tiene_sesenta_como_mucho",
+      "target": "backend_catalogo_tests_similares_armarpooltests_armar",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/catalogo/tests_similares.py",
+      "source_location": "L681",
       "weight": 1.0
     },
     {
       "source": "backend_catalogo_tests_similares_armarpooltests_test_estricto_da_el_mismo_orden_con_cualquier_semilla_de_azar",
-      "target": "backend_catalogo_tests_similares_armarpooltests_armar",
+      "target": "backend_catalogo_tests_similares_basesimilares_produccion",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -158773,6 +158749,30 @@
       "weight": 1.0
     },
     {
+      "source": "backend_catalogo_tests_similares_armarpooltests_test_estricto_da_el_mismo_orden_con_cualquier_semilla_de_azar",
+      "target": "backend_catalogo_tests_similares_vector_a",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/catalogo/tests_similares.py",
+      "source_location": "L727",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_catalogo_tests_similares_armarpooltests_test_estricto_da_el_mismo_orden_con_cualquier_semilla_de_azar",
+      "target": "backend_catalogo_tests_similares_armarpooltests_armar",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/catalogo/tests_similares.py",
+      "source_location": "L731",
+      "weight": 1.0
+    },
+    {
       "source": "backend_catalogo_tests_similares_armarpooltests_test_estricto_no_mezcla_y_ordena_por_distancia_exacta",
       "target": "backend_catalogo_tests_similares_basesimilares_produccion",
       "relation": "calls",
@@ -158781,7 +158781,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L694",
+      "source_location": "L698",
       "weight": 1.0
     },
     {
@@ -158793,7 +158793,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L694",
+      "source_location": "L698",
       "weight": 1.0
     },
     {
@@ -158805,7 +158805,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L702",
+      "source_location": "L706",
       "weight": 1.0
     },
     {
@@ -158817,7 +158817,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L704",
+      "source_location": "L708",
       "weight": 1.0
     },
     {
@@ -158829,7 +158829,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L786",
+      "source_location": "L790",
       "weight": 1.0
     },
     {
@@ -158841,7 +158841,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L786",
+      "source_location": "L790",
       "weight": 1.0
     },
     {
@@ -158853,7 +158853,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L790",
+      "source_location": "L794",
       "weight": 1.0
     },
     {
@@ -158865,7 +158865,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L777",
+      "source_location": "L781",
       "weight": 1.0
     },
     {
@@ -158877,7 +158877,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L777",
+      "source_location": "L781",
       "weight": 1.0
     },
     {
@@ -158889,7 +158889,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L780",
+      "source_location": "L784",
       "weight": 1.0
     },
     {
@@ -158901,36 +158901,12 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L780",
+      "source_location": "L784",
       "weight": 1.0
     },
     {
       "source": "backend_catalogo_tests_similares_armarpooltests_test_sin_estricto_sigue_mezclando",
       "target": "backend_catalogo_tests_similares_basesimilares_produccion",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L733",
-      "weight": 1.0
-    },
-    {
-      "source": "backend_catalogo_tests_similares_armarpooltests_test_sin_estricto_sigue_mezclando",
-      "target": "backend_catalogo_tests_similares_vector_a",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L733",
-      "weight": 1.0
-    },
-    {
-      "source": "backend_catalogo_tests_similares_armarpooltests_test_sin_estricto_sigue_mezclando",
-      "target": "backend_catalogo_tests_similares_armarpooltests_armar",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -158941,6 +158917,30 @@
       "weight": 1.0
     },
     {
+      "source": "backend_catalogo_tests_similares_armarpooltests_test_sin_estricto_sigue_mezclando",
+      "target": "backend_catalogo_tests_similares_vector_a",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/catalogo/tests_similares.py",
+      "source_location": "L737",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_catalogo_tests_similares_armarpooltests_test_sin_estricto_sigue_mezclando",
+      "target": "backend_catalogo_tests_similares_armarpooltests_armar",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/catalogo/tests_similares.py",
+      "source_location": "L741",
+      "weight": 1.0
+    },
+    {
       "source": "backend_catalogo_tests_similares_armarpooltests_test_sin_ninguna_semilla_con_vector_el_pool_es_solo_de_tmdb",
       "target": "backend_catalogo_tests_similares_basesimilares_produccion",
       "relation": "calls",
@@ -158949,7 +158949,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L758",
+      "source_location": "L762",
       "weight": 1.0
     },
     {
@@ -158961,7 +158961,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L759",
+      "source_location": "L763",
       "weight": 1.0
     },
     {
@@ -158973,7 +158973,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L761",
+      "source_location": "L765",
       "weight": 1.0
     },
     {
@@ -158985,7 +158985,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L761",
+      "source_location": "L765",
       "weight": 1.0
     },
     {
@@ -158997,7 +158997,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L649",
+      "source_location": "L653",
       "weight": 1.0
     },
     {
@@ -159009,7 +159009,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L649",
+      "source_location": "L653",
       "weight": 1.0
     },
     {
@@ -159021,7 +159021,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L655",
+      "source_location": "L659",
       "weight": 1.0
     },
     {
@@ -159033,36 +159033,12 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L662",
+      "source_location": "L666",
       "weight": 1.0
     },
     {
       "source": "backend_catalogo_tests_similares_armarpooltests_test_un_nombre_que_no_se_pudo_embeber_deja_el_pool_incompleto",
       "target": "backend_catalogo_tests_similares_basesimilares_produccion",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L813",
-      "weight": 1.0
-    },
-    {
-      "source": "backend_catalogo_tests_similares_armarpooltests_test_un_nombre_que_no_se_pudo_embeber_deja_el_pool_incompleto",
-      "target": "backend_catalogo_tests_similares_vector_a",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L813",
-      "weight": 1.0
-    },
-    {
-      "source": "backend_catalogo_tests_similares_armarpooltests_test_un_nombre_que_no_se_pudo_embeber_deja_el_pool_incompleto",
-      "target": "backend_catalogo_tests_similares_armarpooltests_armar",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -159073,6 +159049,30 @@
       "weight": 1.0
     },
     {
+      "source": "backend_catalogo_tests_similares_armarpooltests_test_un_nombre_que_no_se_pudo_embeber_deja_el_pool_incompleto",
+      "target": "backend_catalogo_tests_similares_vector_a",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/catalogo/tests_similares.py",
+      "source_location": "L817",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_catalogo_tests_similares_armarpooltests_test_un_nombre_que_no_se_pudo_embeber_deja_el_pool_incompleto",
+      "target": "backend_catalogo_tests_similares_armarpooltests_armar",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/catalogo/tests_similares.py",
+      "source_location": "L821",
+      "weight": 1.0
+    },
+    {
       "source": "backend_catalogo_tests_similares_armarpooltests_test_un_titulo_que_no_esta_en_el_catalogo_se_arma_solo_con_tmdb",
       "target": "backend_catalogo_tests_similares_armarpooltests_armar",
       "relation": "calls",
@@ -159081,7 +159081,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L767",
+      "source_location": "L771",
       "weight": 1.0
     },
     {
@@ -159093,7 +159093,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L769",
+      "source_location": "L773",
       "weight": 1.0
     },
     {
@@ -159105,7 +159105,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L745",
+      "source_location": "L749",
       "weight": 1.0
     },
     {
@@ -159117,7 +159117,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L745",
+      "source_location": "L749",
       "weight": 1.0
     },
     {
@@ -159129,7 +159129,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L750",
+      "source_location": "L754",
       "weight": 1.0
     },
     {
@@ -159345,7 +159345,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L268",
+      "source_location": "L272",
       "weight": 1.0
     },
     {
@@ -159537,7 +159537,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L968",
+      "source_location": "L972",
       "weight": 1.0
     },
     {
@@ -159549,7 +159549,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L984",
+      "source_location": "L988",
       "weight": 1.0
     },
     {
@@ -159561,7 +159561,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L974",
+      "source_location": "L978",
       "weight": 1.0
     },
     {
@@ -159573,7 +159573,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L557",
+      "source_location": "L561",
       "weight": 1.0
     },
     {
@@ -159585,7 +159585,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L576",
+      "source_location": "L580",
       "weight": 1.0
     },
     {
@@ -159597,7 +159597,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L587",
+      "source_location": "L591",
       "weight": 1.0
     },
     {
@@ -159609,7 +159609,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L564",
+      "source_location": "L568",
       "weight": 1.0
     },
     {
@@ -159813,7 +159813,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L838",
+      "source_location": "L842",
       "weight": 1.0
     },
     {
@@ -159825,7 +159825,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L838",
+      "source_location": "L842",
       "weight": 1.0
     },
     {
@@ -159837,7 +159837,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L850",
+      "source_location": "L854",
       "weight": 1.0
     },
     {
@@ -159849,7 +159849,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L879",
+      "source_location": "L883",
       "weight": 1.0
     },
     {
@@ -159861,7 +159861,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L882",
+      "source_location": "L886",
       "weight": 1.0
     },
     {
@@ -159873,7 +159873,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L889",
+      "source_location": "L893",
       "weight": 1.0
     },
     {
@@ -159885,7 +159885,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L895",
+      "source_location": "L899",
       "weight": 1.0
     },
     {
@@ -159897,7 +159897,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L895",
+      "source_location": "L899",
       "weight": 1.0
     },
     {
@@ -159909,7 +159909,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L923",
+      "source_location": "L927",
       "weight": 1.0
     },
     {
@@ -159921,7 +159921,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L925",
+      "source_location": "L929",
       "weight": 1.0
     },
     {
@@ -159933,7 +159933,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L931",
+      "source_location": "L935",
       "weight": 1.0
     },
     {
@@ -159945,24 +159945,12 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L936",
+      "source_location": "L940",
       "weight": 1.0
     },
     {
       "source": "backend_catalogo_tests_similares_paginatests_test_no_hace_una_consulta_por_tarjeta",
       "target": "backend_catalogo_tests_similares_paginatests_pool",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L945",
-      "weight": 1.0
-    },
-    {
-      "source": "backend_catalogo_tests_similares_paginatests_test_no_hace_una_consulta_por_tarjeta",
-      "target": "backend_catalogo_services_similares_pagina",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -159973,6 +159961,18 @@
       "weight": 1.0
     },
     {
+      "source": "backend_catalogo_tests_similares_paginatests_test_no_hace_una_consulta_por_tarjeta",
+      "target": "backend_catalogo_services_similares_pagina",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/catalogo/tests_similares.py",
+      "source_location": "L953",
+      "weight": 1.0
+    },
+    {
       "source": "backend_catalogo_tests_similares_paginatests_test_pasada_la_ultima_pagina_no_hay_resultados",
       "target": "backend_catalogo_services_similares_pagina",
       "relation": "calls",
@@ -159981,7 +159981,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L892",
+      "source_location": "L896",
       "weight": 1.0
     },
     {
@@ -159993,7 +159993,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L892",
+      "source_location": "L896",
       "weight": 1.0
     },
     {
@@ -160005,7 +160005,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L898",
+      "source_location": "L902",
       "weight": 1.0
     },
     {
@@ -160017,7 +160017,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L901",
+      "source_location": "L905",
       "weight": 1.0
     },
     {
@@ -160029,7 +160029,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L907",
+      "source_location": "L911",
       "weight": 1.0
     },
     {
@@ -160041,7 +160041,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L952",
+      "source_location": "L956",
       "weight": 1.0
     },
     {
@@ -160053,7 +160053,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L955",
+      "source_location": "L959",
       "weight": 1.0
     },
     {
@@ -160065,7 +160065,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L860",
+      "source_location": "L864",
       "weight": 1.0
     },
     {
@@ -160077,7 +160077,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L863",
+      "source_location": "L867",
       "weight": 1.0
     },
     {
@@ -160089,7 +160089,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L478",
+      "source_location": "L482",
       "weight": 1.0
     },
     {
@@ -160101,7 +160101,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L482",
+      "source_location": "L486",
       "weight": 1.0
     },
     {
@@ -160113,7 +160113,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L483",
+      "source_location": "L487",
       "weight": 1.0
     },
     {
@@ -160125,36 +160125,12 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L484",
+      "source_location": "L488",
       "weight": 1.0
     },
     {
       "source": "backend_catalogo_tests_similares_presupuestodelrellenotests_test_el_tope_del_relleno_no_le_quita_presupuesto_al_resto_del_pedido",
       "target": "backend_catalogo_tests_similares_presupuestodelrellenotests_servicio",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L533",
-      "weight": 1.0
-    },
-    {
-      "source": "backend_catalogo_tests_similares_presupuestodelrellenotests_test_el_tope_del_relleno_no_le_quita_presupuesto_al_resto_del_pedido",
-      "target": "backend_catalogo_presupuesto_contar_llamadas",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L536",
-      "weight": 1.0
-    },
-    {
-      "source": "backend_catalogo_tests_similares_presupuestodelrellenotests_test_el_tope_del_relleno_no_le_quita_presupuesto_al_resto_del_pedido",
-      "target": "backend_catalogo_services_similares_relleno_tmdb",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -160165,6 +160141,30 @@
       "weight": 1.0
     },
     {
+      "source": "backend_catalogo_tests_similares_presupuestodelrellenotests_test_el_tope_del_relleno_no_le_quita_presupuesto_al_resto_del_pedido",
+      "target": "backend_catalogo_presupuesto_contar_llamadas",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/catalogo/tests_similares.py",
+      "source_location": "L540",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_catalogo_tests_similares_presupuestodelrellenotests_test_el_tope_del_relleno_no_le_quita_presupuesto_al_resto_del_pedido",
+      "target": "backend_catalogo_services_similares_relleno_tmdb",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/catalogo/tests_similares.py",
+      "source_location": "L541",
+      "weight": 1.0
+    },
+    {
       "source": "backend_catalogo_tests_similares_presupuestodelrellenotests_test_los_reintentos_tambien_cuentan_y_nunca_pasan_de_seis",
       "target": "backend_catalogo_tests_similares_presupuestodelrellenotests_servicio",
       "relation": "calls",
@@ -160173,7 +160173,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L519",
+      "source_location": "L523",
       "weight": 1.0
     },
     {
@@ -160185,7 +160185,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L520",
+      "source_location": "L524",
       "weight": 1.0
     },
     {
@@ -160197,7 +160197,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L521",
+      "source_location": "L525",
       "weight": 1.0
     },
     {
@@ -160209,7 +160209,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L495",
+      "source_location": "L499",
       "weight": 1.0
     },
     {
@@ -160221,7 +160221,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L496",
+      "source_location": "L500",
       "weight": 1.0
     },
     {
@@ -160233,7 +160233,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L497",
+      "source_location": "L501",
       "weight": 1.0
     },
     {
@@ -160245,7 +160245,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L325",
+      "source_location": "L329",
       "weight": 1.0
     },
     {
@@ -160257,34 +160257,34 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L326",
-      "weight": 1.0
-    },
-    {
-      "source": "backend_catalogo_tests_similares_rellenotmdbtests_test_arma_tarjetas_con_la_forma_de_un_item_de_lista",
-      "target": "backend_catalogo_tests_similares_rellenotmdbtests_rellenar",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L329",
-      "weight": 1.0
-    },
-    {
-      "source": "backend_catalogo_tests_similares_rellenotmdbtests_test_arma_tarjetas_con_la_forma_de_un_item_de_lista",
-      "target": "backend_catalogo_tests_similares_item_tmdb",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "backend/catalogo/tests_similares.py",
       "source_location": "L330",
       "weight": 1.0
     },
     {
+      "source": "backend_catalogo_tests_similares_rellenotmdbtests_test_arma_tarjetas_con_la_forma_de_un_item_de_lista",
+      "target": "backend_catalogo_tests_similares_rellenotmdbtests_rellenar",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/catalogo/tests_similares.py",
+      "source_location": "L333",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_catalogo_tests_similares_rellenotmdbtests_test_arma_tarjetas_con_la_forma_de_un_item_de_lista",
+      "target": "backend_catalogo_tests_similares_item_tmdb",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/catalogo/tests_similares.py",
+      "source_location": "L334",
+      "weight": 1.0
+    },
+    {
       "source": "backend_catalogo_tests_similares_rellenotmdbtests_test_descarta_adulto_pocos_votos_y_sin_poster",
       "target": "backend_catalogo_tests_similares_item_tmdb",
       "relation": "calls",
@@ -160293,7 +160293,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L400",
+      "source_location": "L404",
       "weight": 1.0
     },
     {
@@ -160305,24 +160305,12 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L408",
+      "source_location": "L412",
       "weight": 1.0
     },
     {
       "source": "backend_catalogo_tests_similares_rellenotmdbtests_test_descarta_las_semillas_lo_excluido_y_los_repetidos",
       "target": "backend_catalogo_tests_similares_item_tmdb",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L414",
-      "weight": 1.0
-    },
-    {
-      "source": "backend_catalogo_tests_similares_rellenotmdbtests_test_descarta_las_semillas_lo_excluido_y_los_repetidos",
-      "target": "backend_catalogo_tests_similares_rellenotmdbtests_rellenar",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -160333,6 +160321,18 @@
       "weight": 1.0
     },
     {
+      "source": "backend_catalogo_tests_similares_rellenotmdbtests_test_descarta_las_semillas_lo_excluido_y_los_repetidos",
+      "target": "backend_catalogo_tests_similares_rellenotmdbtests_rellenar",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/catalogo/tests_similares.py",
+      "source_location": "L422",
+      "weight": 1.0
+    },
+    {
       "source": "backend_catalogo_tests_similares_rellenotmdbtests_test_el_mismo_id_en_pelicula_y_en_serie_son_dos_titulos",
       "target": "backend_catalogo_tests_similares_serie_tmdb",
       "relation": "calls",
@@ -160341,7 +160341,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L427",
+      "source_location": "L431",
       "weight": 1.0
     },
     {
@@ -160353,7 +160353,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L429",
+      "source_location": "L433",
       "weight": 1.0
     },
     {
@@ -160365,7 +160365,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L377",
+      "source_location": "L381",
       "weight": 1.0
     },
     {
@@ -160377,7 +160377,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L379",
+      "source_location": "L383",
       "weight": 1.0
     },
     {
@@ -160389,7 +160389,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L382",
+      "source_location": "L386",
       "weight": 1.0
     },
     {
@@ -160401,7 +160401,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L362",
+      "source_location": "L366",
       "weight": 1.0
     },
     {
@@ -160413,7 +160413,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L364",
+      "source_location": "L368",
       "weight": 1.0
     },
     {
@@ -160425,7 +160425,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L435",
+      "source_location": "L439",
       "weight": 1.0
     },
     {
@@ -160437,7 +160437,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L436",
+      "source_location": "L440",
       "weight": 1.0
     },
     {
@@ -160449,7 +160449,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L440",
+      "source_location": "L444",
       "weight": 1.0
     },
     {
@@ -160461,7 +160461,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L459",
+      "source_location": "L463",
       "weight": 1.0
     },
     {
@@ -160473,7 +160473,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L449",
+      "source_location": "L453",
       "weight": 1.0
     },
     {
@@ -160485,7 +160485,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L450",
+      "source_location": "L454",
       "weight": 1.0
     },
     {
@@ -160497,7 +160497,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L453",
+      "source_location": "L457",
       "weight": 1.0
     },
     {
@@ -160509,7 +160509,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L351",
+      "source_location": "L355",
       "weight": 1.0
     },
     {
@@ -160521,7 +160521,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L353",
+      "source_location": "L357",
       "weight": 1.0
     },
     {
@@ -160533,7 +160533,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L371",
+      "source_location": "L375",
       "weight": 1.0
     },
     {
@@ -207093,7 +207093,7 @@
       "confidence_score": 1.0,
       "context": "decorator",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L966",
+      "source_location": "L970",
       "weight": 1.0
     },
     {
@@ -207105,7 +207105,7 @@
       "confidence_score": 1.0,
       "context": "decorator",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L978",
+      "source_location": "L982",
       "weight": 1.0
     },
     {
@@ -207117,7 +207117,7 @@
       "confidence_score": 1.0,
       "context": "decorator",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L972",
+      "source_location": "L976",
       "weight": 1.0
     },
     {
@@ -207141,7 +207141,7 @@
       "confidence_score": 1.0,
       "context": "decorator",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L508",
+      "source_location": "L512",
       "weight": 1.0
     },
     {
@@ -296441,7 +296441,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L279",
+      "source_location": "L283",
       "weight": 1.0
     },
     {
@@ -296452,7 +296452,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L293",
+      "source_location": "L297",
       "weight": 1.0
     },
     {
@@ -296463,7 +296463,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L306",
+      "source_location": "L310",
       "weight": 1.0
     },
     {
@@ -296474,7 +296474,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L321",
+      "source_location": "L325",
       "weight": 1.0
     },
     {
@@ -296485,7 +296485,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L464",
+      "source_location": "L468",
       "weight": 1.0
     },
     {
@@ -296507,7 +296507,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L550",
+      "source_location": "L554",
       "weight": 1.0
     },
     {
@@ -296529,7 +296529,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L590",
+      "source_location": "L594",
       "weight": 1.0
     },
     {
@@ -296551,7 +296551,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L833",
+      "source_location": "L837",
       "weight": 1.0
     },
     {
@@ -296573,7 +296573,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L958",
+      "source_location": "L962",
       "weight": 1.0
     },
     {
@@ -328030,7 +328030,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L590",
+      "source_location": "L594",
       "weight": 1.0
     },
     {
@@ -328063,7 +328063,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L958",
+      "source_location": "L962",
       "weight": 1.0
     },
     {
@@ -328074,7 +328074,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L550",
+      "source_location": "L554",
       "weight": 1.0
     },
     {
@@ -328107,7 +328107,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L833",
+      "source_location": "L837",
       "weight": 1.0
     },
     {
@@ -328118,7 +328118,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L464",
+      "source_location": "L468",
       "weight": 1.0
     },
     {
@@ -328129,7 +328129,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L321",
+      "source_location": "L325",
       "weight": 1.0
     },
     {
@@ -342924,7 +342924,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L593",
+      "source_location": "L597",
       "weight": 1.0
     },
     {
@@ -342935,7 +342935,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L601",
+      "source_location": "L605",
       "weight": 1.0
     },
     {
@@ -342946,7 +342946,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L610",
+      "source_location": "L614",
       "weight": 1.0
     },
     {
@@ -342957,7 +342957,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L614",
+      "source_location": "L618",
       "weight": 1.0
     },
     {
@@ -342968,7 +342968,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L625",
+      "source_location": "L629",
       "weight": 1.0
     },
     {
@@ -342979,7 +342979,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L648",
+      "source_location": "L652",
       "weight": 1.0
     },
     {
@@ -342990,7 +342990,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L672",
+      "source_location": "L676",
       "weight": 1.0
     },
     {
@@ -343001,7 +343001,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L679",
+      "source_location": "L683",
       "weight": 1.0
     },
     {
@@ -343012,7 +343012,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L691",
+      "source_location": "L695",
       "weight": 1.0
     },
     {
@@ -343023,7 +343023,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L722",
+      "source_location": "L726",
       "weight": 1.0
     },
     {
@@ -343034,7 +343034,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L732",
+      "source_location": "L736",
       "weight": 1.0
     },
     {
@@ -343045,7 +343045,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L744",
+      "source_location": "L748",
       "weight": 1.0
     },
     {
@@ -343056,7 +343056,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L757",
+      "source_location": "L761",
       "weight": 1.0
     },
     {
@@ -343067,7 +343067,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L766",
+      "source_location": "L770",
       "weight": 1.0
     },
     {
@@ -343078,7 +343078,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L776",
+      "source_location": "L780",
       "weight": 1.0
     },
     {
@@ -343089,7 +343089,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L785",
+      "source_location": "L789",
       "weight": 1.0
     },
     {
@@ -343100,7 +343100,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L796",
+      "source_location": "L800",
       "weight": 1.0
     },
     {
@@ -343111,7 +343111,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L812",
+      "source_location": "L816",
       "weight": 1.0
     },
     {
@@ -343122,7 +343122,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L822",
+      "source_location": "L826",
       "weight": 1.0
     },
     {
@@ -343276,7 +343276,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L967",
+      "source_location": "L971",
       "weight": 1.0
     },
     {
@@ -343287,7 +343287,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L973",
+      "source_location": "L977",
       "weight": 1.0
     },
     {
@@ -343298,7 +343298,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L982",
+      "source_location": "L986",
       "weight": 1.0
     },
     {
@@ -343309,7 +343309,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L553",
+      "source_location": "L557",
       "weight": 1.0
     },
     {
@@ -343320,7 +343320,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L561",
+      "source_location": "L565",
       "weight": 1.0
     },
     {
@@ -343331,7 +343331,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L571",
+      "source_location": "L575",
       "weight": 1.0
     },
     {
@@ -343342,7 +343342,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L584",
+      "source_location": "L588",
       "weight": 1.0
     },
     {
@@ -343540,7 +343540,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L836",
+      "source_location": "L840",
       "weight": 1.0
     },
     {
@@ -343551,7 +343551,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L859",
+      "source_location": "L863",
       "weight": 1.0
     },
     {
@@ -343562,7 +343562,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L878",
+      "source_location": "L882",
       "weight": 1.0
     },
     {
@@ -343573,7 +343573,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L891",
+      "source_location": "L895",
       "weight": 1.0
     },
     {
@@ -343584,7 +343584,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L894",
+      "source_location": "L898",
       "weight": 1.0
     },
     {
@@ -343595,7 +343595,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L897",
+      "source_location": "L901",
       "weight": 1.0
     },
     {
@@ -343606,7 +343606,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L912",
+      "source_location": "L916",
       "weight": 1.0
     },
     {
@@ -343617,7 +343617,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L930",
+      "source_location": "L934",
       "weight": 1.0
     },
     {
@@ -343628,7 +343628,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L944",
+      "source_location": "L948",
       "weight": 1.0
     },
     {
@@ -343639,7 +343639,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L951",
+      "source_location": "L955",
       "weight": 1.0
     },
     {
@@ -343650,7 +343650,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L471",
+      "source_location": "L475",
       "weight": 1.0
     },
     {
@@ -343661,7 +343661,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L489",
+      "source_location": "L493",
       "weight": 1.0
     },
     {
@@ -343672,7 +343672,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L509",
+      "source_location": "L513",
       "weight": 1.0
     },
     {
@@ -343683,7 +343683,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L532",
+      "source_location": "L536",
       "weight": 1.0
     },
     {
@@ -343694,7 +343694,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L324",
+      "source_location": "L328",
       "weight": 1.0
     },
     {
@@ -343705,7 +343705,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L328",
+      "source_location": "L332",
       "weight": 1.0
     },
     {
@@ -343716,7 +343716,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L350",
+      "source_location": "L354",
       "weight": 1.0
     },
     {
@@ -343727,7 +343727,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L360",
+      "source_location": "L364",
       "weight": 1.0
     },
     {
@@ -343738,7 +343738,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L368",
+      "source_location": "L372",
       "weight": 1.0
     },
     {
@@ -343749,7 +343749,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L375",
+      "source_location": "L379",
       "weight": 1.0
     },
     {
@@ -343760,7 +343760,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L397",
+      "source_location": "L401",
       "weight": 1.0
     },
     {
@@ -343771,7 +343771,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L412",
+      "source_location": "L416",
       "weight": 1.0
     },
     {
@@ -343782,7 +343782,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L426",
+      "source_location": "L430",
       "weight": 1.0
     },
     {
@@ -343793,7 +343793,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L433",
+      "source_location": "L437",
       "weight": 1.0
     },
     {
@@ -343804,7 +343804,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L447",
+      "source_location": "L451",
       "weight": 1.0
     },
     {
@@ -343815,7 +343815,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L458",
+      "source_location": "L462",
       "weight": 1.0
     },
     {
@@ -343826,7 +343826,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L309",
+      "source_location": "L313",
       "weight": 1.0
     },
     {
@@ -343837,7 +343837,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L313",
+      "source_location": "L317",
       "weight": 1.0
     },
     {
@@ -370230,58 +370230,58 @@
       "weight": 1.0
     },
     {
-      "source": "backend_catalogo_tests_similares_rationale_280",
+      "source": "backend_catalogo_tests_similares_rationale_284",
       "target": "backend_catalogo_tests_similares_item_tmdb",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L280",
+      "source_location": "L284",
       "weight": 1.0
     },
     {
-      "source": "backend_catalogo_tests_similares_rationale_294",
+      "source": "backend_catalogo_tests_similares_rationale_298",
       "target": "backend_catalogo_tests_similares_serie_tmdb",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L294",
+      "source_location": "L298",
       "weight": 1.0
     },
     {
-      "source": "backend_catalogo_tests_similares_rationale_307",
+      "source": "backend_catalogo_tests_similares_rationale_311",
       "target": "backend_catalogo_tests_similares_serviciofalso",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L307",
+      "source_location": "L311",
       "weight": 1.0
     },
     {
-      "source": "backend_catalogo_tests_similares_rationale_322",
+      "source": "backend_catalogo_tests_similares_rationale_326",
       "target": "backend_catalogo_tests_similares_rellenotmdbtests",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L322",
+      "source_location": "L326",
       "weight": 1.0
     },
     {
-      "source": "backend_catalogo_tests_similares_rationale_465",
+      "source": "backend_catalogo_tests_similares_rationale_469",
       "target": "backend_catalogo_tests_similares_presupuestodelrellenotests",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L465",
+      "source_location": "L469",
       "weight": 1.0
     },
     {
@@ -370296,25 +370296,25 @@
       "weight": 1.0
     },
     {
-      "source": "backend_catalogo_tests_similares_rationale_551",
+      "source": "backend_catalogo_tests_similares_rationale_555",
       "target": "backend_catalogo_tests_similares_mezclaconpesostests",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L551",
+      "source_location": "L555",
       "weight": 1.0
     },
     {
-      "source": "backend_catalogo_tests_similares_rationale_591",
+      "source": "backend_catalogo_tests_similares_rationale_595",
       "target": "backend_catalogo_tests_similares_armarpooltests",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L591",
+      "source_location": "L595",
       "weight": 1.0
     },
     {
@@ -370329,14 +370329,14 @@
       "weight": 1.0
     },
     {
-      "source": "backend_catalogo_tests_similares_rationale_602",
+      "source": "backend_catalogo_tests_similares_rationale_606",
       "target": "backend_catalogo_tests_similares_armarpooltests_sin_mezclar",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L602",
+      "source_location": "L606",
       "weight": 1.0
     },
     {
@@ -370351,14 +370351,14 @@
       "weight": 1.0
     },
     {
-      "source": "backend_catalogo_tests_similares_rationale_834",
+      "source": "backend_catalogo_tests_similares_rationale_838",
       "target": "backend_catalogo_tests_similares_paginatests",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L834",
+      "source_location": "L838",
       "weight": 1.0
     },
     {
@@ -370373,14 +370373,14 @@
       "weight": 1.0
     },
     {
-      "source": "backend_catalogo_tests_similares_rationale_959",
+      "source": "backend_catalogo_tests_similares_rationale_963",
       "target": "backend_catalogo_tests_similares_materializarmostradastests",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L959",
+      "source_location": "L963",
       "weight": 1.0
     },
     {
@@ -383834,7 +383834,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L519",
+      "source_location": "L523",
       "weight": 1.0
     },
     {
@@ -383846,7 +383846,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L495",
+      "source_location": "L499",
       "weight": 1.0
     },
     {
@@ -390744,7 +390744,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L746",
+      "source_location": "L750",
       "weight": 0.8
     },
     {
@@ -390755,7 +390755,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L780",
+      "source_location": "L784",
       "weight": 0.8
     },
     {
@@ -390766,7 +390766,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L786",
+      "source_location": "L790",
       "weight": 0.8
     },
     {
@@ -390777,7 +390777,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L828",
+      "source_location": "L832",
       "weight": 0.8
     },
     {
@@ -390876,7 +390876,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L850",
+      "source_location": "L854",
       "weight": 0.8
     },
     {
@@ -390887,7 +390887,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L932",
+      "source_location": "L936",
       "weight": 0.8
     },
     {
@@ -390898,7 +390898,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L482",
+      "source_location": "L486",
       "weight": 0.8
     },
     {
@@ -390909,7 +390909,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L483",
+      "source_location": "L487",
       "weight": 0.8
     },
     {
@@ -390920,7 +390920,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L484",
+      "source_location": "L488",
       "weight": 0.8
     },
     {
@@ -390931,7 +390931,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L436",
+      "source_location": "L440",
       "weight": 0.8
     },
     {
@@ -390942,7 +390942,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "backend/catalogo/tests_similares.py",
-      "source_location": "L449",
+      "source_location": "L453",
       "weight": 0.8
     },
     {
@@ -410544,5 +410544,5 @@
       "source_file": "docs/decisiones.md"
     }
   ],
-  "built_at_commit": "b3b7fd0f686f1cad40013633ea58b08689e872b6"
+  "built_at_commit": "f734eed9ec4832715c3e60071b168264d2a41fc7"
 }
