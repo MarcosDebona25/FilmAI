@@ -98,6 +98,52 @@ describe("AccountProvider y el vencimiento", () => {
     expect(apiFetch).not.toHaveBeenCalled();
   });
 
+  it("en el landing sin cookies no pregunta, ni al pasar a Explorar (#253)", async () => {
+    // Antes el landing reabría la pregunta y todo visitante veía tres 401.
+    nav.pathname = "/";
+    vi.mocked(apiFetch).mockClear();
+    const { rerender } = render(
+      <AccountProvider sesionPosible={false}>
+        <Probe />
+      </AccountProvider>
+    );
+    expect(await screen.findByText("sin sesión")).toBeVisible();
+
+    nav.pathname = "/home";
+    rerender(
+      <AccountProvider sesionPosible={false}>
+        <Probe />
+      </AccountProvider>
+    );
+    expect(screen.getByText("sin sesión")).toBeVisible();
+    expect(apiFetch).not.toHaveBeenCalled();
+  });
+
+  it("con sesión, el landing no pide el perfil y Explorar sí", async () => {
+    nav.pathname = "/";
+    vi.mocked(apiFetch).mockReset();
+    vi.mocked(apiFetch).mockImplementation(async (path) => {
+      if (path === "/api/profile/") return { pk: 1, nombre: "Juan" };
+      return path === "/api/avatars/" ? [] : {};
+    });
+    const { rerender } = render(
+      <AccountProvider>
+        <Probe />
+      </AccountProvider>
+    );
+    expect(await screen.findByText("sin sesión")).toBeVisible();
+    expect(apiFetch).not.toHaveBeenCalled();
+
+    nav.pathname = "/home";
+    rerender(
+      <AccountProvider>
+        <Probe />
+      </AccountProvider>
+    );
+    expect(await screen.findByText("Juan")).toBeVisible();
+    expect(apiFetch).toHaveBeenCalledWith("/api/profile/");
+  });
+
   it("si la sesión vence, avisa el motivo y lleva al login", async () => {
     vi.mocked(apiFetch).mockImplementation(async (path) => {
       if (path === "/api/profile/") return { pk: 1, nombre: "Juan" };
