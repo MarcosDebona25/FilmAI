@@ -1611,3 +1611,13 @@ Archivos: `backend/catalogo/{views,services/explore}.py`, `backend/catalogo/{tes
 En desarrollo, Next prueba cada `loader` con 400 px y avisa si devuelve el `src` intacto. `tmdbLoader` (`frontend/lib/catalog.ts`) lo hace cuando el tope ya es el mejor ancho (`w500`, `w342`, `w185`), así que el aviso es un falso positivo: el `srcset` sale bien y en producción no aparece. Descartados: `?w=<ancho>` en la URL (TMDB lo ignora, pero el mismo póster se bajaría una vez por cada ancho distinto) y `unoptimized` (pierde el `srcset`).
 
 Archivos: este archivo.
+
+### 13/12/2026 — Una renovación de sesión sin arreglo borra las cookies (issue #253)
+
+Con una `refresh` inválida en el navegador (anulada, vencida, de un usuario borrado o anterior a un cambio de contraseña), `RefreshSesionView` contestaba 401 (Unauthorized) sin borrar nada. La cookie quedaba hasta vencer (hasta 7 días) y cada carga de página repetía perfil, renovación y perfil, todos con 401 (Unauthorized). Ahora ese 401 (Unauthorized) borra `access` y `refresh` (`unset_jwt_cookies`), y la carga siguiente ya no pide el perfil (el layout no ve cookies).
+
+No se borran en tres casos: con un 403 (Forbidden) por CSRF (un pedido sin el token no puede cerrar la sesión), si la `refresh` vino en el cuerpo (la falla es de ese token), y si se anuló hace menos de 60 s (`VENTANA_ROTACION`). Ese último cubre la carrera entre pestañas: dos renuevan a la vez, la primera rota y recibe cookies nuevas, y el 401 (Unauthorized) de la segunda las pisaría (son compartidas). Una cookie en ese caso se borra en la carga siguiente.
+
+El mismo síntoma tenía una segunda causa, en el frontend: el landing (`/`) cuenta como pantalla de acceso (`isAccessPath`, por el diseño sin barra), y `AccountProvider` reabría ahí la pregunta por el perfil aunque no hubiera cookies. Todo visitante que entraba a `/` hacía los tres pedidos con 401 (Unauthorized). Ahora el landing ni reabre la pregunta ni pide el perfil: ahí no se inicia sesión. Con sesión, el perfil se pide al pasar a Explorar.
+
+Archivos: `backend/usuarios/authentication.py`, `backend/usuarios/test_sesion_vencida.py`, `frontend/components/AccountProvider.tsx`, `frontend/tests/session-account.test.tsx` y este archivo.
