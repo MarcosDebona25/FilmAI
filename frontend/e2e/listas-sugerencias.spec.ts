@@ -21,7 +21,8 @@ type Lista = {
   items: Item[];
 };
 
-const POR_PAGINA = 6;
+// Tandas de 12, como el backend (issue #255): 30 sugeridas dan 3 tandas.
+const POR_PAGINA = 12;
 const SUGERIDAS = [
   "The Odyssey",
   "Blade Runner 2049",
@@ -38,6 +39,21 @@ const SUGERIDAS = [
   "Coherence",
   "Contact",
   "Silo",
+  "Dune",
+  "Looper",
+  "Predestination",
+  "Gravity",
+  "Oblivion",
+  "Prometheus",
+  "Event Horizon",
+  "Pandorum",
+  "Passengers",
+  "Life",
+  "Underwater",
+  "Companion",
+  "The Creator",
+  "Westworld",
+  "The Expanse",
 ].map((titulo, indice) => ({
   id_tmdb: 5000 + indice,
   tipo: indice % 5 === 4 ? ("tv" as const) : ("movie" as const),
@@ -167,7 +183,7 @@ for (const viewport of viewports) {
         )
       ).toBeVisible();
       const filas = banda(page).getByRole("listitem");
-      await expect(filas).toHaveCount(6);
+      await expect(filas).toHaveCount(12);
 
       // Va después de la grilla de la lista.
       const ultimaTarjeta = await page.getByRole("link", { name: /Title 32/ }).boundingBox();
@@ -197,6 +213,12 @@ for (const viewport of viewports) {
       const ultima = await filas.last().boundingBox();
       if (viewport.movil) expect(boton!.y).toBeGreaterThan(ultima!.y + ultima!.height - 1);
       else expect(boton!.y + boton!.height).toBeLessThanOrEqual(primera!.y);
+      // Debajo del botón, la línea discreta de renovaciones: 2 tramos encendidos.
+      const linea = banda(page).locator("[data-tramos]").filter({ visible: true });
+      await expect(linea.locator("[data-encendido]")).toHaveCount(2);
+      const cajaLinea = await linea.boundingBox();
+      expect(cajaLinea!.y).toBeGreaterThan(boton!.y + boton!.height);
+      expect(Math.round(cajaLinea!.height)).toBe(2);
 
       // Sin desborde horizontal.
       expect(
@@ -205,25 +227,36 @@ for (const viewport of viewports) {
       await auditar(page);
     });
 
-    test("«Show more suggestions» agrega debajo y se oculta en la última página", async ({
+    test("«Show more suggestions» reemplaza la tanda y se deshabilita al agotarse", async ({
       page,
     }) => {
       const estado = await backend(page);
       await page.goto("/lists/10");
       const filas = banda(page).getByRole("listitem");
-      await expect(filas).toHaveCount(6);
-
-      await verMas(page).click();
       await expect(filas).toHaveCount(12);
       await expect(filas.first()).toContainText("The Odyssey");
-      await expect(filas.nth(6)).toContainText("Annihilation");
-      await expect(verMas(page)).toBeVisible();
 
       await verMas(page).click();
-      await expect(filas).toHaveCount(15);
+      await expect(filas.first()).toContainText("Coherence");
+      await expect(filas).toHaveCount(12);
+      await expect(banda(page).getByRole("link", { name: "The Odyssey", exact: true })).toHaveCount(
+        0
+      );
+
+      await verMas(page).click();
+      await expect(filas.first()).toContainText("Life");
+      await expect(filas).toHaveCount(6);
+      const agotado = banda(page)
+        .getByRole("button", { name: "No more suggestions" })
+        .filter({ visible: true });
+      await expect(agotado).toHaveAttribute("aria-disabled", "true");
       await expect(verMas(page)).toHaveCount(0);
-      // El botón se fue: el foco queda en lo primero que se agregó.
-      await expect(banda(page).getByRole("link", { name: "Coherence", exact: true })).toBeFocused();
+      // Escritorio: el foco queda en el botón. Celular: vuelve al título de la banda.
+      if (viewport.movil)
+        await expect(
+          banda(page).getByRole("heading", { name: "Suggested for this list" })
+        ).toBeFocused();
+      else await expect(agotado).toBeFocused();
       expect(estado.pedidos.filter((p) => p.includes("suggestions"))).toEqual([
         "GET 10/suggestions/?pagina=1",
         "GET 10/suggestions/?pagina=2",
@@ -234,7 +267,7 @@ for (const viewport of viewports) {
     test("«+ Add» con teclado pasa el título de la banda a la lista", async ({ page }) => {
       const estado = await backend(page);
       await page.goto("/lists/10");
-      await expect(banda(page).getByRole("listitem")).toHaveCount(6);
+      await expect(banda(page).getByRole("listitem")).toHaveCount(12);
 
       await banda(page).getByRole("link", { name: "The Odyssey", exact: true }).focus();
       await page.keyboard.press("Tab");
@@ -244,7 +277,7 @@ for (const viewport of viewports) {
       await page.keyboard.press("Enter");
 
       await expect(page.getByText("You added The Odyssey to “Sci Fi”.")).toBeVisible();
-      await expect(banda(page).getByRole("listitem")).toHaveCount(5);
+      await expect(banda(page).getByRole("listitem")).toHaveCount(11);
       await expect(banda(page).getByRole("link", { name: "The Odyssey", exact: true })).toHaveCount(
         0
       );
