@@ -1605,3 +1605,9 @@ Explore (`/search`) ordenaba siempre igual: por popularidad de TMDB sin texto y 
 - **Textos.** Claves nuevas `common.sort.popular` («Popular» / «Populares»), `common.sort.mostVoted` («Most voted» / «Más votados») y `search.sort.sortedBy`; se reutilizan `common.sort.*`, `common.filters.sortLabel`, `common.filters.sortByLabel`, `reviews.filters.orderPrefix` y `reviews.filters.dialogTitle`.
 
 Archivos: `backend/catalogo/{views,services/explore}.py`, `backend/catalogo/{tests_explore,tests_explore_persona,test_seguridad_topes_tmdb}.py`, `frontend/lib/search.ts`, `frontend/components/features/{SearchView,SortMenu,FiltersSheet,TypeSelector}.tsx`, `frontend/tests/{search.test.ts,search-view.test.tsx}`, `frontend/e2e/buscar.spec.ts`, `traducciones/claves-extra.csv` y catálogos generados, `docs/04_Lineamientos_UI.md`, `openspec/specs/{search-ui,tmdb-endpoints}/spec.md` y este archivo.
+
+### 13/12/2026 — Aviso «loader does not implement width» de `next/image`: se deja
+
+En desarrollo, Next prueba cada `loader` con 400 px y avisa si devuelve el `src` intacto. `tmdbLoader` (`frontend/lib/catalog.ts`) lo hace cuando el tope ya es el mejor ancho (`w500`, `w342`, `w185`), así que el aviso es un falso positivo: el `srcset` sale bien y en producción no aparece. Descartados: `?w=<ancho>` en la URL (TMDB lo ignora, pero el mismo póster se bajaría una vez por cada ancho distinto) y `unoptimized` (pierde el `srcset`).
+
+Archivos: este archivo.
