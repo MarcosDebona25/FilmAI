@@ -64570,7 +64570,7 @@
       "file_type": "code",
       "norm_label": "agregar()",
       "source_file": "frontend/components/features/lists/ListSuggestions.tsx",
-      "source_location": "L191"
+      "source_location": "L202"
     },
     {
       "id": "frontend_components_features_lists_listsuggestions_listsuggestions_enfocar",
@@ -64582,7 +64582,7 @@
       "file_type": "code",
       "norm_label": "enfocar()",
       "source_file": "frontend/components/features/lists/ListSuggestions.tsx",
-      "source_location": "L138"
+      "source_location": "L140"
     },
     {
       "id": "frontend_components_features_lists_listsuggestions_listsuggestions_vermas",
@@ -64594,7 +64594,7 @@
       "file_type": "code",
       "norm_label": "vermas()",
       "source_file": "frontend/components/features/lists/ListSuggestions.tsx",
-      "source_location": "L151"
+      "source_location": "L153"
     },
     {
       "id": "frontend_components_features_lists_listsuggestions_restantes",
@@ -200528,7 +200528,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "frontend/components/features/lists/ListSuggestions.tsx",
-      "source_location": "L112",
+      "source_location": "L114",
       "weight": 1.0
     },
     {
@@ -200540,7 +200540,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "frontend/components/features/lists/ListSuggestions.tsx",
-      "source_location": "L121",
+      "source_location": "L123",
       "weight": 1.0
     },
     {
@@ -200552,7 +200552,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "frontend/components/features/lists/ListSuggestions.tsx",
-      "source_location": "L230",
+      "source_location": "L241",
       "weight": 1.0
     },
     {
@@ -200564,7 +200564,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "frontend/components/features/lists/ListSuggestions.tsx",
-      "source_location": "L244",
+      "source_location": "L255",
       "weight": 1.0
     },
     {
@@ -200576,7 +200576,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "frontend/components/features/lists/ListSuggestions.tsx",
-      "source_location": "L325",
+      "source_location": "L336",
       "weight": 1.0
     },
     {
@@ -200600,7 +200600,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "frontend/components/features/lists/ListSuggestions.tsx",
-      "source_location": "L194",
+      "source_location": "L205",
       "weight": 1.0
     },
     {
@@ -200612,7 +200612,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "frontend/components/features/lists/ListSuggestions.tsx",
-      "source_location": "L217",
+      "source_location": "L228",
       "weight": 1.0
     },
     {
@@ -200624,7 +200624,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "frontend/components/features/lists/ListSuggestions.tsx",
-      "source_location": "L218",
+      "source_location": "L229",
       "weight": 1.0
     },
     {
@@ -200636,7 +200636,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "frontend/components/features/lists/ListSuggestions.tsx",
-      "source_location": "L223",
+      "source_location": "L234",
       "weight": 1.0
     },
     {
@@ -200648,7 +200648,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "frontend/components/features/lists/ListSuggestions.tsx",
-      "source_location": "L152",
+      "source_location": "L154",
       "weight": 1.0
     },
     {
@@ -200660,7 +200660,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "frontend/components/features/lists/ListSuggestions.tsx",
-      "source_location": "L158",
+      "source_location": "L160",
       "weight": 1.0
     },
     {
@@ -200672,7 +200672,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "frontend/components/features/lists/ListSuggestions.tsx",
-      "source_location": "L182",
+      "source_location": "L194",
       "weight": 1.0
     },
     {
@@ -200684,7 +200684,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "frontend/components/features/lists/ListSuggestions.tsx",
-      "source_location": "L185",
+      "source_location": "L196",
       "weight": 1.0
     },
     {
@@ -206468,7 +206468,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "frontend/components/features/lists/ListSuggestions.tsx",
-      "source_location": "L151",
+      "source_location": "L153",
       "weight": 1.0
     },
     {
@@ -206480,7 +206480,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "frontend/components/features/lists/ListSuggestions.tsx",
-      "source_location": "L191",
+      "source_location": "L202",
       "weight": 1.0
     },
     {
@@ -307926,7 +307926,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/components/features/lists/ListSuggestions.tsx",
-      "source_location": "L138",
+      "source_location": "L140",
       "weight": 1.0
     },
     {
@@ -410765,5 +410765,5 @@
       "source_file": "docs/decisiones.md"
     }
   ],
-  "built_at_commit": "33f0aaf92518e631b6be2e5b0006010f5de15aac"
+  "built_at_commit": "41e9ce3b9d8d739b7b666dca19149c10f8a777d4"
 }

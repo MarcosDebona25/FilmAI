@@ -319,6 +319,46 @@ describe("«Show more suggestions»", () => {
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("2 new suggestions"));
   });
 
+  it("anuncia cada tanda aunque tenga la misma cantidad que la anterior", async () => {
+    const usuario = userEvent.setup();
+    estado.paginas = {
+      1: pagina([1], { paginas: 3 }),
+      2: pagina([2], { pagina: 2, paginas: 3 }),
+      3: pagina([3], { pagina: 3, paginas: 3 }),
+    };
+    banda();
+    await screen.findByRole("region");
+
+    await usuario.click(verMas()[0]);
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("1 new suggestion"));
+    const primero = screen.getByRole("status").firstElementChild;
+
+    await usuario.click(verMas()[0]);
+    await waitFor(() => expect(titulos()).toEqual(["Sugerida 3"]));
+    // Mismo texto, pero en un nodo nuevo: la región cambia y el lector lo lee.
+    expect(screen.getByRole("status").firstElementChild).not.toBe(primero);
+    expect(screen.getByRole("status")).toHaveTextContent("1 new suggestion");
+  });
+
+  it("si la renovación no trae nada y el botón se va, el foco pasa al título", async () => {
+    const usuario = userEvent.setup();
+    estado.paginas = { 1: pagina([1, 2], { paginas: 2 }) };
+    const { cambiar } = banda();
+    await screen.findByRole("region");
+
+    // El pool nuevo es más chico y solo trae lo que ya se mostró.
+    cambiar({ revision: 1, cantidad: 11 });
+    estado.paginas = { 1: pagina([2, 1], { paginas: 1 }) };
+    verMas()[0].focus();
+    await usuario.keyboard("{Enter}");
+
+    await waitFor(() =>
+      expect(screen.getByRole("heading", { name: "Suggested for this list" })).toHaveFocus()
+    );
+    expect(verMas()).toEqual([]);
+    expect(titulos()).toEqual(["Sugerida 1", "Sugerida 2"]);
+  });
+
   it("con el botón de abajo (celular), el foco vuelve al título de la banda", async () => {
     const usuario = userEvent.setup();
     estado.paginas = {

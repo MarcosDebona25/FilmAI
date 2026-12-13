@@ -95,7 +95,9 @@ export function ListSuggestions({
   const [agregando, setAgregando] = useState<string | null>(null);
   const [fallidos, setFallidos] = useState<string[]>([]);
   // Lo que anuncia la región `status` después de renovar (lectores de pantalla).
-  const [anuncio, setAnuncio] = useState("");
+  // `n` cambia en cada renovación: dos tandas de 12 dan el mismo texto, y sin
+  // un nodo nuevo la región no cambia y el lector no anuncia la segunda.
+  const [anuncio, setAnuncio] = useState({ texto: "", n: 0 });
   // Lo último que se dibujó: después de un `await`, `datos` del cierre ya es viejo.
   const datosActuales = useRef<Datos | null>(null);
   useEffect(() => {
@@ -177,10 +179,19 @@ export function ListSuggestions({
             }
           : actual
       );
-      if (nuevas.length) {
-        setAnuncio(t("lists.suggestions.refreshed", { count: nuevas.length }));
-        if (alPie) enfocar("h2");
-      }
+      if (nuevas.length)
+        setAnuncio((actual) => ({
+          texto: t("lists.suggestions.refreshed", { count: nuevas.length }),
+          n: actual.n + 1,
+        }));
+      // Sin renovaciones hechas ni posibles el botón se desmonta y se llevaría el
+      // foco a <body>: va al título de la banda, como desde el botón de abajo.
+      const renovacionesHechas = datos.renovaciones + (nuevas.length ? 1 : 0);
+      const quedaBoton =
+        renovacionesHechas +
+          Math.min(MAXIMO_RENOVACIONES - renovacionesHechas, pagina.paginas - pagina.pagina) >
+        0;
+      if ((alPie && nuevas.length) || !quedaBoton) enfocar("h2");
     } catch (motivo) {
       toast.error(mensajeDeError(motivo));
     } finally {
@@ -417,7 +428,7 @@ export function ListSuggestions({
         </>
       )}
       <p role="status" className="sr-only">
-        {anuncio}
+        <span key={anuncio.n}>{anuncio.texto}</span>
       </p>
     </section>
   );

@@ -1,7 +1,7 @@
 # Graph Report - FilmAI  (2026-12-13)
 
 ## Corpus Check
-- 842 files · ~867,982 words
+- 842 files · ~868,319 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `33f0aaf9`
+- Built from commit: `41e9ce3b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
