@@ -409,7 +409,11 @@ declare const messages: {
       "add": "Agregar",
       "addLabel": "Agregar {title} a {listName}",
       "showMore": "Ver más sugerencias",
-      "basisRecent": "Según lo que viste hace poco."
+      "basisRecent": "Según lo que viste hace poco.",
+      "noMore": "No hay más sugerencias",
+      "refreshesLeft": "{count, plural, one {Queda # renovación} other {Quedan # renovaciones}}",
+      "allSeen": "Ya viste todas las sugerencias para esta lista.",
+      "refreshed": "{count, plural, one {# sugerencia nueva} other {# sugerencias nuevas}}"
     },
     "watching": {
       "moreLabel": "Más acciones para {title}",

@@ -615,6 +615,11 @@ def _numero_de_pagina(valor):
 # sus sugerencias (el vector y la firma de la caché). Ver `docs/decisiones.md`.
 MAXIMO_SEMILLAS_VISTAS = 20
 
+# Las sugerencias de una lista se muestran de a 12 y «Show more suggestions»
+# reemplaza la tanda entera. El pool de 60 da 5 tandas: la inicial y 4
+# renovaciones como mucho (issue #255). La ficha sigue cortando de a 10.
+TAMANO_TANDA = 12
+
 
 class ListaSugerenciasView(TopesTMDBMixin, APIView):
     """«Sugeridas para esta lista»: títulos parecidos a los de una lista propia.
@@ -688,7 +693,11 @@ class ListaSugerenciasView(TopesTMDBMixin, APIView):
 
         excluir = vistos(request.user)
         resultados = similares.pagina(
-            pool, excluir_pares=excluir, numero=pagina, idioma=idioma
+            pool,
+            excluir_pares=excluir,
+            numero=pagina,
+            tamano=TAMANO_TANDA,
+            idioma=idioma,
         )
         similares.materializar_mostradas(resultados)
         logger.info(
@@ -707,7 +716,9 @@ class ListaSugerenciasView(TopesTMDBMixin, APIView):
             {
                 "results": resultados,
                 "pagina": pagina,
-                "paginas": similares.cantidad_de_paginas(pool, excluir_pares=excluir),
+                "paginas": similares.cantidad_de_paginas(
+                    pool, excluir_pares=excluir, tamano=TAMANO_TANDA
+                ),
                 "nombre_usado": pool.nombre_usado,
             }
         )

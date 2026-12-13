@@ -57,16 +57,33 @@ API errors MUST be shown by code in a toast.
 
 ### Requirement: Show more suggestions
 
+The band MUST show one set of 12 suggestions (the API pages them by 12).
 «Show more suggestions» MUST ask for the next page (`?pagina=N+1`) of the same
-pool and append the new suggestions below the current ones, with `aria-busy`
-while it loads. It MUST be hidden on the last page (`pagina >= paginas`), and
-the focus then moves to the first new suggestion. A failure MUST show a toast
-and keep the button to retry. If the list changed since the first page, the
-next request starts again at page 1 of the new pool, skipping what the band
-already shows.
+pool and REPLACE the whole set with it, never append below (13/12/2026, issue
+#255; canvas «List detail · suggestions that refresh»), with `aria-busy` while
+it loads. The initial set counts inside the pool of 60, so there MUST be at
+most 4 refreshes, fewer when the pool has fewer pages. A thin line of 2 px
+below the button, one segment per possible refresh, MUST turn one segment off
+per refresh; the exact count («2 refreshes left») MUST be the button's `title`
+and accessible description. When no refresh is left, the button MUST stay,
+disabled with `aria-disabled` (not `disabled`, so it keeps the focus), without
+the icon and the line, reading «No more suggestions». If the pool never
+allowed a refresh, the button MUST NOT be drawn. A region `status` MUST
+announce «N new suggestions». On desktop the focus stays on the button; on
+mobile (button below the list) it MUST move to the band's title. A failure
+MUST show a toast and keep the set and the button to retry. If the list
+changed since the first page, the next request starts again at page 1 of the
+new pool, skipping what the band already showed; a set with nothing new keeps
+the visible one and does not count as a refresh.
 
-#### Scenario: Last page
+#### Scenario: Refresh replaces the set
 
-- GIVEN `paginas` is 2 and page 1 is shown
+- GIVEN `paginas` is 3 and page 1 is shown
 - WHEN the user activates «Show more suggestions»
-- THEN page 2 is appended below and the button is no longer shown
+- THEN the 12 suggestions of page 2 replace those of page 1 and one segment of the line turns off
+
+#### Scenario: Refreshes used up
+
+- GIVEN a pool of 60 and the initial set shown
+- WHEN the user activates «Show more suggestions» 4 times
+- THEN the button reads «No more suggestions», is `aria-disabled` and keeps the focus

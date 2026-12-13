@@ -409,7 +409,11 @@ declare const messages: {
       "add": "Add",
       "addLabel": "Add {title} to {listName}",
       "showMore": "Show more suggestions",
-      "basisRecent": "Based on what you watched most recently."
+      "basisRecent": "Based on what you watched most recently.",
+      "noMore": "No more suggestions",
+      "refreshesLeft": "{count, plural, one {# refresh left} other {# refreshes left}}",
+      "allSeen": "You’ve seen every suggestion for this list.",
+      "refreshed": "{count, plural, one {# new suggestion} other {# new suggestions}}"
     },
     "watching": {
       "moreLabel": "More for {title}",

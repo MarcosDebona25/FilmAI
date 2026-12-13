@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { LoaderCircle, Plus } from "lucide-react";
+import { LoaderCircle, Plus, RefreshCw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
@@ -21,7 +21,28 @@ import {
 import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
-type Datos = { entradas: Sugerencia[]; pagina: number; paginas: number; nombreUsado: boolean };
+type Datos = {
+  entradas: Sugerencia[];
+  pagina: number;
+  paginas: number;
+  nombreUsado: boolean;
+  /** Cuántas veces se usó «Show more suggestions». */
+  renovaciones: number;
+};
+
+/**
+ * El pool tiene 60 títulos y la tanda inicial cuenta: 5 tandas de 12 son 4
+ * renovaciones como mucho (issue #255). El backend corta de a 12.
+ */
+export const MAXIMO_RENOVACIONES = 4;
+
+/** Renovaciones que quedan: las del tope y las que el pool todavía puede dar. */
+function restantes(datos: Datos) {
+  return Math.max(
+    0,
+    Math.min(MAXIMO_RENOVACIONES - datos.renovaciones, datos.paginas - datos.pagina)
+  );
+}
 
 /**
  * «Suggested for this list» (canvas, sección 14): banda abierta al final del
@@ -29,8 +50,11 @@ type Datos = { entradas: Sugerencia[]; pagina: number; paginas: number; nombreUs
  *
  * - No pide nada hasta ser `visible` por primera vez y después conserva lo que
  *   trajo: filtrar la grilla la oculta o la muestra, pero no la vuelve a pedir.
- * - «Show more suggestions» pide `?pagina=N+1` y agrega lo nuevo debajo; se
- *   oculta en la última página.
+ * - «Show more suggestions» pide `?pagina=N+1` y REEMPLAZA la tanda entera
+ *   (canvas, «List detail · suggestions that refresh»; issue #255). Lo hace
+ *   hasta 4 veces; una línea fina en tramos debajo del botón dice cuántas
+ *   quedan. Agotadas, el botón queda deshabilitado y dice «No more
+ *   suggestions». Si el pool nunca dio para renovar, el botón no se dibuja.
  * - `revision` cambia cuando la lista cambia (alta, baja, renombre). El backend
  *   arma entonces otro pool, con otro orden: el próximo «Show more» vuelve a la
  *   página 1 de ese pool y saltea lo que la banda ya mostró.
@@ -70,6 +94,10 @@ export function ListSuggestions({
   const [cargandoMas, setCargandoMas] = useState(false);
   const [agregando, setAgregando] = useState<string | null>(null);
   const [fallidos, setFallidos] = useState<string[]>([]);
+  // Lo que anuncia la región `status` después de renovar (lectores de pantalla).
+  // `n` cambia en cada renovación: dos tandas de 12 dan el mismo texto, y sin
+  // un nodo nuevo la región no cambia y el lector no anuncia la segunda.
+  const [anuncio, setAnuncio] = useState({ texto: "", n: 0 });
   // Lo último que se dibujó: después de un `await`, `datos` del cierre ya es viejo.
   const datosActuales = useRef<Datos | null>(null);
   useEffect(() => {
@@ -80,6 +108,7 @@ export function ListSuggestions({
   const revisionDelPool = useRef(revision);
   const seccion = useRef<HTMLElement>(null);
   const tituloId = useId();
+  const restantesId = useId();
 
   const pedir = (numero: number) =>
     apiFetch<PaginaSugerencias>(`/api/lists/${listaId}/suggestions/?pagina=${numero}`);
@@ -97,6 +126,7 @@ export function ListSuggestions({
           pagina: pagina.pagina,
           paginas: pagina.paginas,
           nombreUsado: pagina.nombre_usado,
+          renovaciones: 0,
         });
       },
       // Es un agregado de la pantalla: si falla, la lista sigue igual y la
@@ -115,8 +145,13 @@ export function ListSuggestions({
     });
   }
 
-  async function verMas() {
-    if (!datos || cargandoMas) return;
+  /**
+   * Reemplaza la tanda. `alPie` es el botón de abajo (celular): la tanda nueva
+   * empieza arriba, así que el foco vuelve al título de la banda y la página
+   * sube con él. El de arriba (escritorio) conserva el foco.
+   */
+  async function verMas(alPie: boolean) {
+    if (!datos || cargandoMas || restantes(datos) === 0) return;
     const revisionPedida = revision;
     let numero = revisionPedida === revisionDelPool.current ? datos.pagina + 1 : 1;
     setCargandoMas(true);
@@ -135,18 +170,28 @@ export function ListSuggestions({
       setDatos((actual) =>
         actual
           ? {
-              entradas: [...actual.entradas, ...nuevas],
+              // Sin nada nuevo, la tanda que se ve se queda: mejor eso que una banda vacía.
+              entradas: nuevas.length ? nuevas : actual.entradas,
               pagina: pagina.pagina,
               paginas: pagina.paginas,
               nombreUsado: pagina.nombre_usado,
+              renovaciones: actual.renovaciones + (nuevas.length ? 1 : 0),
             }
           : actual
       );
-      // En la última página el botón se va y se llevaría el foco.
-      if (pagina.pagina >= pagina.paginas)
-        enfocar(
-          nuevas.length ? `[data-sugerencia="${claveDeSugerencia(nuevas[0])}"] [data-titulo]` : "h2"
-        );
+      if (nuevas.length)
+        setAnuncio((actual) => ({
+          texto: t("lists.suggestions.refreshed", { count: nuevas.length }),
+          n: actual.n + 1,
+        }));
+      // Sin renovaciones hechas ni posibles el botón se desmonta y se llevaría el
+      // foco a <body>: va al título de la banda, como desde el botón de abajo.
+      const renovacionesHechas = datos.renovaciones + (nuevas.length ? 1 : 0);
+      const quedaBoton =
+        renovacionesHechas +
+          Math.min(MAXIMO_RENOVACIONES - renovacionesHechas, pagina.paginas - pagina.pagina) >
+        0;
+      if ((alPie && nuevas.length) || !quedaBoton) enfocar("h2");
     } catch (motivo) {
       toast.error(mensajeDeError(motivo));
     } finally {
@@ -181,7 +226,7 @@ export function ListSuggestions({
       onAgregada(item);
       const vecina = quedan[Math.min(Math.max(indice, 0), quedan.length - 1)];
       if (vecina) enfocar(`[data-sugerencia="${claveDeSugerencia(vecina)}"] [data-agregar]`);
-      else if (ahora.pagina < ahora.paginas) enfocar("[data-ver-mas]");
+      else if (restantes(ahora) > 0) enfocar("[data-ver-mas]");
       // Sin sugerencias ni «Show more» la banda desaparece entera: adentro no
       // queda dónde dejar el foco y, sin avisar, caería en <body>.
       else onAgotada();
@@ -193,26 +238,64 @@ export function ListSuggestions({
   }
 
   if (!visible || !datos) return null;
-  const hayMas = datos.pagina < datos.paginas;
+  const quedan = restantes(datos);
+  const hayMas = quedan > 0;
   // Nada para sugerir: la banda no se dibuja.
   if (datos.entradas.length === 0 && !hayMas) return null;
+  // Tramos de la línea: las renovaciones que este pool permitió desde el principio.
+  const tramos = datos.renovaciones + quedan;
+  const agotado = !hayMas;
+  const textoRestantes = hayMas
+    ? t("lists.suggestions.refreshesLeft", { count: quedan })
+    : t("lists.suggestions.allSeen");
 
-  const botonVerMas = (className: string) => (
-    <button
-      type="button"
-      data-ver-mas
-      onClick={() => void verMas()}
-      disabled={cargandoMas}
-      className={cn(
-        "h-11 flex-none cursor-pointer items-center gap-2 rounded-full bg-raised-2 px-4 text-sm font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-wait",
-        className
-      )}
+  const botonVerMas = (className: string, alPie: boolean) => (
+    // El `title` da el número exacto a quien pasa el mouse; la línea es solo una pista.
+    <span
+      className={cn("relative flex-none", className)}
+      title={hayMas ? textoRestantes : undefined}
     >
-      {cargandoMas && (
-        <LoaderCircle aria-hidden="true" className="size-4 motion-safe:animate-spin" />
+      <button
+        type="button"
+        data-ver-mas
+        onClick={() => void verMas(alPie)}
+        // `aria-disabled` y no `disabled`: el botón no pierde el foco al cargar
+        // ni al agotarse, y el lector anuncia que ya no hace nada.
+        aria-disabled={cargandoMas || agotado}
+        aria-describedby={restantesId}
+        className={cn(
+          "inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+          agotado
+            ? "cursor-not-allowed bg-transparent text-fg-3 shadow-[inset_0_0_0_1px_var(--line)]"
+            : "cursor-pointer bg-raised-2 text-foreground hover:bg-line aria-disabled:cursor-wait"
+        )}
+      >
+        {cargandoMas ? (
+          <LoaderCircle aria-hidden="true" className="size-4 motion-safe:animate-spin" />
+        ) : (
+          !agotado && <RefreshCw aria-hidden="true" className="size-4" />
+        )}
+        {t(agotado ? "lists.suggestions.noMore" : "lists.suggestions.showMore")}
+      </button>
+      {hayMas && (
+        <span
+          aria-hidden="true"
+          data-tramos
+          className="pointer-events-none absolute inset-x-[1.125rem] -bottom-[0.5625rem] flex gap-[3px]"
+        >
+          {Array.from({ length: tramos }, (_, indice) => (
+            <span
+              key={indice}
+              data-encendido={indice < quedan || undefined}
+              className={cn(
+                "h-0.5 flex-1 rounded-full transition-colors duration-300",
+                indice < quedan ? "bg-fg-3" : "bg-line"
+              )}
+            />
+          ))}
+        </span>
       )}
-      {t("lists.suggestions.showMore")}
-    </button>
+    </span>
   );
 
   return (
@@ -242,7 +325,7 @@ export function ListSuggestions({
                 )}
           </p>
         </div>
-        {hayMas && botonVerMas("ml-auto hidden md:inline-flex")}
+        {tramos > 0 && botonVerMas("ml-auto hidden md:inline-flex", false)}
       </div>
 
       {datos.entradas.length > 0 && (
@@ -336,7 +419,17 @@ export function ListSuggestions({
         </ul>
       )}
 
-      {hayMas && botonVerMas("inline-flex self-start md:hidden")}
+      {tramos > 0 && (
+        <>
+          {botonVerMas("inline-flex self-start md:hidden", true)}
+          <span id={restantesId} className="sr-only">
+            {textoRestantes}
+          </span>
+        </>
+      )}
+      <p role="status" className="sr-only">
+        <span key={anuncio.n}>{anuncio.texto}</span>
+      </p>
     </section>
   );
 }

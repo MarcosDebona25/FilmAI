@@ -101,7 +101,8 @@ Shown TMDB results MUST be enqueued for materialization.
 The engine MUST build a pool of at most 60 titles, shuffled with weights that
 favour the closest, using a seed derived from the cache key, so the same key
 always gives the same order. Pages MUST be slices of 10 of the pool after
-removing the per-user exclusions.
+removing the per-user exclusions; the list suggestions endpoint uses slices of
+12, so a full pool gives 5 sets (13/12/2026, issue #255).
 
 The title page is the exception: it MUST NOT shuffle. Its pool keeps strict
 relevance order (21/11/2026): local candidates under the distance limit by
@@ -157,7 +158,7 @@ part of the signature (19/11/2026). `pagina` MUST be an integer ≥ 1 (default 1
 anything else MUST answer 400 (Bad Request). The answer MUST be `{results,
 pagina, paginas, nombre_usado}`, each result with `id_tmdb`, `tipo`, `titulo`,
 `poster`, `anio`, `calificacion_promedio`, `campos_en_ingles` and `origen`;
-there is a next page while `pagina < paginas`. The pool MUST be cached under a signature of the model, the language, the
+there is a next page while `pagina < paginas`. Pages hold 12 results. The pool MUST be cached under a signature of the model, the language, the
 normalized name and the list's productions; «Vistas» MUST be removed after the
 cache. An empty list MUST answer 200 (OK) with no results and no TMDB call.
 
