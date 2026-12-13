@@ -34,7 +34,7 @@ from catalogo.presupuesto import (
     contar_llamadas,
     registrar_llamada,
 )
-from catalogo.services.browse import explorar
+from catalogo.services.explore import explorar
 
 _PAGINA_VACIA = {"page": 1, "total_pages": 0, "total_results": 0, "results": []}
 
@@ -151,6 +151,25 @@ class PresupuestoPorPedidoTests(SimpleTestCase):
             explorar(Mock(search=Mock(side_effect=search)), q="dune", tipo="all")
 
         self.assertEqual(contador.total, 10)
+
+    def test_todo_con_orden_no_pasa_de_10_llamadas(self):
+        # «Todo» sin texto con un orden lee 5 páginas de `discover` por tipo
+        # (24/11/2026): el mismo máximo que la búsqueda con texto.
+        def discover(tipo, genero, anio, min_rating, page, **extra):
+            registrar_llamada()
+            return {
+                "total_pages": 50,
+                "total_results": 1000,
+                "results": [{"id": page, "poster_path": "/a.jpg"}],
+            }
+
+        with contar_llamadas() as contador:
+            explorar(
+                Mock(discover=Mock(side_effect=discover)), tipo="all", orden="nota-desc"
+            )
+
+        self.assertEqual(contador.total, 10)
+        self.assertLessEqual(contador.total, MAX_LLAMADAS_POR_PEDIDO)
 
 
 class PresupuestoEnLaVistaTests(TestCase):

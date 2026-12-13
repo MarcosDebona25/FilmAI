@@ -263,7 +263,11 @@ class CandidatosTests(BaseSimilares):
         self.produccion("Una", vector_a(0.1))
         with connection.cursor() as cursor:
             cursor.execute("SHOW hnsw.iterative_scan")
-            self.assertEqual(cursor.fetchone()[0], "off")
+            # El valor por defecto depende de la versión: `off` hasta pgvector
+            # 0.8 y `strict_order` desde 1.0 (la imagen `pg16` del CI subió a
+            # 1.0.0 en diciembre de 2026). Lo que importa es que no sea el de
+            # `candidatos`, así el cambio de abajo se nota.
+            self.assertNotEqual(cursor.fetchone()[0], "relaxed_order")
 
         candidatos(vector_a(0), excluir_ids=[])
 

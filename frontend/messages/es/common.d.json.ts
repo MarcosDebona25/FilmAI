@@ -23,7 +23,7 @@ declare const messages: {
       "termsUpdated": "Última actualización: {date}",
       "termsOnPage": "En esta página",
       "termsQuestions": "¿Tenés dudas? Escribinos a {email}.",
-      "browse": "Explorar"
+      "explore": "Explorar"
     },
     "account": {
       "userMenuLabel": "Menú de {name}",
@@ -131,7 +131,9 @@ declare const messages: {
       "newest": "Más recientes",
       "oldest": "Más antiguas",
       "highestRating": "Mayor calificación",
-      "lowestRating": "Menor calificación"
+      "lowestRating": "Menor calificación",
+      "popular": "Populares",
+      "mostVoted": "Más votados"
     },
     "fields": {
       "optionalHint": "(opcional)",
@@ -407,7 +409,11 @@ declare const messages: {
       "add": "Agregar",
       "addLabel": "Agregar {title} a {listName}",
       "showMore": "Ver más sugerencias",
-      "basisRecent": "Según lo que viste hace poco."
+      "basisRecent": "Según lo que viste hace poco.",
+      "noMore": "No hay más sugerencias",
+      "refreshesLeft": "{count, plural, one {Queda # renovación} other {Quedan # renovaciones}}",
+      "allSeen": "Ya viste todas las sugerencias para esta lista.",
+      "refreshed": "{count, plural, one {# sugerencia nueva} other {# sugerencias nuevas}}"
     },
     "watching": {
       "moreLabel": "Más acciones para {title}",
@@ -474,6 +480,9 @@ declare const messages: {
       "role": "{role, select, director {{gender, select, female {Directora} male {Director} other {Dirección}}} other {{gender, select, female {Actriz} male {Actor} other {Actuación}}}}",
       "remove": "Quitar el filtro {name}",
       "lookingFor": "¿Buscabas a {name}? <link>Ver sus producciones</link>"
+    },
+    "sort": {
+      "sortedBy": "Ordenado por <valor>{sortLabel}</valor>"
     }
   },
   "reviews": {

@@ -1,4 +1,4 @@
-"""Pruebas del filtro por persona de Buscar (13/11/2026): `browse/?persona=&rol=`.
+"""Pruebas del filtro por persona de Buscar (13/11/2026): `explore/?persona=&rol=`.
 
 El diseño está en `openspec/specs/search-ui/spec.md` y `docs/decisiones.md` (13/11/2026). TMDB se
 reemplaza por un servicio falso que responde las filmografías reales de tres
@@ -21,8 +21,8 @@ from django.test import SimpleTestCase
 from catalogo.cache import TMDBClientCache
 from catalogo.client import TMDBClient
 from catalogo.exceptions import TMDBNotFound, TMDBServerError
-from catalogo.services.browse import explorar
-from catalogo.tests_browse import BrowseBase, TMDBFalso
+from catalogo.services.explore import explorar
+from catalogo.tests_explore import ExploreBase, TMDBFalso
 
 DATOS = json.loads(
     (Path(__file__).parent / "test_datos" / "tmdb_buscar_personas.json").read_text()
@@ -32,7 +32,7 @@ NOLAN, GILLIGAN, HANKS = 525, 66633, 31
 
 
 class TMDBFalsoPersonas(TMDBFalso):
-    """El de `tests_browse`, más el detalle y los créditos de las 3 personas."""
+    """El de `tests_explore`, más el detalle y los créditos de las 3 personas."""
 
     def get_person_detail(self, id_persona):
         self.llamadas.append(("person_detail", id_persona))
@@ -48,7 +48,7 @@ class TMDBFalsoPersonas(TMDBFalso):
         return copy.deepcopy(PERSONAS[str(id_persona)])
 
 
-class PersonaBase(BrowseBase):
+class PersonaBase(ExploreBase):
     Falso = TMDBFalsoPersonas
 
     def titulos(self, datos):
@@ -219,7 +219,7 @@ class FiltrosEnMemoriaTests(PersonaBase):
         )
 
     def test_a_estrenar(self):
-        with patch("catalogo.services.browse.hoy", return_value=date(2026, 6, 1)):
+        with patch("catalogo.services.explore.hoy", return_value=date(2026, 6, 1)):
             datos = self.ok(persona=NOLAN, rol="director", a_estrenar="true")
 
         self.assertEqual(self.titulos(datos), ["The Odyssey"])
@@ -382,3 +382,48 @@ class CostoTests(SimpleTestCase):
         self.pedir(page=2)
         self.pedir(tipo="movie")
         self.assertEqual(self.pedidos, [])
+
+
+class OrdenTests(PersonaBase):
+    """El orden (24/11/2026) también ordena la filmografía, en memoria."""
+
+    def todos(self, **params):
+        datos = self.ok(persona=NOLAN, **params)
+        items = list(datos["results"])
+        for n in range(2, datos["total_pages"] + 1):
+            items += self.ok(persona=NOLAN, page=n, **params)["results"]
+        return items
+
+    def test_por_fecha_de_la_mas_nueva_a_la_mas_vieja_y_sin_fecha_al_final(self):
+        items = self.todos(orden="fecha-desc")
+
+        fechas = [i.get("release_date") or i.get("first_air_date") or "" for i in items]
+        con_fecha = [f for f in fechas if f]
+        self.assertEqual(con_fecha, sorted(con_fecha, reverse=True))
+        self.assertEqual(fechas, con_fecha + [""] * (len(fechas) - len(con_fecha)))
+
+    def test_mas_viejos(self):
+        items = self.todos(orden="fecha-asc")
+
+        fechas = [i.get("release_date") or i.get("first_air_date") or "" for i in items]
+        con_fecha = [f for f in fechas if f]
+        self.assertEqual(con_fecha, sorted(con_fecha))
+
+    def test_por_nota_los_de_pocos_votos_van_al_final(self):
+        items = self.todos(orden="nota-desc")
+
+        votos = [i.get("vote_count") or 0 for i in items]
+        firmes = sum(1 for v in votos if v >= 200)
+        self.assertTrue(0 < firmes < len(items))
+        self.assertTrue(all(v >= 200 for v in votos[:firmes]))
+        notas = [i["vote_average"] for i in items[:firmes]]
+        self.assertEqual(notas, sorted(notas, reverse=True))
+
+    def test_mas_votados(self):
+        items = self.todos(orden="votos-desc")
+
+        votos = [i.get("vote_count") or 0 for i in items]
+        self.assertEqual(votos, sorted(votos, reverse=True))
+
+    def test_popular_es_el_orden_de_siempre(self):
+        self.assertEqual(self.todos(orden="popular"), self.todos())

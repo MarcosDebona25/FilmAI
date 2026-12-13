@@ -27,7 +27,7 @@ from catalogo.tests_similares import (
 )
 from listas.factories import ListaFactory
 from listas.models import ClaveLista, Tiene
-from listas.views import MAXIMO_SEMILLAS_VISTAS
+from listas.views import MAXIMO_SEMILLAS_VISTAS, TAMANO_TANDA
 from usuarios.factories import UsuarioFactory
 
 
@@ -166,11 +166,11 @@ class ParametroPaginaTests(BaseSugerencias):
         respuesta = self.api.get(self.url(lista))
 
         self.assertEqual(respuesta.json()["pagina"], 1)
-        self.assertEqual(len(respuesta.json()["results"]), 10)
+        self.assertEqual(len(respuesta.json()["results"]), TAMANO_TANDA)
 
     def test_las_paginas_traen_titulos_distintos_y_pasada_la_ultima_viene_vacia(self):
         lista = self.lista_con(self.produccion("Semilla", vector_a(0)))
-        self.vecinas(25)
+        self.vecinas(30)
 
         primera = self.api.get(self.url(lista, 1))
         segunda = self.api.get(self.url(lista, 2))
@@ -178,8 +178,9 @@ class ParametroPaginaTests(BaseSugerencias):
         cuarta = self.api.get(self.url(lista, 4))
 
         self.assertEqual(primera.json()["paginas"], 3)
+        self.assertEqual(len(primera.json()["results"]), 12)
         self.assertFalse(set(self.ids(primera)) & set(self.ids(segunda)))
-        self.assertEqual(len(tercera.json()["results"]), 5)
+        self.assertEqual(len(tercera.json()["results"]), 6)
         self.assertEqual(cuarta.status_code, 200)
         self.assertEqual(cuarta.json()["results"], [])
         self.assertEqual(cuarta.json()["pagina"], 4)
@@ -196,17 +197,30 @@ class ParametroPaginaTests(BaseSugerencias):
                 self.assertEqual(cuerpo["pagina"] < cuerpo["paginas"], queda_otra)
 
     def test_paginas_no_cuenta_lo_que_se_le_saca_al_usuario(self):
-        # 12 candidatas menos 2 vistas son 10: una sola página, sin «ver más».
+        # 14 candidatas menos 2 vistas son 12: una sola tanda, sin «ver más».
         lista = self.lista_con(self.produccion("Semilla", vector_a(0)))
-        vecinas = self.vecinas(12)
+        vecinas = self.vecinas(14)
         vistas = self.usuario.listas.get(clave=ClaveLista.VISTAS)
         for produccion in vecinas[:2]:
             Tiene.objects.create(lista=vistas, produccion=produccion)
 
         cuerpo = self.api.get(self.url(lista)).json()
 
-        self.assertEqual(len(cuerpo["results"]), 10)
+        self.assertEqual(len(cuerpo["results"]), 12)
         self.assertEqual((cuerpo["pagina"], cuerpo["paginas"]), (1, 1))
+
+    def test_un_pool_lleno_da_cinco_tandas_de_doce(self):
+        # El pool de 60 cuenta la tanda inicial: 5 tandas, o sea 4 renovaciones
+        # de «Show more suggestions» como mucho (issue #255).
+        lista = self.lista_con(self.produccion("Semilla", vector_a(0)))
+        self.vecinas(80)
+
+        quinta = self.api.get(self.url(lista, 5)).json()
+        sexta = self.api.get(self.url(lista, 6)).json()
+
+        self.assertEqual(quinta["paginas"], 5)
+        self.assertEqual(len(quinta["results"]), TAMANO_TANDA)
+        self.assertEqual(sexta["results"], [])
 
 
 class ContenidoTests(BaseSugerencias):
@@ -428,14 +442,14 @@ class SugerenciasDeVistasTests(BaseSugerencias):
         Tiene.objects.create(
             lista=self.vistas, produccion=self.produccion("Semilla", vector_a(0))
         )
-        self.vecinas(25)
+        self.vecinas(30)
 
         primera = self.api.get(self.url(self.vistas, 1))
         tercera = self.api.get(self.url(self.vistas, 3))
 
         self.assertEqual(primera.json()["paginas"], 3)
-        self.assertEqual(len(primera.json()["results"]), 10)
-        self.assertEqual(len(tercera.json()["results"]), 5)
+        self.assertEqual(len(primera.json()["results"]), 12)
+        self.assertEqual(len(tercera.json()["results"]), 6)
 
 
 class TopeDeSemillasDeVistasTests(BaseSugerencias):

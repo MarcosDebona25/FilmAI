@@ -144,11 +144,15 @@ export function AccountProvider({
   }, [limpiar, router]);
 
   useEffect(() => {
-    if (isAccessPath(pathname)) sinCookies.current = false;
+    // El landing (`/`) cuenta como pantalla de acceso por el diseño (sin barra),
+    // pero ahí no se inicia sesión: no reabre la pregunta ni pide el perfil.
+    // Antes lo pedía siempre, y todo visitante sin cookies veía tres 401
+    // (Unauthorized) en la consola (issue #253).
+    if (isAccessPath(pathname) && pathname !== routes.home) sinCookies.current = false;
     if (
-      ([routes.login, routes.register, routes.completeSignup] as readonly string[]).includes(
-        pathname
-      ) ||
+      (
+        [routes.home, routes.login, routes.register, routes.completeSignup] as readonly string[]
+      ).includes(pathname) ||
       sinCookies.current ||
       perfilCargado.current
     ) {

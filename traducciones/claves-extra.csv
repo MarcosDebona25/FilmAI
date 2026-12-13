@@ -263,4 +263,11 @@ search.person.role,,label,"role, gender","{role, select, director {{gender, sele
 search.person.remove,,label,name,Quitar el filtro {name},Remove filter {name},aprobado
 search.person.lookingFor,,label,name,¿Buscabas a {name}? <link>Ver sus producciones</link>,Looking for {name}? <link>See their titles</link>,aprobado
 lists.suggestions.basisRecent,,label,,Según lo que viste hace poco.,Based on what you watched most recently.,aprobado
-nav.main.browse,,label,,Explorar,Browse,aprobado
+nav.main.explore,,label,,Explorar,Explore,aprobado
+common.sort.popular,,label,,Populares,Popular,aprobado
+common.sort.mostVoted,,label,,Más votados,Most voted,aprobado
+search.sort.sortedBy,,label,sortLabel,Ordenado por <valor>{sortLabel}</valor>,Sorted by <valor>{sortLabel}</valor>,aprobado
+lists.suggestions.noMore,,label,,No hay más sugerencias,No more suggestions,aprobado
+lists.suggestions.refreshesLeft,,label,,"{count, plural, one {Queda # renovación} other {Quedan # renovaciones}}","{count, plural, one {# refresh left} other {# refreshes left}}",aprobado
+lists.suggestions.allSeen,,label,,Ya viste todas las sugerencias para esta lista.,You’ve seen every suggestion for this list.,aprobado
+lists.suggestions.refreshed,,status,,"{count, plural, one {# sugerencia nueva} other {# sugerencias nuevas}}","{count, plural, one {# new suggestion} other {# new suggestions}}",aprobado

@@ -14,6 +14,7 @@ import {
   ultimaBusqueda,
   urlDeBusqueda,
   urlDePersona,
+  type Orden,
 } from "@/lib/search";
 
 describe("busquedaDesdeUrl", () => {
@@ -33,6 +34,7 @@ describe("busquedaDesdeUrl", () => {
       pagina: 2,
       persona: null,
       rol: null,
+      orden: "popular",
     });
   });
 
@@ -87,7 +89,7 @@ describe("«A estrenar»", () => {
     expect(busqueda.anio).toBe("proximos");
     expect(urlDeBusqueda(busqueda)).toBe("/search?q=avatar&year=upcoming");
     expect(consultaApi(busqueda)).toBe(
-      "/api/catalogo/browse/?q=avatar&tipo=all&a_estrenar=true&page=1"
+      "/api/catalogo/explore/?q=avatar&tipo=all&a_estrenar=true&page=1"
     );
     expect(filtrosActivos(busqueda)).toBe(1);
   });
@@ -103,7 +105,7 @@ describe("«A estrenar»", () => {
 });
 
 describe("consultaApi", () => {
-  it("traduce al contrato de browse/ (nota con +, «Menos de 5» como m5)", () => {
+  it("traduce al contrato de explore/ (nota con +, «Menos de 5» como m5)", () => {
     expect(
       consultaApi({
         ...BUSQUEDA_VACIA,
@@ -113,10 +115,39 @@ describe("consultaApi", () => {
         nota: "8",
         pagina: 3,
       })
-    ).toBe("/api/catalogo/browse/?q=dune&tipo=all&genero=878&anio=2021&nota=8%2B&page=3");
+    ).toBe("/api/catalogo/explore/?q=dune&tipo=all&genero=878&anio=2021&nota=8%2B&page=3");
     expect(consultaApi({ ...BUSQUEDA_VACIA, nota: "lt5" })).toBe(
-      "/api/catalogo/browse/?tipo=all&nota=m5&page=1"
+      "/api/catalogo/explore/?tipo=all&nota=m5&page=1"
     );
+  });
+});
+
+describe("orden", () => {
+  it("va a la URL como sort= y vuelve igual; popular se omite", () => {
+    const busqueda = { ...BUSQUEDA_VACIA, orden: "highest" as const };
+
+    expect(urlDeBusqueda(busqueda)).toBe("/search?sort=highest");
+    expect(busquedaDesdeUrl(new URLSearchParams("sort=highest"))).toEqual(busqueda);
+    expect(urlDeBusqueda({ ...BUSQUEDA_VACIA, orden: "popular" })).toBe("/search");
+  });
+
+  it("un valor desconocido en la URL es popular", () => {
+    expect(busquedaDesdeUrl(new URLSearchParams("sort=title"))).toEqual(BUSQUEDA_VACIA);
+  });
+
+  it("la API recibe el orden de explore/, y nada si es popular", () => {
+    const api = (orden: Orden) => consultaApi({ ...BUSQUEDA_VACIA, orden });
+
+    expect(api("popular")).toBe("/api/catalogo/explore/?tipo=all&page=1");
+    expect(api("newest")).toContain("&orden=fecha-desc&");
+    expect(api("oldest")).toContain("&orden=fecha-asc&");
+    expect(api("highest")).toContain("&orden=nota-desc&");
+    expect(api("lowest")).toContain("&orden=nota-asc&");
+    expect(api("most-voted")).toContain("&orden=votos-desc&");
+  });
+
+  it("no cuenta como filtro activo", () => {
+    expect(filtrosActivos({ ...BUSQUEDA_VACIA, orden: "newest" })).toBe(0);
   });
 });
 
@@ -201,7 +232,7 @@ describe("opcionesDeAnio", () => {
 
     expect(busqueda.anio).toBe("1980s");
     expect(urlDeBusqueda(busqueda)).toBe("/search?year=1980s");
-    expect(consultaApi(busqueda)).toBe("/api/catalogo/browse/?tipo=all&decada=1980&page=1");
+    expect(consultaApi(busqueda)).toBe("/api/catalogo/explore/?tipo=all&decada=1980&page=1");
     // Lo que no es una década válida se ignora.
     expect(busquedaDesdeUrl(new URLSearchParams("year=1985s")).anio).toBeNull();
     expect(busquedaDesdeUrl(new URLSearchParams("year=1890s")).anio).toBeNull();
@@ -220,7 +251,7 @@ describe("persona en la búsqueda", () => {
       tipo: "movie",
     });
     expect(consultaApi(nolan)).toBe(
-      "/api/catalogo/browse/?tipo=all&persona=525&rol=director&page=1"
+      "/api/catalogo/explore/?tipo=all&persona=525&rol=director&page=1"
     );
   });
 

@@ -1022,6 +1022,50 @@ Pendiente de la revisión de arquitectura del 13/11/2026 (H3). Hasta ahora el ú
 **Tests**: `chatbot/tests_plazo.py` (reloj y corte simulados, sin dormir), `catalogo/tests_plazo.py` y un caso de punta a punta en `tests_sse.py`. Ningún test existente cambió. Specs: `openspec/specs/chat-api/spec.md` («Bounded turn») y `contracts/sse-chat.md` («Límites»).
 Archivos: `backend/chatbot/plazo.py`, `orquestador.py`, `views.py`, `llm.py`, `backend/catalogo/plazo.py`, `client.py`, `services/semantica.py`, `backend/filmai/settings.py`, `.env.example`, `backend/chatbot/README.md`
 
+### 23/11/2026 — Chatbot: qué queda de la revisión de arquitectura (pendiente 12)
+
+La revisión de arquitectura del 13/11/2026 dejó pendientes numerados («H») que no estaban versionados. Ya estaban hechos H5 (#221) y H3 (#222). Gonza revisó el resto contra el código de `develop` y decidió:
+
+- **H11, hecho**: las variables del system (perfil, «Ya recomendados», tarjetas del último mensaje, fecha e idioma) van después de las instrucciones fijas (`armar_sistema` en `chatbot/prompts.py`), así que el prefijo que cachea el proveedor no cambia entre pedidos.
+- **H10, abierto, importancia media**: si la conexión se corta a mitad de la respuesta, `enviarMensaje` (`frontend/lib/chat.ts`) lanza `network_error` y `ChatProvider` muestra el error, aunque el servidor haya terminado y guardado el turno. El usuario recién ve la respuesta al volver a cargar el historial. Propuesta: después de un `network_error`, volver a pedir la página más reciente del historial. Es el único de la lista que el usuario nota.
+- **Campos verificables en el set dorado, abierto, importancia media**: cada caso de `golden.yaml` tiene solo un texto `espera` que se revisa a mano. Se suman campos que el comando `chatear --golden` chequea solo (por ejemplo tools esperadas, si tiene que haber tarjetas, tiempo máximo según `rnf6`). Facilita medir los cambios del prompt, entre ellos H8.
+- **H8, abierto, importancia baja**: el prompt ya dice que los resultados de tools y los extractos de reseñas son datos y no instrucciones, pero las reseñas van mezcladas en el perfil entre «…», sin un bloque delimitado. Delimitarlas es una defensa extra contra la inyección de prompt; se mide con el set dorado antes de cambiar el formato.
+- **H13, descartado**: que las tools acepten el `ref` de una tarjeta en vez de `id_tmdb` y `tipo`. El prompt ya hace que el modelo reuse los `[[ref]]` de «Tarjetas de tu último mensaje» sin buscar de nuevo, y cambiar los esquemas no trae una mejora medible. Si en uso real el modelo se equivoca de `id_tmdb`, se trata como un bug nuevo.
+
+Archivos: `docs/05_Plan_de_Desarrollo.md` (pendiente 12), `docs/decisiones.md`
+
+### 25/11/2026 — Chatbot: recuperar la respuesta tras un corte de red (H10)
+
+**Decisión (Gonza, 23/11/2026)**: si el stream se corta y el servidor había guardado la respuesta, se muestra y el corte pasa desapercibido; el error aparece solo si la respuesta no está.
+
+- **Alcance real**: si el servidor detecta el corte antes de guardar, cancela el turno y no hay nada que recuperar (contrato de B-03, no cambia). Se recupera cuando el corte cae durante o después del guardado, o cuando el servidor no se entera y termina igual.
+- **Cómo**: `buscarTurnoGuardado` (`lib/chat.ts`) pide la página más reciente hasta dos veces, con 2 s de espera y un tope de 5 s por pedido. Acepta la pareja solo si la pregunta coincide y su id es mayor que el último conocido al enviar. Si el primer pedido falla también hace el segundo, porque la red puede volver enseguida; el peor caso son 12 s.
+- **Mientras busca**, queda a la vista lo parcial y se puede cancelar; cancelar o cerrar sesión gana.
+- **No busca** si no llegó ningún evento (el pedido probablemente no llegó) ni si el historial conocido no está al día (primera carga pendiente o fallida, o un cancel o corte sin refrescar o con el refresco en vuelo): una pregunta repetida se confundiría con una vieja. Sin recuperación, la próxima apertura vuelve a pedir lo reciente.
+
+Archivos: `frontend/lib/chat.ts`, `frontend/components/ChatProvider.tsx`, `frontend/tests/chat-provider.test.tsx`, `frontend/tests/chat-recuperar.test.ts`, `frontend/e2e/chat-calidad.spec.ts`, `openspec/specs/chat-ui/spec.md`, `contracts/sse-chat.md`
+
+### 25/11/2026 — Descartado `cortada` en `fin`, y pendiente 9 fuera del alcance
+
+Decisiones de Gonza:
+
+- **`"cortada": true` en el evento `fin` (propuesta del #222): descartado.** El «…» con que termina una respuesta cortada por tiempo ya lo indica, y el contrato SSE no cambia.
+- **Perfil público y notificaciones por correo (pendiente 9): fuera del alcance por ahora**, como posible implementación futura. Qué hacer con los controles de Settings que hoy no tienen efecto queda sin decidir.
+
+Archivos: `docs/decisiones.md`, `docs/05_Plan_de_Desarrollo.md`
+
+### 25/11/2026 — Chatbot: campos verificables en el set dorado (pendiente 12)
+
+Cada caso de `golden.yaml` puede llevar `verifica`, que `chatear --golden` chequea solo: `tools`, `alguna_tool`, `sin_tools`, `sin_argumentos` y `tarjetas: [mín, máx]`. El tiempo ya se medía con `rnf6`. Un campo mal escrito es un error al cargar, porque un chequeo que no existe pasaría siempre. Una falla no corta la corrida: el modelo varía entre corridas y el total sirve para comparar antes y después de un cambio. Descartado: chequear títulos (cambian con el idioma) y el texto (lo revisa una persona con `espera`). Los chequeos de los 24 casos salen de su `espera`; corridos contra DeepSeek el 25/11/2026 con `usuario001`: 22 de 24 en ok. Las dos fallas con 0 tarjetas fueron por Ollama frío (12 a 15 s, el plazo cortó las tools); repetidas con el modelo cargado salieron tarjetas en las dos. `sin_filtros_de_mas` sigue en falla las dos veces por un defecto real: el modelo manda `nota_minima: 7` sin que se la pidan. No se aflojó el chequeo.
+
+Archivos: `backend/chatbot/management/commands/chatear.py`, `backend/chatbot/golden.yaml`, `backend/chatbot/tests_chatear_golden.py`, `backend/chatbot/README.md`, `docs/05_Plan_de_Desarrollo.md`
+
+### 25/11/2026 — Chatbot: `titulos_sin_tarjeta` en la línea «Turno:»
+
+Mide cuántos títulos recomendados quedan sin tarjeta por el tope de 3 (propuesto el 15/11/2026). Es `mencionados - tarjetas - saga_descartadas`: una parte de saga salteada ya tiene su contador. No cambia lo que ve el usuario. Una parte de saga que viene después de llenar el tope no se llega a mirar y cuenta acá. En la red sin marcadores cuenta los candidatos que el texto nombra, recomendados o no: al medir conviene filtrar `tarjetas=red_sin_marcadores`.
+
+Archivos: `backend/chatbot/orquestador.py`, `backend/chatbot/tests_marcadores.py`, `backend/chatbot/README.md`
+
 ---
 
 ## Multiidioma
@@ -1126,28 +1170,28 @@ Resend va primero; si no puede tomar un mensaje, ese mismo mensaje sale por Brev
 
 **Decisiones D-1 a D-6, aceptadas por el usuario el 22/11/2026 tal como se proponían:**
 
-| #   | Decisión                                                                                                                                                                                         |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| #   | Decisión                                                                                                                                                                                          |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | D-1 | 401 (Unauthorized) y 403 (Forbidden) de Resend pasan a Brevo: una clave inválida o revocada es justo el caso «proveedor inutilizable». Cada paso al respaldo se loguea en `WARNING` con el motivo |
-| D-2 | Un timeout de lectura de Resend también pasa a Brevo: un duplicado es inofensivo (los dos enlaces valen) y un correo que falta bloquea la cuenta. La `Idempotency-Key` de Resend no ayuda       |
-| D-3 | Se mantienen los topes por correo y por IP, sin tope global; solo cambia el comentario de `settings.py`                                                                                          |
-| D-4 | `email_unavailable` con 503 (Service Unavailable) en registro y reenvío; registro atómico; el reset sigue con el 200 (OK) genérico                                                               |
-| D-5 | Variables propias `BREVO_FROM_EMAIL` y `BREVO_TEST_RECIPIENT` (Brevo no puede enviar como `onboarding@resend.dev`)                                                                               |
-| D-6 | `httpx` como cliente de Brevo (un solo endpoint, ya es dependencia y tiene transporte de prueba); descartado `django-anymail`, que reemplazaría también el SDK de Resend                         |
+| D-2 | Un timeout de lectura de Resend también pasa a Brevo: un duplicado es inofensivo (los dos enlaces valen) y un correo que falta bloquea la cuenta. La `Idempotency-Key` de Resend no ayuda         |
+| D-3 | Se mantienen los topes por correo y por IP, sin tope global; solo cambia el comentario de `settings.py`                                                                                           |
+| D-4 | `email_unavailable` con 503 (Service Unavailable) en registro y reenvío; registro atómico; el reset sigue con el 200 (OK) genérico                                                                |
+| D-5 | Variables propias `BREVO_FROM_EMAIL` y `BREVO_TEST_RECIPIENT` (Brevo no puede enviar como `onboarding@resend.dev`)                                                                                |
+| D-6 | `httpx` como cliente de Brevo (un solo endpoint, ya es dependencia y tiene transporte de prueba); descartado `django-anymail`, que reemplazaría también el SDK de Resend                          |
 
 **Qué errores pasan a Brevo.** Solo cuando el primer proveedor levantó error; un 2xx es definitivo y un mensaje aceptado nunca se reenvía. Un intento por proveedor, porque el pedido HTTP espera (los reintentos son de Q-08).
 
-| Falla                                                                  | ¿Pasa a Brevo?                                              |
-| ---------------------------------------------------------------------- | ----------------------------------------------------------- |
-| Conexión, DNS, TLS o timeout                                           | Sí                                                          |
-| 5xx                                                                    | Sí                                                          |
-| 429 (Too Many Requests): límite, cuota diaria o mensual                | Sí                                                          |
-| 402 (Payment Required)                                                 | Sí                                                          |
-| 401 (Unauthorized) o 403 (Forbidden): clave, IP o remitente            | Sí (D-1)                                                    |
-| 400 (Bad Request) o 422 (Unprocessable Entity): datos del mensaje, en el primer proveedor | No: los mismos datos fallarían igual; se levanta de inmediato |
+| Falla                                                                                                                                    | ¿Pasa a Brevo?                                                               |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Conexión, DNS, TLS o timeout                                                                                                             | Sí                                                                           |
+| 5xx                                                                                                                                      | Sí                                                                           |
+| 429 (Too Many Requests): límite, cuota diaria o mensual                                                                                  | Sí                                                                           |
+| 402 (Payment Required)                                                                                                                   | Sí                                                                           |
+| 401 (Unauthorized) o 403 (Forbidden): clave, IP o remitente                                                                              | Sí (D-1)                                                                     |
+| 400 (Bad Request) o 422 (Unprocessable Entity): datos del mensaje, en el primer proveedor                                                | No: los mismos datos fallarían igual; se levanta de inmediato                |
 | Cualquier error del respaldo después de un fallo transitorio del primero (p. ej. 400 (Bad Request) de Brevo por remitente no verificado) | Ya no hay a quién probar: `EnvioFallido`, que termina en `email_unavailable` |
-| Falta la clave en la configuración                                     | El proveedor se saltea                                      |
-| Cualquier otra excepción                                               | No: se trata como un bug                                    |
+| Falta la clave en la configuración                                                                                                       | El proveedor se saltea                                                       |
+| Cualquier otra excepción                                                                                                                 | No: se trata como un bug                                                     |
 
 **Lo que se descubrió al inspeccionar el SDK de Resend (2.53.2).** Se clasifica por código HTTP y no por clase: el SDK levanta `ValidationError` también con 401 (Unauthorized) y 403 (Forbidden) (por ejemplo, enviar desde `onboarding@resend.dev` a quien no es el dueño de la cuenta), y todo error de transporte (conexión, DNS, TLS, timeout) llega como un `ResendError` genérico con código 500 (Internal Server Error), sin distinguir un timeout de una conexión caída. El timeout por defecto del SDK es de 30 s; se fijó en 10 s para ambos proveedores, porque dos proveedores lentos sostendrían el registro durante un minuto. `ErrorDeProveedor` guarda solo proveedor, estado y tipo de error y se levanta `from None`: el texto del proveedor puede repetir direcciones (el 403 (Forbidden) de prueba nombra al dueño de la cuenta) y ningún log o traza debe llevarlas.
 
@@ -1155,12 +1199,12 @@ Resend va primero; si no puede tomar un mensaje, ese mismo mensaje sale por Brev
 
 > Q-08 lo cambió el mismo día (ver abajo): `email_unavailable` ya no significa «ningún proveedor pudo enviar» sino «la cola no aceptó el correo», y los proveedores caídos se reintentan en el worker. La tabla y el párrafo de `EnvioFallido` describen el estado del PR 2 antes de Q-08.
 
-| Flujo                  | Antes                                    | Ahora                                                                                                                                              |
-| ---------------------- | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Registro               | 500 (Internal Server Error), cuenta `PENDIENTE` | 503 (Service Unavailable) `email_unavailable`; `perform_create` corre en `transaction.atomic()`: no quedan `Usuario` ni `EmailAddress` y el visitante reintenta con el mismo correo |
-| Reenvío de confirmación | 500 (Internal Server Error)             | 503 (Service Unavailable) `email_unavailable`                                                                                                      |
-| Reset de contraseña    | 200 (OK) genérico, error en el log       | Igual (anti-enumeración)                                                                                                                           |
-| Aviso de cambio de contraseña | Error en el log, contraseña guardada | Igual (corre tras el commit)                                                                                                                  |
+| Flujo                         | Antes                                           | Ahora                                                                                                                                                                               |
+| ----------------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Registro                      | 500 (Internal Server Error), cuenta `PENDIENTE` | 503 (Service Unavailable) `email_unavailable`; `perform_create` corre en `transaction.atomic()`: no quedan `Usuario` ni `EmailAddress` y el visitante reintenta con el mismo correo |
+| Reenvío de confirmación       | 500 (Internal Server Error)                     | 503 (Service Unavailable) `email_unavailable`                                                                                                                                       |
+| Reset de contraseña           | 200 (OK) genérico, error en el log              | Igual (anti-enumeración)                                                                                                                                                            |
+| Aviso de cambio de contraseña | Error en el log, contraseña guardada            | Igual (corre tras el commit)                                                                                                                                                        |
 
 `EnvioFallido` se convierte en `ExcepcionAPI("email_unavailable")` dentro de `UsuarioAccountAdapter.send_mail`, con contexto `registro` o `reenvio` según el caso: un solo punto cubre las dos vistas y no cambia la forma del esquema OpenAPI (solo suma el código al enum de `ErrorEnvelope`). El frontend ya traducía por código: `ApiError` toma el texto de `errors.codes.<código>`, nunca de `detail`, `debug` ni `codigo`. Textos aprobados por el usuario el 22/11/2026: «No pudimos enviar el correo. Intentá de nuevo en unos minutos.» y «We couldn’t send the email. Try again in a few minutes.».
 
@@ -1194,14 +1238,14 @@ Archivos: `backend/filmai/email_backends.py`, `backend/filmai/email_validation.p
 
 **Pruebas y desarrollo.** La suite corre las tareas en el acto (`CELERY_TASK_ALWAYS_EAGER=True` cuando el subcomando es `test`): no depende de un broker. `send_test_email` no pasa por la cola: llama a `send_mail` directo y sigue enviando de forma sincrónica, porque es una herramienta de diagnóstico del proveedor. En desarrollo el worker de docker-compose ya corre; si se detiene, el registro responde 201 (Created) y el correo sale cuando vuelve.
 
-**Revisión de PR-Agent (#244, segunda pasada).** Dos observaciones de severidad baja, aceptadas como compromiso y sin cambio de código. (1) *Correo encolado antes del commit*: si el COMMIT del registro fallara después de encolar, el worker enviaría un enlace de una cuenta deshecha. No hay `ATOMIC_REQUESTS`, así que después del encolado solo queda el COMMIT; es un caso rarísimo y su costo es un correo con un enlace que no funciona (el visitante se vuelve a registrar). Pasar a `on_commit` cambiaría ese riesgo por el de la cuenta guardada sin correo, que es peor. (2) *Devolución del cupo no atómica*: `devolver_cupo` lee y escribe la lista sin bloqueo, así que dos fallos simultáneos pueden devolver una sola marca. El `allow_request` de DRF tiene la misma carrera (también lee y escribe sin bloqueo), así que los throttles nunca fueron exactos con pedidos simultáneos; la devolución no empeora esa precisión.
+**Revisión de PR-Agent (#244, segunda pasada).** Dos observaciones de severidad baja, aceptadas como compromiso y sin cambio de código. (1) _Correo encolado antes del commit_: si el COMMIT del registro fallara después de encolar, el worker enviaría un enlace de una cuenta deshecha. No hay `ATOMIC_REQUESTS`, así que después del encolado solo queda el COMMIT; es un caso rarísimo y su costo es un correo con un enlace que no funciona (el visitante se vuelve a registrar). Pasar a `on_commit` cambiaría ese riesgo por el de la cuenta guardada sin correo, que es peor. (2) _Devolución del cupo no atómica_: `devolver_cupo` lee y escribe la lista sin bloqueo, así que dos fallos simultáneos pueden devolver una sola marca. El `allow_request` de DRF tiene la misma carrera (también lee y escribe sin bloqueo), así que los throttles nunca fueron exactos con pedidos simultáneos; la devolución no empeora esa precisión.
 
 **Pendiente: prueba manual con cuentas reales (la hace el usuario; anotar el resultado acá).** El change `brevo-respaldo` se archivó el 22/11/2026 (se borró la carpeta) con estas pruebas sin hacer; lo que sigue las deja descritas por completo.
 
-1. *Cuenta de Brevo.* Crear una clave de API v3, verificar el remitente único de `BREVO_FROM_EMAIL` y revisar «Authorised IPs» (Settings → Security): permitir la IP de desarrollo o de producción, o quitar la restricción, porque con una IP no autorizada cada llamada responde 401 (Unauthorized).
-2. *Prueba de punta a punta en Docker* (`-p filmai` y `RUN_MIGRATIONS=false` si se corre desde un worktree), con `EMAIL_BACKEND=filmai.email_backends.RespaldoBackend` y el worker de Celery levantado: (a) con clave válida de Resend llegan el registro, el reenvío y el reset, el log del worker dice «vía Resend» y Brevo no se llama; (b) con `RESEND_API_KEY=re_invalida` (reiniciando el backend y el worker) llegan los mismos tres correos, y el log muestra el `WARNING` con 401 (Unauthorized) o 403 (Forbidden) y «vía Brevo»; (c) con las dos claves inválidas, desde Q-08 el registro responde 201 (Created) y el worker reintenta y termina en un `ERROR` en su log (ya no hay 503 (Service Unavailable) por proveedores caídos); el reset responde el 200 (OK) genérico; (d) con Redis caído, el registro responde 503 (Service Unavailable) con el mensaje traducido y no deja cuenta.
-3. *Q-08.* Con el worker detenido el registro responde 201 (Created) y el correo llega cuando el worker vuelve a arrancar.
-4. *Revisar el correo recibido:* que el HTML se vea bien, que esté el texto plano, si Brevo agrega el pie «Sent with Brevo» y si cae en la bandeja o en spam.
+1. _Cuenta de Brevo._ Crear una clave de API v3, verificar el remitente único de `BREVO_FROM_EMAIL` y revisar «Authorised IPs» (Settings → Security): permitir la IP de desarrollo o de producción, o quitar la restricción, porque con una IP no autorizada cada llamada responde 401 (Unauthorized).
+2. _Prueba de punta a punta en Docker_ (`-p filmai` y `RUN_MIGRATIONS=false` si se corre desde un worktree), con `EMAIL_BACKEND=filmai.email_backends.RespaldoBackend` y el worker de Celery levantado: (a) con clave válida de Resend llegan el registro, el reenvío y el reset, el log del worker dice «vía Resend» y Brevo no se llama; (b) con `RESEND_API_KEY=re_invalida` (reiniciando el backend y el worker) llegan los mismos tres correos, y el log muestra el `WARNING` con 401 (Unauthorized) o 403 (Forbidden) y «vía Brevo»; (c) con las dos claves inválidas, desde Q-08 el registro responde 201 (Created) y el worker reintenta y termina en un `ERROR` en su log (ya no hay 503 (Service Unavailable) por proveedores caídos); el reset responde el 200 (OK) genérico; (d) con Redis caído, el registro responde 503 (Service Unavailable) con el mensaje traducido y no deja cuenta.
+3. _Q-08._ Con el worker detenido el registro responde 201 (Created) y el correo llega cuando el worker vuelve a arrancar.
+4. _Revisar el correo recibido:_ que el HTML se vea bien, que esté el texto plano, si Brevo agrega el pie «Sent with Brevo» y si cae en la bandeja o en spam.
 
 **Resultado (22/11/2026, prueba manual de Marcos con el registro).**
 
@@ -1533,3 +1577,61 @@ Archivos: `backend/chatbot/{tests_sse,tests_servicio,tests_recorte}.py`, `backen
 - **Último test dormilón.** `TMDBClientTest.test_http_errors_map_to_domain_exceptions` anula `catalogo.client.time.sleep` y deja de esperar 7 s.
 
 Archivos: `.github/workflows/ci.yml`, `frontend/tests/access-screens.test.tsx`, `backend/catalogo/tests.py`, `docs/05_Plan_de_Desarrollo.md` y este archivo.
+
+### 23/11/2026 — «Browse» pasa a llamarse «Explore» en todo el proyecto
+
+La sección que lleva a `/search` sin texto se llama «Explore» en inglés (en español ya decía «Explorar»). El cambio no se limita al texto: el nombre se reemplaza en todo el código para que la etiqueta, la clave, el endpoint y el módulo digan lo mismo.
+
+- **Texto y clave.** `nav.main.browse` pasa a `nav.main.explore` («Explorar» / «Explore») en `traducciones/claves-extra.csv`; catálogos regenerados. La usan la navbar, la barra inferior del celular, el título de `/search`, la miga de la ficha, el pie y la pantalla 404 (Not Found).
+- **API.** `GET /api/catalogo/browse/` pasa a `GET /api/catalogo/explore/` (`ExploreView`, `name="explore"`); contrato regenerado (`operationId: catalogo_explore_retrieve`). No queda alias de la ruta vieja: el único cliente es este frontend, que se actualiza en el mismo commit.
+- **Backend.** `catalogo/services/browse.py` pasa a `services/explore.py`, y los tests a `tests_explore.py`, `tests_explore_persona.py` y `tests_explore_relevancia.py` (`ExploreBase`).
+- **Sin tocar.** «browser» (navegador) no cambia. Las entradas anteriores de este archivo mantienen «Browse», porque registran lo que se decidió en su momento.
+- **Tests (23/11/2026).** El botón «Explore» de la lista vacía (`common.actions.explore`) ahora tiene el mismo nombre accesible que la navbar, la barra inferior y el pie, y todos llevan a `/search`. El e2e `listas.spec.ts` («una lista vacía invita a explorar») busca el enlace dentro de `main`: en toda la página había varios y Playwright lo rechazaba.
+
+Archivos: `backend/catalogo/{urls,views,exceptions}.py`, `backend/catalogo/services/{explore,recomendado,sugerencias}.py`, `backend/listas/{views,serializers}.py`, `backend/filmai/errores/catalogo.py`, tests de `catalogo`, `contracts/openapi.yaml`, `traducciones/claves-extra.csv`, `frontend/messages/`, `frontend/lib/search.ts`, componentes de navegación y búsqueda, tests y e2e del frontend, `docs/04_Lineamientos_UI.md`, `docs/05_Plan_de_Desarrollo.md` y las specs de `openspec/specs/` (`navbar-search`, `search-ui`, `tmdb-endpoints`, `error-contract`, `catalog-materialization`).
+
+### 24/11/2026 — Orden de resultados en Explore
+
+Explore (`/search`) ordenaba siempre igual: por popularidad de TMDB sin texto y por puntaje (el mayor entre los votos y la popularidad × 100) con texto o persona. Ahora se puede elegir el orden.
+
+- **Órdenes.** `popular` (el de siempre y el predeterminado), `fecha-desc` («Newest»), `fecha-asc` («Oldest»), `nota-desc` («Highest rated»), `nota-asc` («Lowest rated») y `votos-desc` («Most voted»). Parámetro `orden` de `GET /api/catalogo/explore/`; uno inválido responde 400 (Bad Request) `invalid_choice` con `allowedValues`. En la URL del frontend va como `sort=` (`newest`, `oldest`, `highest`, `lowest`, `most-voted`) y se omite cuando es `popular`.
+- **Cómo se ordena.** Sin texto y con un solo tipo, lo ordena TMDB (`sort_by` de `discover`; fecha usa `primary_release_date` en películas y `first_air_date` en series). Con texto o persona se ordena en memoria sobre la ventana de 100 (la filmografía entera, con persona), con el puntaje como desempate. Lo que no tiene fecha va al final en los órdenes por fecha.
+- **«Todo» sin texto con un orden distinto de `popular`: ventana de 100 + 100.** Dos listas que TMDB ordena por separado no se pueden alternar por página y quedar ordenadas en conjunto. Se leen las páginas 1 a 5 de cada tipo (10 llamadas, dentro del tope de 30 por pedido; cada página queda en la caché), se juntan, se quitan repetidos y se ordenan acá: hasta 200 resultados y `total_pages` de 5 como máximo. Con un solo tipo no hay tope.
+- **Mínimo de 200 votos al ordenar por nota** (`MIN_VOTOS_ORDEN_NOTA`, en vez de los 50 de siempre): con 50, «Highest rated» se llena de títulos de nicho con 9,5 de nota y 60 votos. En memoria, lo que tiene menos votos va al final. Lo que todavía no estrena (año futuro o «Upcoming») sigue sin mínimo.
+- **«Newest» no muestra lo anunciado.** Sin un período futuro elegido («Upcoming» o un año futuro) ni una década, se agrega `hasta = hoy`; en memoria, lo que estrena después de hoy va al final.
+- **Diseño (aprobado en el canvas, 24/11/2026).** Escritorio, C1: un botón al borde derecho de la fila, con ícono, rótulo «Sort», el valor y un chevron; abre un menú «Sort by» con seis `menuitemradio`. Por debajo de 1366 px queda solo el ícono, con un punto si el orden no es Popular (el canvas decía 1280: medido con filtros activos, el botón con texto no entraba entre 1280 y 1365 px y bajaba de línea). Por debajo de 1280 px la fila se aprieta (botones del tipo con 14 px de relleno, 16 px de espacio, `min-width` de 112 px en los selects) para entrar en una línea a 1024 px sin filtros activos; con filtros y «Clear filters» visibles, por debajo de 1152 px los selects pasan a una segunda línea. Celular, M1: el orden es la primera sección de la hoja, que pasa a llamarse «Filters and sort» (grilla de 2 columnas); bajo la fila aparece «Sorted by {valor}» si el orden no es Popular. El orden no cuenta en el contador de «Filters» y «Clear filters» lo conserva.
+- **Descartadas.** Orden por título A–Z (no aporta en un catálogo de descubrimiento). «Todo»: intercalar por página (el orden global se rompe) y mezcla exacta acumulada (cientos de llamadas por pedido). Escritorio: A (misma píldora que los filtros, partía la fila a 1024 px), B (chips sin rótulo) y C2–C7 (otras ubicaciones del botón: antes del selector de tipo, tras los filtros, entre tipo y filtros, fila centrada, dentro del selector de tipo y botón sin borde). Celular: M2 (botón propio junto a «Filters»; «Filters» perdía su texto).
+- **Pendientes.** Filtro por idioma original (el primero, por lo barato: `with_original_language` de `discover`), ocultar lo que ya se vio, y «dónde verlo» (proveedores de streaming).
+- **Textos.** Claves nuevas `common.sort.popular` («Popular» / «Populares»), `common.sort.mostVoted` («Most voted» / «Más votados») y `search.sort.sortedBy`; se reutilizan `common.sort.*`, `common.filters.sortLabel`, `common.filters.sortByLabel`, `reviews.filters.orderPrefix` y `reviews.filters.dialogTitle`.
+
+Archivos: `backend/catalogo/{views,services/explore}.py`, `backend/catalogo/{tests_explore,tests_explore_persona,test_seguridad_topes_tmdb}.py`, `frontend/lib/search.ts`, `frontend/components/features/{SearchView,SortMenu,FiltersSheet,TypeSelector}.tsx`, `frontend/tests/{search.test.ts,search-view.test.tsx}`, `frontend/e2e/buscar.spec.ts`, `traducciones/claves-extra.csv` y catálogos generados, `docs/04_Lineamientos_UI.md`, `openspec/specs/{search-ui,tmdb-endpoints}/spec.md` y este archivo.
+
+### 13/12/2026 — Aviso «loader does not implement width» de `next/image`: se deja
+
+En desarrollo, Next prueba cada `loader` con 400 px y avisa si devuelve el `src` intacto. `tmdbLoader` (`frontend/lib/catalog.ts`) lo hace cuando el tope ya es el mejor ancho (`w500`, `w342`, `w185`), así que el aviso es un falso positivo: el `srcset` sale bien y en producción no aparece. Descartados: `?w=<ancho>` en la URL (TMDB lo ignora, pero el mismo póster se bajaría una vez por cada ancho distinto) y `unoptimized` (pierde el `srcset`).
+
+Archivos: este archivo.
+
+### 13/12/2026 — Una renovación de sesión sin arreglo borra las cookies (issue #253)
+
+Con una `refresh` inválida en el navegador (anulada, vencida, de un usuario borrado o anterior a un cambio de contraseña), `RefreshSesionView` contestaba 401 (Unauthorized) sin borrar nada. La cookie quedaba hasta vencer (hasta 7 días) y cada carga de página repetía perfil, renovación y perfil, todos con 401 (Unauthorized). Ahora ese 401 (Unauthorized) borra `access` y `refresh` (`unset_jwt_cookies`), y la carga siguiente ya no pide el perfil (el layout no ve cookies).
+
+No se borran en tres casos: con un 403 (Forbidden) por CSRF (un pedido sin el token no puede cerrar la sesión), si la `refresh` vino en el cuerpo (la falla es de ese token), y si se anuló hace menos de 60 s (`VENTANA_ROTACION`). Ese último cubre la carrera entre pestañas: dos renuevan a la vez, la primera rota y recibe cookies nuevas, y el 401 (Unauthorized) de la segunda las pisaría (son compartidas). Una cookie en ese caso se borra en la carga siguiente.
+
+El mismo síntoma tenía una segunda causa, en el frontend: el landing (`/`) cuenta como pantalla de acceso (`isAccessPath`, por el diseño sin barra), y `AccountProvider` reabría ahí la pregunta por el perfil aunque no hubiera cookies. Todo visitante que entraba a `/` hacía los tres pedidos con 401 (Unauthorized). Ahora el landing ni reabre la pregunta ni pide el perfil: ahí no se inicia sesión. Con sesión, el perfil se pide al pasar a Explorar.
+
+Archivos: `backend/usuarios/authentication.py`, `backend/usuarios/test_sesion_vencida.py`, `frontend/components/AccountProvider.tsx`, `frontend/tests/session-account.test.tsx` y este archivo.
+
+### 13/12/2026 — «Show more suggestions» renueva la tanda de 12, hasta 4 veces (issue #255)
+
+En el detalle de una lista, «Show more suggestions» dejaba de pedir la página siguiente para agregarla debajo: la banda crecía sin límite y lo nuevo quedaba lejos del botón. Marcos eligió en el canvas (artboards «List detail · suggestions that refresh», escritorio y móvil) que la banda muestre siempre una tanda y que el botón la reemplace.
+
+- **12 por tanda.** `ListaSugerenciasView` corta el pool de a 12 (`TAMANO_TANDA`); la ficha («More like») sigue de a 10 (`TAMANO_PAGINA`).
+- **La tanda inicial cuenta dentro de los 60.** El pool de 60 da 5 tandas: la inicial y **4 renovaciones** como mucho (`MAXIMO_RENOVACIONES` en el frontend). Si el pool es más chico, o al sacarle las «Vistas» quedan menos páginas, hay menos renovaciones.
+- **Reemplazar, no concatenar.** Cada renovación trae `?pagina=N+1` y la tanda nueva ocupa el lugar de la anterior. Lo ya mostrado no se repite; si la lista cambió (alta, baja o renombre), la renovación vuelve a la página 1 del pool nuevo y saltea lo mostrado, como antes. Si no queda nada nuevo, la tanda visible se queda y no cuenta como renovación.
+- **Indicador discreto.** Se descartaron «X refreshes left» en texto y los puntos al lado del botón. Quedó una línea de 2 px en tramos debajo del botón, uno por renovación posible; cada renovación apaga uno. El número exacto va en el `title` del botón y en su `aria-describedby` («2 refreshes left»).
+- **Agotado.** Se descartó un recuadro con mensaje. El botón queda deshabilitado con `aria-disabled` (no `disabled`, para no perder el foco), sin ícono, con borde fino y texto gris, y dice «No more suggestions». Si el pool nunca dio para renovar, el botón no se dibuja.
+- **Foco y anuncios.** En escritorio el foco queda en el botón. En el celular el botón está debajo de la lista, así que al renovar el foco vuelve al título de la banda y la página sube con él. Si una renovación no trae nada nuevo y el botón desaparece (pool nuevo más chico, sin renovaciones hechas), el foco también va al título. Una región `status` anuncia «N new suggestions»; cada anuncio va en un nodo nuevo, así una segunda tanda de 12 se anuncia aunque el texto sea el mismo (observaciones de PR-Agent en el PR #256).
+- **Textos.** Claves nuevas `lists.suggestions.noMore`, `lists.suggestions.refreshesLeft`, `lists.suggestions.allSeen` y `lists.suggestions.refreshed`; se reutiliza `lists.suggestions.showMore`.
+
+Archivos: `backend/listas/{views,tests_sugerencias}.py`, `frontend/components/features/lists/ListSuggestions.tsx`, `frontend/tests/list-suggestions.test.tsx`, `frontend/e2e/listas-sugerencias.spec.ts`, `traducciones/{claves,claves-extra}.csv` y catálogos generados, `openspec/specs/{list-detail-ui,similar-titles}/spec.md`, `docs/05_Plan_de_Desarrollo.md` y este archivo.

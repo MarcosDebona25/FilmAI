@@ -81,6 +81,15 @@ const titulos = () =>
 // El botón está dos veces en el DOM (arriba en escritorio, abajo en celular);
 // el CSS muestra uno solo y jsdom no aplica CSS.
 const verMas = () => screen.queryAllByRole("button", { name: "Show more suggestions" });
+const sinMas = () => screen.queryAllByRole("button", { name: "No more suggestions" });
+// La línea de tramos debajo del botón de arriba: cuántos hay y cuántos siguen encendidos.
+function tramos() {
+  const linea = document.querySelector("[data-tramos]");
+  return {
+    total: linea?.children.length ?? 0,
+    encendidos: linea?.querySelectorAll("[data-encendido]").length ?? 0,
+  };
+}
 
 // Deja la alta «en vuelo» hasta llamar a `terminar()`: así se ve qué pasa mientras tanto.
 const implementacionReal = vi.mocked(apiFetch).getMockImplementation()!;
@@ -216,9 +225,10 @@ describe("«Show more suggestions»", () => {
 
     await screen.findByRole("region");
     expect(verMas()).toEqual([]);
+    expect(sinMas()).toEqual([]);
   });
 
-  it("pide la página siguiente, agrega lo nuevo debajo y se oculta en la última", async () => {
+  it("reemplaza la tanda entera por la siguiente en lugar de agregarla debajo", async () => {
     const usuario = userEvent.setup();
     estado.paginas = {
       1: pagina([1, 2], { paginas: 3 }),
@@ -227,22 +237,142 @@ describe("«Show more suggestions»", () => {
     };
     banda();
     await screen.findByRole("region");
+    expect(tramos()).toEqual({ total: 2, encendidos: 2 });
 
     await usuario.click(verMas()[0]);
-    await waitFor(() => expect(titulos()).toHaveLength(4));
-    expect(titulos()).toEqual(["Sugerida 1", "Sugerida 2", "Sugerida 3", "Sugerida 4"]);
-    expect(verMas()).not.toEqual([]);
+    await waitFor(() => expect(titulos()).toEqual(["Sugerida 3", "Sugerida 4"]));
+    expect(tramos()).toEqual({ total: 2, encendidos: 1 });
 
     await usuario.click(verMas()[0]);
-    await waitFor(() => expect(titulos()).toHaveLength(5));
+    await waitFor(() => expect(titulos()).toEqual(["Sugerida 5"]));
     expect(lecturas()).toEqual([
       "/api/lists/7/suggestions/?pagina=1",
       "/api/lists/7/suggestions/?pagina=2",
       "/api/lists/7/suggestions/?pagina=3",
     ]);
+  });
+
+  it("agotado, el botón queda deshabilitado, cambia de texto y conserva el foco", async () => {
+    const usuario = userEvent.setup();
+    estado.paginas = {
+      1: pagina([1], { paginas: 2 }),
+      2: pagina([2], { pagina: 2, paginas: 2 }),
+    };
+    banda();
+    await screen.findByRole("region");
+
+    await usuario.click(verMas()[0]);
+
+    await waitFor(() => expect(sinMas()).toHaveLength(2));
     expect(verMas()).toEqual([]);
-    // El botón ya no está: el foco pasa a lo primero que se agregó.
-    await waitFor(() => expect(screen.getByRole("link", { name: "Sugerida 5" })).toHaveFocus());
+    const [arriba] = sinMas();
+    expect(arriba).toHaveAttribute("aria-disabled", "true");
+    expect(arriba).toHaveAccessibleDescription("You’ve seen every suggestion for this list.");
+    // `aria-disabled` y no `disabled`: el foco no se pierde en <body>.
+    expect(arriba).toHaveFocus();
+    // Sin renovaciones no queda línea que mostrar.
+    expect(tramos()).toEqual({ total: 0, encendidos: 0 });
+
+    await usuario.click(arriba);
+    expect(lecturas()).toHaveLength(2);
+  });
+
+  it("como mucho renueva 4 veces aunque el pool tenga más páginas", async () => {
+    const usuario = userEvent.setup();
+    estado.paginas = Object.fromEntries(
+      [1, 2, 3, 4, 5, 6, 7].map((n) => [n, pagina([n], { pagina: n, paginas: 7 })])
+    );
+    banda();
+    await screen.findByRole("region");
+    expect(tramos()).toEqual({ total: 4, encendidos: 4 });
+
+    for (const siguiente of [2, 3, 4, 5]) {
+      await usuario.click(verMas()[0]);
+      await waitFor(() => expect(titulos()).toEqual([`Sugerida ${siguiente}`]));
+    }
+
+    expect(sinMas()[0]).toHaveAttribute("aria-disabled", "true");
+    expect(lecturas()).toHaveLength(5);
+  });
+
+  it("las renovaciones que quedan se leen en el tooltip y en la descripción del botón", async () => {
+    estado.paginas = { 1: pagina([1], { paginas: 3 }) };
+    banda();
+    await screen.findByRole("region");
+
+    const [arriba] = verMas();
+    expect(arriba).toHaveAccessibleDescription("2 refreshes left");
+    expect(arriba.parentElement).toHaveAttribute("title", "2 refreshes left");
+  });
+
+  it("anuncia la tanda nueva a los lectores de pantalla", async () => {
+    const usuario = userEvent.setup();
+    estado.paginas = {
+      1: pagina([1], { paginas: 2 }),
+      2: pagina([2, 3], { pagina: 2, paginas: 2 }),
+    };
+    banda();
+    await screen.findByRole("region");
+
+    await usuario.click(verMas()[0]);
+
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("2 new suggestions"));
+  });
+
+  it("anuncia cada tanda aunque tenga la misma cantidad que la anterior", async () => {
+    const usuario = userEvent.setup();
+    estado.paginas = {
+      1: pagina([1], { paginas: 3 }),
+      2: pagina([2], { pagina: 2, paginas: 3 }),
+      3: pagina([3], { pagina: 3, paginas: 3 }),
+    };
+    banda();
+    await screen.findByRole("region");
+
+    await usuario.click(verMas()[0]);
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("1 new suggestion"));
+    const primero = screen.getByRole("status").firstElementChild;
+
+    await usuario.click(verMas()[0]);
+    await waitFor(() => expect(titulos()).toEqual(["Sugerida 3"]));
+    // Mismo texto, pero en un nodo nuevo: la región cambia y el lector lo lee.
+    expect(screen.getByRole("status").firstElementChild).not.toBe(primero);
+    expect(screen.getByRole("status")).toHaveTextContent("1 new suggestion");
+  });
+
+  it("si la renovación no trae nada y el botón se va, el foco pasa al título", async () => {
+    const usuario = userEvent.setup();
+    estado.paginas = { 1: pagina([1, 2], { paginas: 2 }) };
+    const { cambiar } = banda();
+    await screen.findByRole("region");
+
+    // El pool nuevo es más chico y solo trae lo que ya se mostró.
+    cambiar({ revision: 1, cantidad: 11 });
+    estado.paginas = { 1: pagina([2, 1], { paginas: 1 }) };
+    verMas()[0].focus();
+    await usuario.keyboard("{Enter}");
+
+    await waitFor(() =>
+      expect(screen.getByRole("heading", { name: "Suggested for this list" })).toHaveFocus()
+    );
+    expect(verMas()).toEqual([]);
+    expect(titulos()).toEqual(["Sugerida 1", "Sugerida 2"]);
+  });
+
+  it("con el botón de abajo (celular), el foco vuelve al título de la banda", async () => {
+    const usuario = userEvent.setup();
+    estado.paginas = {
+      1: pagina([1], { paginas: 3 }),
+      2: pagina([2], { pagina: 2, paginas: 3 }),
+    };
+    banda();
+    await screen.findByRole("region");
+
+    await usuario.click(verMas()[1]);
+
+    await waitFor(() =>
+      expect(screen.getByRole("heading", { name: "Suggested for this list" })).toHaveFocus()
+    );
   });
 
   it("no repite un título que ya mostró", async () => {
@@ -256,10 +386,10 @@ describe("«Show more suggestions»", () => {
 
     await usuario.click(verMas()[0]);
 
-    await waitFor(() => expect(titulos()).toEqual(["Sugerida 1", "Sugerida 2", "Sugerida 3"]));
+    await waitFor(() => expect(titulos()).toEqual(["Sugerida 3"]));
   });
 
-  it("si falla, avisa y deja el botón para reintentar", async () => {
+  it("si falla, avisa, deja la tanda y el botón para reintentar", async () => {
     const usuario = userEvent.setup();
     estado.paginas = { 1: pagina([1], { paginas: 2 }) };
     banda();
@@ -270,7 +400,7 @@ describe("«Show more suggestions»", () => {
 
     await waitFor(() => expect(toast.error).toHaveBeenCalledTimes(1));
     expect(titulos()).toEqual(["Sugerida 1"]);
-    expect(verMas()[0]).toBeEnabled();
+    expect(verMas()[0]).toHaveAttribute("aria-disabled", "false");
   });
 
   it("si la lista cambió, vuelve a la página 1 del pool nuevo y saltea lo ya mostrado", async () => {
@@ -287,15 +417,13 @@ describe("«Show more suggestions»", () => {
     };
     await usuario.click(verMas()[0]);
 
-    await waitFor(() =>
-      expect(titulos()).toEqual(["Sugerida 1", "Sugerida 2", "Sugerida 8", "Sugerida 9"])
-    );
+    await waitFor(() => expect(titulos()).toEqual(["Sugerida 8", "Sugerida 9"]));
     // La página 1 no traía nada nuevo: se pidió la 2 sin otro clic.
     expect(lecturas().slice(1)).toEqual([
       "/api/lists/7/suggestions/?pagina=1",
       "/api/lists/7/suggestions/?pagina=2",
     ]);
-    expect(verMas()).toEqual([]);
+    expect(sinMas()).toHaveLength(2);
   });
 });
 
@@ -398,16 +526,14 @@ describe("«+ Add»", () => {
     banda();
     await screen.findByRole("region");
 
-    // Se agrega la 2 (la última de la página 1) y, antes de que termine, llega la página 2.
+    // Se agrega la 2 (la última de la tanda 1) y, antes de que termine, llega la tanda 2.
     await usuario.click(screen.getByRole("button", { name: "Add Sugerida 2 to Sci Fi" }));
     await usuario.click(verMas()[0]);
-    await waitFor(() =>
-      expect(titulos()).toEqual(["Sugerida 1", "Sugerida 2", "Sugerida 3", "Sugerida 4"])
-    );
+    await waitFor(() => expect(titulos()).toEqual(["Sugerida 3", "Sugerida 4"]));
     alta.terminar();
 
     // Con los datos de antes del `await` no había vecina siguiente y el foco iba a
-    // la ya inexistente «Show more»; con los de ahora es la 3, que ocupa su lugar.
+    // «Show more», ya agotado; con los de ahora es la 3, la primera de la tanda nueva.
     await waitFor(() =>
       expect(screen.getByRole("button", { name: "Add Sugerida 3 to Sci Fi" })).toHaveFocus()
     );

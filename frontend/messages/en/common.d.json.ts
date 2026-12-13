@@ -23,7 +23,7 @@ declare const messages: {
       "termsUpdated": "Last updated: {date}",
       "termsOnPage": "On this page",
       "termsQuestions": "Questions? Write to us at {email}.",
-      "browse": "Browse"
+      "explore": "Explore"
     },
     "account": {
       "userMenuLabel": "{name}’s menu",
@@ -131,7 +131,9 @@ declare const messages: {
       "newest": "Newest",
       "oldest": "Oldest",
       "highestRating": "Highest rated",
-      "lowestRating": "Lowest rated"
+      "lowestRating": "Lowest rated",
+      "popular": "Popular",
+      "mostVoted": "Most voted"
     },
     "fields": {
       "optionalHint": "(optional)",
@@ -407,7 +409,11 @@ declare const messages: {
       "add": "Add",
       "addLabel": "Add {title} to {listName}",
       "showMore": "Show more suggestions",
-      "basisRecent": "Based on what you watched most recently."
+      "basisRecent": "Based on what you watched most recently.",
+      "noMore": "No more suggestions",
+      "refreshesLeft": "{count, plural, one {# refresh left} other {# refreshes left}}",
+      "allSeen": "You’ve seen every suggestion for this list.",
+      "refreshed": "{count, plural, one {# new suggestion} other {# new suggestions}}"
     },
     "watching": {
       "moreLabel": "More for {title}",
@@ -474,6 +480,9 @@ declare const messages: {
       "role": "{role, select, director {{gender, select, female {Director} male {Director} other {Director}}} other {{gender, select, female {Actress} male {Actor} other {Actor}}}}",
       "remove": "Remove filter {name}",
       "lookingFor": "Looking for {name}? <link>See their titles</link>"
+    },
+    "sort": {
+      "sortedBy": "Sorted by <valor>{sortLabel}</valor>"
     }
   },
   "reviews": {
