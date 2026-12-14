@@ -74,7 +74,7 @@ Desarrollar una aplicación web integral que permita gestionar, calificar y expl
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Backend**           | Python 3.12, Django 5.x, Django REST Framework                                                                                                       |
 | **Frontend**          | Next.js 15 (App Router), Tailwind CSS v4, Shadcn/ui                                                                                                  |
-| **Base de datos**     | PostgreSQL 16 con pgvector (imagen `pgvector/pgvector:pg16`)                                                                                         |
+| **Base de datos**     | PostgreSQL 16 con pgvector (imagen `pgvector/pgvector:pg16-bookworm`)                                                                                |
 | **Caché y colas**     | Redis (DB 0: caché de TMDB · DB 1: broker de Celery · DB 2: resultados)                                                                              |
 | **Tareas asíncronas** | Celery (worker + Beat, cinco tareas nocturnas en hora de Argentina; ver abajo). El worker también envía los correos de cuenta                        |
 | **Embeddings**        | pgvector sobre PostgreSQL + Ollama (bge-m3), generación asíncrona vía Celery, con backfill nocturno                                                  |

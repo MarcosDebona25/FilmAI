@@ -145,6 +145,11 @@ Archivos: `backend/requirements.txt`, `frontend/package.json`
 `celery` sin extras dejaba instalar kombu 5.7, que exige `redis>=6.4` y `packaging` solo en su extra `[redis]`: con `redis<6` ninguna tarea llegaba al worker y no se veía ningún error. Se declara `kombu[redis]>=5.7,<6` con `redis>=6.4,<7`; se descartó `celery[redis]`, que bajaba Celery a 5.3.1. Un test corre el chequeo de versión de kombu, porque los demás simulaban `.delay()`.
 Archivos: `backend/requirements.txt`
 
+### 14/12/2026 — Imagen de Postgres fija en Debian 12
+
+El tag `pgvector/pgvector:pg16` pasó el 08/12/2026 de Debian 12 (glibc 2.36) a Debian 13 (glibc 2.41). Al recrear el contenedor con la imagen nueva sobre el volumen de siempre, Postgres avisó que la collation de las bases ya creadas no coincidía, y no se podía crear la base de los tests (`template1` con la versión 2.36 contra la 2.41 del sistema). El cambio no vino del código del proyecto: le pasa a cualquiera que vuelva a bajar la imagen. Se fija `pg16-bookworm` en el compose y en el CI, que es la imagen con la que se crearon las bases de Marcos y de Gonza, así nadie tiene que reindexar. Descartado: quedarse en `pg16-trixie`, que obliga a reindexar cada base de desarrollo. Si alguien ya recreó el contenedor con Debian 13: volver a levantar `db` con la imagen fija, `REINDEX DATABASE filmai_dev` y `ALTER DATABASE <base> REFRESH COLLATION VERSION` en las bases que avisen.
+Archivos: `docker-compose.yml`, `.github/workflows/ci.yml`, `README.md`
+
 ---
 
 ## Modelo de datos
