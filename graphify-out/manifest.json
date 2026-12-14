@@ -564,15 +564,15 @@
     "semantic_hash": ""
   },
   "docs/04_Lineamientos_UI.md": {
-    "mtime": 1797267260.5503862,
-    "seen": 1797267428.6170669,
-    "ast_hash": "dc0eb687a855d0493e12db4bd5cbcb07",
+    "mtime": 1797288836.9653099,
+    "seen": 1797288885.369753,
+    "ast_hash": "afb477e1ea78e7e3b0b68d353ef7e7e1",
     "semantic_hash": ""
   },
   "docs/05_Plan_de_Desarrollo.md": {
-    "mtime": 1797267260.5503862,
-    "seen": 1797267428.617068,
-    "ast_hash": "edc84d65622990afbe8b4a1b46004e8b",
+    "mtime": 1797288837.4436548,
+    "seen": 1797288885.369757,
+    "ast_hash": "f19a41c0f7c6d864d98e59b6bfdea8e7",
     "semantic_hash": ""
   },
   "docs/06_TMDB_API_Referencia.md": {
@@ -582,9 +582,9 @@
     "semantic_hash": ""
   },
   "docs/decisiones.md": {
-    "mtime": 1797270758.416735,
-    "seen": 1797271253.6908875,
-    "ast_hash": "8b2c4516c927ff2845cc19dc0625e84a",
+    "mtime": 1797288835.980393,
+    "seen": 1797288885.3698173,
+    "ast_hash": "5c7fce58ef3a0774ef688430567efde8",
     "semantic_hash": ""
   },
   "frontend/README.md": {
@@ -2322,8 +2322,8 @@
     "semantic_hash": ""
   },
   "frontend/messages/en/common.d.json.ts": {
-    "mtime": 1797271091.5350919,
-    "seen": 1797271253.6807954,
+    "mtime": 1797288400.295525,
+    "seen": 1797288885.3549957,
     "ast_hash": "f753847483a09fdd056d5e534279e62f",
     "semantic_hash": ""
   },
@@ -2352,8 +2352,8 @@
     "semantic_hash": ""
   },
   "frontend/messages/es/common.d.json.ts": {
-    "mtime": 1797271091.5350919,
-    "seen": 1797271253.6808605,
+    "mtime": 1797288400.299525,
+    "seen": 1797288885.3550522,
     "ast_hash": "2a60c3cf08b8953f2000b353cd8ca3a3",
     "semantic_hash": ""
   },
@@ -2844,8 +2844,8 @@
     "semantic_hash": ""
   },
   "frontend/app/profile/page.tsx": {
-    "mtime": 1797270754.9275298,
-    "seen": 1797271253.6663609,
+    "mtime": 1797272020.1336298,
+    "seen": 1797288885.3456948,
     "ast_hash": "56eb9e5cb854ed2dcbb2f679af0d84cf",
     "semantic_hash": ""
   },
@@ -2862,8 +2862,8 @@
     "semantic_hash": ""
   },
   "frontend/app/settings/page.tsx": {
-    "mtime": 1797270757.8413222,
-    "seen": 1797271253.666514,
+    "mtime": 1797272020.134238,
+    "seen": 1797288885.3458502,
     "ast_hash": "2db5063ff0a70fd40602d7dbe813b589",
     "semantic_hash": ""
   },
@@ -2976,8 +2976,8 @@
     "semantic_hash": ""
   },
   "frontend/app/terms/page.tsx": {
-    "mtime": 1797270753.6012237,
-    "seen": 1797271253.6665154,
+    "mtime": 1797272020.1351686,
+    "seen": 1797288885.3458521,
     "ast_hash": "2228a8423f52c3a2ee740c6b21d0f84d",
     "semantic_hash": ""
   },

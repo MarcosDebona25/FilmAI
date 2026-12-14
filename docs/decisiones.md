@@ -1517,7 +1517,7 @@ Archivos: `frontend/components/GoogleButton.tsx`, `frontend/tests/i18n-google.te
 
 ### 14/12/2026 — Ancho máximo unificado de 1080 px (`67.5rem`) en pantallas intermedias
 
-Decidido por Marcos. Las pantallas de cuenta, reseñas y lectura usaban cuatro anchos máximos distintos (`47.5rem` en Settings, `57.5rem` en My profile, `67.5rem` en Ratings & reviews y `70rem` en Terms), lo que producía saltos de columna al navegar entre ellas. Se unificaron las cuatro en `max-w-[67.5rem]` (1080 px a tamaño base de 16 px; sigue escalando en `rem` desde 1440 px). Los límites internos de lectura (`68ch–80ch` en Terms y `md:max-w-[30rem]` en el bloque de edición de Profile) se conservan para mantener líneas cómodas. Pendiente de alinear en el canvas de Claude Design los artboards de Terms, Profile y Settings.
+Decidido por Marcos. Las pantallas de cuenta, reseñas y lectura usaban cuatro anchos máximos distintos (`47.5rem` en Settings, `57.5rem` en My profile, `67.5rem` en Ratings & reviews y `70rem` en Terms), lo que producía saltos de columna al navegar entre ellas. Se unificaron las cuatro en `max-w-[67.5rem]` (1080 px a tamaño base de 16 px; sigue escalando en `rem` desde 1440 px). Los límites internos de lectura (`68ch–80ch` en Terms y `md:max-w-[30rem]` en el bloque de edición de Profile) se conservan para mantener líneas cómodas. Los artboards de Terms, Profile y Settings del canvas de Claude Design se alinearon el 14/12/2026 (ver «Canvas alineado con el código»).
 
 Archivos: `frontend/app/terms/page.tsx`, `frontend/app/profile/page.tsx`, `frontend/app/settings/page.tsx` y este archivo.
 
@@ -1750,3 +1750,16 @@ Lo más lento es la búsqueda por texto en frío (p50 731 ms, p90 1 597 ms, máx
 **Veredicto.** RNF #4 (90 % de las navegaciones y búsquedas en menos de 2 s): se cumple; en frío, el 99,5 % de los pedidos tardó menos de 2 s. RNF #9 (búsquedas sobre grandes volúmenes en menos de 3 s): se cumple; el peor caso fue de 2,3 s. RNF #10 (respuesta en menos de 2 s en condiciones normales): se cumple, también con 10 usuarios simultáneos. **Límites de la medición:** mide la API y no el render del navegador; el entorno es de desarrollo, más lento que uno de producción; todos los pedidos salen de una máquina; la latencia de TMDB depende de la red de ese momento. La búsqueda semántica del chatbot no se midió acá: su tiempo entra en el del turno (RNF #6, ver Chatbot).
 
 Archivos: este archivo y `docs/05_Plan_de_Desarrollo.md` (el script quedó fuera del repositorio).
+
+### 14/12/2026 — Canvas alineado con el código
+
+Pedido por Marcos: que el canvas de Claude Design («FilmAI — Sistema y catálogo») quede idéntico a la interfaz implementada. Se revisaron los commits y las decisiones desde el 21/11/2026 y se editaron los artboards:
+
+- **Explore.** Los artboards de la sección 4 pasan a llamarse «Explore · desktop» y «Explore · mobile», y la sección, «4 · Explore (C-06)». El campo es la píldora de 44 px de la lupa de la navbar. En escritorio, el botón de orden queda al final de la fila de filtros con su menú «Sort by» de 6 opciones. En el celular, la hoja se titula «Filters and sort» y empieza con «Sort by»; si el orden no es Popular, aparece la línea «Sorted by …». La miga de la ficha y el botón de la 404 dicen «Explore».
+- **Navegación.** El link «Explore» aparece en la navbar de escritorio de todos los artboards, propuestas incluidas, y la pestaña «Explore» en la barra inferior del celular. La separación entre la lupa y el avatar (o «Log in» y «Sign up») es de 20 px. «Lists» solo aparece con sesión. Terms sin sesión usa la navbar de la app.
+- **Sugerencias de una lista.** List detail (escritorio y móvil) muestra tandas de 12. Cada «Show more suggestions» reemplaza la tanda entera, como mucho 4 veces, con la línea de tramos de 2 px y el estado «No more suggestions». Se integró el diseño aprobado en «List detail · suggestions that refresh».
+- **Ancho de 1080 px.** Terms, My profile y Settings pasan a `max-width: 1080px`; Ratings & reviews ya lo tenía.
+- **Correos.** «Recover my account» del correo de contraseña actualizada pasa a ser el botón amarillo relleno. Los cuatro correos sacan Arial Narrow de la tipografía de títulos.
+- **Propuestas retiradas.** «Explore · sort» (escritorio y móvil) y «List detail · suggestions that refresh» (escritorio y móvil) se sacaron del índice del canvas al quedar integradas en los artboards principales. Sus archivos siguen en el proyecto: el conector solo puede borrar archivos en artefactos propios, y este canvas pertenece a otra organización.
+
+Archivos: el canvas (fuera del repositorio), `docs/04_Lineamientos_UI.md`, `docs/05_Plan_de_Desarrollo.md` y este archivo.
