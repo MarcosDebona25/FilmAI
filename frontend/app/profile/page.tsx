@@ -366,7 +366,7 @@ export default function PerfilPage() {
   return (
     <main
       id="contenido"
-      className="mx-auto flex max-w-[57.5rem] flex-col gap-9 px-5 pt-7 pb-[7.5rem] md:gap-14 md:px-10 md:pt-12 md:pb-24"
+      className="mx-auto flex max-w-[67.5rem] flex-col gap-9 px-5 pt-7 pb-[7.5rem] md:gap-14 md:px-10 md:pt-12 md:pb-24"
     >
       {cargando && !perfil && (
         <p role="status" className="text-fg-2">
