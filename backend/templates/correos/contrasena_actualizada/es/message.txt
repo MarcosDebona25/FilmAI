@@ -1,10 +1,10 @@
 {% load nombres %}Hola {{ user|nombre_completo:"es" }},
 
-La contraseña de tu cuenta de FilmAI fue actualizada. Por seguridad, cerramos las sesiones abiertas en todos tus dispositivos: vas a tener que iniciar sesión de nuevo.
+La contraseña de tu cuenta de FilmAI fue actualizada. Por seguridad, cerramos las sesiones abiertas en todos tus dispositivos: tendrás que iniciar sesión de nuevo.
 
 {{ enlace_correo }}
 
-Si no hiciste este cambio, recuperá tu cuenta desde la pantalla de inicio de sesión con «¿Olvidaste tu contraseña?» y elegí una contraseña nueva.
+Si no hiciste este cambio, recupera tu cuenta desde la pantalla de inicio de sesión con «¿Olvidaste tu contraseña?» y elige una contraseña nueva.
 
 El equipo de FilmAI
 

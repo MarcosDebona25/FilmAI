@@ -14,11 +14,11 @@ Content-Transfer-Encoding: 8bit
 
 Hola Ana Pérez,
 
-La contraseña de tu cuenta de FilmAI fue actualizada. Por seguridad, cerramos las sesiones abiertas en todos tus dispositivos: vas a tener que iniciar sesión de nuevo.
+La contraseña de tu cuenta de FilmAI fue actualizada. Por seguridad, cerramos las sesiones abiertas en todos tus dispositivos: tendrás que iniciar sesión de nuevo.
 
 http://localhost:3000/login/
 
-Si no hiciste este cambio, recuperá tu cuenta desde la pantalla de inicio de sesión con «¿Olvidaste tu contraseña?» y elegí una contraseña nueva.
+Si no hiciste este cambio, recupera tu cuenta desde la pantalla de inicio de sesión con «¿Olvidaste tu contraseña?» y elige una contraseña nueva.
 
 El equipo de FilmAI
 
@@ -128,14 +128,14 @@ Content-Transfer-Encoding: 8bit
               >
                 Hola Ana Pérez,
                 <br /><br />
-                La contraseña de tu cuenta de FilmAI fue actualizada. Por seguridad, cerramos las sesiones abiertas en todos tus dispositivos: vas a tener que iniciar sesión de nuevo.
+                La contraseña de tu cuenta de FilmAI fue actualizada. Por seguridad, cerramos las sesiones abiertas en todos tus dispositivos: tendrás que iniciar sesión de nuevo.
               </td>
             </tr>
             <tr>
               <td align="left" style="padding: 24px 40px 0 40px">
                 <a
                   href="http://localhost:3000/login/"
-                  style="display: inline-block; background-color: transparent; color: #ededf2; border: 1px solid #84849a; text-decoration: none; font-weight: 600; font-size: 16px; line-height: 24px; padding: 13px 32px; border-radius: 10px"
+                  style="display: inline-block; background-color: #f5c518; color: #14110a; border: 1px solid #f5c518; text-decoration: none; font-weight: 600; font-size: 16px; line-height: 24px; padding: 13px 32px; border-radius: 10px"
                   >Recuperar mi cuenta</a
                 >
               </td>
@@ -159,7 +159,7 @@ Content-Transfer-Encoding: 8bit
                         color: #a6a6b8;
                       "
                     >
-                      Si no hiciste este cambio, recuperá tu cuenta desde la pantalla de inicio de sesión con «¿Olvidaste tu contraseña?» y elegí una contraseña nueva.
+                      Si no hiciste este cambio, recupera tu cuenta desde la pantalla de inicio de sesión con «¿Olvidaste tu contraseña?» y elige una contraseña nueva.
                     </td>
                   </tr>
                 </table>
