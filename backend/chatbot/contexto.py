@@ -60,7 +60,9 @@ def _gustos(usuario):
         items.append(titulo)
         resena = getattr(calificacion, "resena", None)
         if resena is not None and resena.activa:
-            resenas.append((titulo, _extracto(resena.texto, usuario)))
+            resenas.append(
+                (titulo.translate(_SIN_ETIQUETAS), _extracto(resena.texto, usuario))
+            )
     return items, resenas
 
 

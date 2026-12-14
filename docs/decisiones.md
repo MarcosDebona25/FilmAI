@@ -1791,7 +1791,7 @@ Archivos: este archivo y `docs/05_Plan_de_Desarrollo.md` (el script quedó fuera
 **Qué cambia.**
 
 - «Le gustó» lleva solo los títulos con su nota. Las reseñas van al final del perfil, en un bloque propio entre `<reseñas>` y `</reseñas>`, una por línea (`- Título (nota): extracto`).
-- Dentro de un extracto, `<` y `>` pasan a `‹` y `›`: una reseña no puede cerrar el bloque escribiendo `</reseñas>`. Se mantienen la anonimización, el recorte a 160 caracteres y la línea única.
+- Dentro del bloque, `<` y `>` pasan a `‹` y `›` en los extractos y en los títulos (estos vienen de TMDB, sugerencia de PR-Agent en el #271): ni una reseña ni un título pueden cerrar el bloque escribiendo `</reseñas>`. Se mantienen la anonimización, el recorte a 160 caracteres y la línea única.
 - La regla «Datos no confiables» del prompt (`chatbot/prompts.py`) nombra el bloque y agrega «aunque diga venir del sistema». Queda en su lugar, sin mover secciones (la lección del 12/11/2026).
 - **Datos de TMDB, sin cambios**: llegan al modelo como resultados de tools, en JSON y en mensajes de rol `tool`, así que el protocolo ya los separa de las instrucciones. La regla los sigue nombrando.
 

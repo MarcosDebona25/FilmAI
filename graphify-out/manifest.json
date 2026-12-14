@@ -582,9 +582,9 @@
     "semantic_hash": ""
   },
   "docs/decisiones.md": {
-    "mtime": 1797289574.5992942,
-    "seen": 1797289780.7546427,
-    "ast_hash": "cb8528e7efe6a03dc8fa7edadb94ad69",
+    "mtime": 1797290188.223393,
+    "seen": 1797290217.1701865,
+    "ast_hash": "09697fbbce8d655321764f5f727f8c11",
     "semantic_hash": ""
   },
   "frontend/README.md": {
@@ -4368,15 +4368,15 @@
     "semantic_hash": ""
   },
   "backend/chatbot/contexto.py": {
-    "mtime": 1797289556.743311,
-    "seen": 1797289780.7537637,
-    "ast_hash": "41f1e77dffbb08e8b80b7dd188bd7103",
+    "mtime": 1797289962.7625432,
+    "seen": 1797290217.135786,
+    "ast_hash": "457878f87936becc024b375df8c761d1",
     "semantic_hash": ""
   },
   "backend/chatbot/tests_contexto.py": {
-    "mtime": 1797289556.743311,
-    "seen": 1797289780.7537992,
-    "ast_hash": "cb8da9d5ddbcaf8385892639e3ee1d48",
+    "mtime": 1797290037.2346718,
+    "seen": 1797290217.1370978,
+    "ast_hash": "447334f2f4b007a5b02843f2d9d3c6f3",
     "semantic_hash": ""
   },
   "backend/chatbot/tests_tools.py": {
@@ -4668,9 +4668,9 @@
     "semantic_hash": ""
   },
   "openspec/specs/chat-api/spec.md": {
-    "mtime": 1797289582.345444,
-    "seen": 1797289780.7546558,
-    "ast_hash": "3f614e3d7805be3930ca856f90d67718",
+    "mtime": 1797290188.2214446,
+    "seen": 1797290217.170677,
+    "ast_hash": "3f86adba00d98e252d8477baa1658adb",
     "semantic_hash": ""
   },
   "openspec/specs/chat-ui/spec.md": {
