@@ -174,8 +174,8 @@
     "semantic_hash": ""
   },
   "backend/filmai/settings.py": {
-    "mtime": 1797266291.8738832,
-    "seen": 1797266323.7998283,
+    "mtime": 1797266666.646194,
+    "seen": 1797266692.5019088,
     "ast_hash": "65af9e52fc8c42ec4239528ef39acd4b",
     "semantic_hash": ""
   },
@@ -396,9 +396,9 @@
     "semantic_hash": ""
   },
   "docs/03_DiagramaClases_DiagramaTablas.json": {
-    "mtime": 1797265612.092965,
-    "seen": 1797265635.1210608,
-    "ast_hash": "ab73cf566fb4b4069d7f37deb66e8587",
+    "mtime": 1797266665.6792657,
+    "seen": 1797266692.5121794,
+    "ast_hash": "978de69bf4d04d5f078131ce7ab0da87",
     "semantic_hash": ""
   },
   "frontend/app/(public)/login/page.tsx": {
@@ -432,8 +432,8 @@
     "semantic_hash": "63b2c4fcf776fec9dbc76e94ea0d70c6"
   },
   "frontend/components/GoogleButton.tsx": {
-    "mtime": 1797266293.3400648,
-    "seen": 1797266323.819003,
+    "mtime": 1797266666.6592596,
+    "seen": 1797266692.513643,
     "ast_hash": "c3ffb668db44e7865b8b21f9fe444f0c",
     "semantic_hash": ""
   },
@@ -510,8 +510,8 @@
     "semantic_hash": ""
   },
   ".github/workflows/ci.yml": {
-    "mtime": 1797266293.3363361,
-    "seen": 1797266323.837584,
+    "mtime": 1797266666.6432116,
+    "seen": 1797266692.527771,
     "ast_hash": "6ff5f38f38dace93b9adede299c9c956",
     "semantic_hash": ""
   },
@@ -522,8 +522,8 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797266293.3366818,
-    "seen": 1797266323.8378386,
+    "mtime": 1797266666.644055,
+    "seen": 1797266692.5278764,
     "ast_hash": "ebe861ee367882812fded7a081fdd2c9",
     "semantic_hash": ""
   },
@@ -534,33 +534,33 @@
     "semantic_hash": ""
   },
   "docker-compose.yml": {
-    "mtime": 1797266293.337111,
-    "seen": 1797266323.8394504,
+    "mtime": 1797266666.6587296,
+    "seen": 1797266692.5290015,
     "ast_hash": "fbf8913ca7a99df4435cfaa078d41309",
     "semantic_hash": ""
   },
   "docs/01_Presentaci\u00f3n Idea-Proyecto.docx.md": {
-    "mtime": 1797265612.0909812,
-    "seen": 1797265635.14887,
-    "ast_hash": "bef37b449f872c4b982c32f72ecab53e",
+    "mtime": 1797266665.675517,
+    "seen": 1797266692.5290048,
+    "ast_hash": "fce0af48b74a7ed1399aadd275febcb2",
     "semantic_hash": ""
   },
   "docs/02_Especificaci\u00f3n de Requerimientos.md": {
-    "mtime": 1797265612.0922742,
-    "seen": 1797265635.1488717,
-    "ast_hash": "191671115dbe312a0b5384f32e35d243",
+    "mtime": 1797266665.6781454,
+    "seen": 1797266692.529006,
+    "ast_hash": "4d90fd6a1c3385401b40f59e1c326187",
     "semantic_hash": ""
   },
   "docs/03_DiagramaCU.md": {
-    "mtime": 1797265612.0926406,
-    "seen": 1797265635.1488736,
-    "ast_hash": "560779b55988641fd021de6ae9ce003f",
-    "semantic_hash": "560779b55988641fd021de6ae9ce003f"
+    "mtime": 1797266665.6788745,
+    "seen": 1797266692.5290077,
+    "ast_hash": "a5fa7dd652da2bf20ef188d88b8174e8",
+    "semantic_hash": ""
   },
   "docs/03_Modelos de Datos y de Dise\u00f1o.md": {
-    "mtime": 1797265612.0934541,
-    "seen": 1797265635.148875,
-    "ast_hash": "5dd0499fce3fd9a360fa21ebd8d87afd",
+    "mtime": 1797266665.6798136,
+    "seen": 1797266692.529009,
+    "ast_hash": "82b7bf373faa00dad9d1f18d056d592d",
     "semantic_hash": ""
   },
   "docs/04_Lineamientos_UI.md": {
@@ -582,9 +582,9 @@
     "semantic_hash": ""
   },
   "docs/decisiones.md": {
-    "mtime": 1797266293.3395905,
-    "seen": 1797266323.8397484,
-    "ast_hash": "cab9cc385e07ef6f47ce840bcc675f5b",
+    "mtime": 1797266666.6592596,
+    "seen": 1797266692.5291145,
+    "ast_hash": "d7572a004727b6e5c1bdbe97dee038e7",
     "semantic_hash": ""
   },
   "frontend/README.md": {
@@ -1596,26 +1596,26 @@
     "semantic_hash": ""
   },
   "backend/filmai/tests_golden/correos/confirmacion_registro.json": {
-    "mtime": 1797266291.8738832,
-    "seen": 1797266323.808252,
+    "mtime": 1797266666.6487286,
+    "seen": 1797266692.507278,
     "ast_hash": "06844c7b8e220fef0eb0e9f550c09d08",
     "semantic_hash": ""
   },
   "backend/filmai/tests_golden/correos/contrasena_actualizada.json": {
-    "mtime": 1797266291.8753595,
-    "seen": 1797266323.8082595,
+    "mtime": 1797266666.6530485,
+    "seen": 1797266692.507281,
     "ast_hash": "d666f3493595ae21f4b534f05ea44d63",
     "semantic_hash": ""
   },
   "backend/filmai/tests_golden/correos/reenvio_confirmacion.json": {
-    "mtime": 1797266291.8756123,
-    "seen": 1797266323.8083355,
+    "mtime": 1797266666.6530485,
+    "seen": 1797266692.50733,
     "ast_hash": "27f2ad626ae0483ee3bb272e22bb87e2",
     "semantic_hash": ""
   },
   "backend/filmai/tests_golden/correos/restablecimiento.json": {
-    "mtime": 1797266291.8759556,
-    "seen": 1797266323.8084586,
+    "mtime": 1797266666.6530485,
+    "seen": 1797266692.5073795,
     "ast_hash": "fee64992c717cfa733eeacfee3ad53fc",
     "semantic_hash": ""
   },
@@ -2184,8 +2184,8 @@
     "semantic_hash": ""
   },
   "openspec/specs/emails/spec.md": {
-    "mtime": 1797266291.9647434,
-    "seen": 1797266323.8405209,
+    "mtime": 1797266666.7438583,
+    "seen": 1797266692.5297012,
     "ast_hash": "532dc1993a142362f5cd0d0189ea96d4",
     "semantic_hash": ""
   },
@@ -2400,8 +2400,8 @@
     "semantic_hash": ""
   },
   "backend/filmai/correos/servicio.py": {
-    "mtime": 1797266291.8734162,
-    "seen": 1797266323.798464,
+    "mtime": 1797266666.6446333,
+    "seen": 1797266692.5011218,
     "ast_hash": "573688866ecfc10dceac0bdfd3e2d950",
     "semantic_hash": ""
   },
@@ -2418,8 +2418,8 @@
     "semantic_hash": ""
   },
   "backend/filmai/test_servicio_correos.py": {
-    "mtime": 1797266291.8738832,
-    "seen": 1797266323.8005419,
+    "mtime": 1797266666.6473591,
+    "seen": 1797266692.5026417,
     "ast_hash": "0dd247335fd9c867ad8c86f9062ed14a",
     "semantic_hash": ""
   },
@@ -2496,20 +2496,20 @@
     "semantic_hash": ""
   },
   "backend/templates/correos/base.html": {
-    "mtime": 1797266291.8764448,
-    "seen": 1797266323.8381863,
+    "mtime": 1797266666.6537297,
+    "seen": 1797266692.528039,
     "ast_hash": "14485de384dde4a2e97fe29b8bf97396",
     "semantic_hash": ""
   },
   "backend/templates/correos/confirmacion_correo/es/message.html": {
-    "mtime": 1797266291.877182,
-    "seen": 1797266323.8384817,
+    "mtime": 1797266666.6537297,
+    "seen": 1797266692.5282416,
     "ast_hash": "16fd38a3d41485601150f14781ede5ca",
     "semantic_hash": ""
   },
   "backend/templates/correos/confirmacion_correo/es/message.txt": {
-    "mtime": 1797266291.877624,
-    "seen": 1797266323.8384845,
+    "mtime": 1797266666.6537297,
+    "seen": 1797266692.5282428,
     "ast_hash": "b9406b6943ac808bb525c7aae340357b",
     "semantic_hash": ""
   },
@@ -2520,14 +2520,14 @@
     "semantic_hash": ""
   },
   "backend/templates/correos/confirmacion_registro/es/message.html": {
-    "mtime": 1797266291.878032,
-    "seen": 1797266323.8387032,
+    "mtime": 1797266666.6537297,
+    "seen": 1797266692.528445,
     "ast_hash": "789fda17b4fcb020c6bbcb4d2a6ee9da",
     "semantic_hash": ""
   },
   "backend/templates/correos/confirmacion_registro/es/message.txt": {
-    "mtime": 1797266291.8783681,
-    "seen": 1797266323.8387048,
+    "mtime": 1797266666.6537297,
+    "seen": 1797266692.5284462,
     "ast_hash": "da48a0b6c937e8eb629d7f7faa2e75f3",
     "semantic_hash": ""
   },
@@ -2538,8 +2538,8 @@
     "semantic_hash": ""
   },
   "backend/templates/correos/contrasena_actualizada/es/message.txt": {
-    "mtime": 1797266291.8793151,
-    "seen": 1797266323.8388674,
+    "mtime": 1797266666.6537297,
+    "seen": 1797266692.5286193,
     "ast_hash": "b31c813b04e1db843225f88e0c961936",
     "semantic_hash": ""
   },
@@ -2550,14 +2550,14 @@
     "semantic_hash": ""
   },
   "backend/templates/correos/restablecer_contrasena/es/message.html": {
-    "mtime": 1797266291.8797832,
-    "seen": 1797266323.83925,
+    "mtime": 1797266666.6537297,
+    "seen": 1797266692.5288377,
     "ast_hash": "33857a371d205343604c308b14918c3b",
     "semantic_hash": ""
   },
   "backend/templates/correos/restablecer_contrasena/es/message.txt": {
-    "mtime": 1797266291.8802292,
-    "seen": 1797266323.8392532,
+    "mtime": 1797266666.6537297,
+    "seen": 1797266692.528839,
     "ast_hash": "60af51dce9609b1094edeacc373b48b1",
     "semantic_hash": ""
   },
@@ -2706,8 +2706,8 @@
     "semantic_hash": ""
   },
   "backend/filmai/tests_golden/correos/contrasena_actualizada.en.json": {
-    "mtime": 1797266291.875084,
-    "seen": 1797266323.8082573,
+    "mtime": 1797266666.6497386,
+    "seen": 1797266692.5072799,
     "ast_hash": "9728dfcea0b35e3a057aa0fa5d9c3766",
     "semantic_hash": ""
   },
@@ -2730,8 +2730,8 @@
     "semantic_hash": ""
   },
   "backend/templates/correos/base_es.html": {
-    "mtime": 1797266291.87683,
-    "seen": 1797266323.8382401,
+    "mtime": 1797266666.6537297,
+    "seen": 1797266692.528086,
     "ast_hash": "088a997bb415ed024053790f8cdec2cf",
     "semantic_hash": ""
   },
@@ -2772,8 +2772,8 @@
     "semantic_hash": ""
   },
   "backend/templates/correos/contrasena_actualizada/en/message.html": {
-    "mtime": 1797266291.8786814,
-    "seen": 1797266323.8387594,
+    "mtime": 1797266666.6537297,
+    "seen": 1797266692.5284977,
     "ast_hash": "50269e810fba19551b45da7e910c7446",
     "semantic_hash": ""
   },
@@ -2790,8 +2790,8 @@
     "semantic_hash": ""
   },
   "backend/templates/correos/contrasena_actualizada/es/message.html": {
-    "mtime": 1797266291.8789797,
-    "seen": 1797266323.8388662,
+    "mtime": 1797266666.6537297,
+    "seen": 1797266692.5286174,
     "ast_hash": "a2920e1210fa394008deefb9b58e3783",
     "semantic_hash": ""
   },
@@ -2952,8 +2952,8 @@
     "semantic_hash": ""
   },
   "frontend/tests/i18n-google.test.tsx": {
-    "mtime": 1797266293.3405278,
-    "seen": 1797266323.8313377,
+    "mtime": 1797266666.6617117,
+    "seen": 1797266692.5221045,
     "ast_hash": "d02f92df61bd6fb995728327a89ff9a2",
     "semantic_hash": ""
   },
@@ -3876,20 +3876,20 @@
     "semantic_hash": ""
   },
   "traducciones/guia.md": {
-    "mtime": 1797266291.9677596,
-    "seen": 1797266323.841901,
+    "mtime": 1797266666.7465935,
+    "seen": 1797266692.5306435,
     "ast_hash": "164bc544181353def04112dec329ab63",
     "semantic_hash": ""
   },
   "traducciones/revision-correos/README.md": {
-    "mtime": 1797266291.9683166,
-    "seen": 1797266323.841905,
+    "mtime": 1797266666.7471137,
+    "seen": 1797266692.5306451,
     "ast_hash": "e702bb24de0ab53aad7c92980a80b412",
     "semantic_hash": ""
   },
   "traducciones/revision-correos/index.html": {
-    "mtime": 1797266291.9708173,
-    "seen": 1797266323.8419075,
+    "mtime": 1797266666.751952,
+    "seen": 1797266692.5306468,
     "ast_hash": "5d6eff59d30468183f738e9f23c9bc02",
     "semantic_hash": ""
   },
