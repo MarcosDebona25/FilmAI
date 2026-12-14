@@ -815,6 +815,16 @@ Elegido por Marcos entre las variantes 5A–5F del canvas, partiendo de 4F.
 
 Archivos: `frontend/components/features/lists/ListCard.tsx`, `frontend/tests/lists-view.test.tsx`, `frontend/e2e/listas.spec.ts`, `docs/04_Lineamientos_UI.md` y este archivo.
 
+### 14/12/2026 — El aviso de estado no desaparece tras un Undo ni tras «Saving…»
+
+El test «Undo con la tarjeta ya en la grilla no suma el conteo» de la lista Watching fallaba de a ratos en el CI: el botón Undo ya no estaba. La causa es de Sonner 2.0.8, no del test. Todos los avisos de estado (ficha y Watching) usaban el mismo id, `estado-ficha`. Al cerrar uno, Sonner lo marca como borrado en el frame siguiente. Si después se crea otro con ese id, el nuevo se funde con el cerrado, hereda la marca y desaparece apenas aparece. Una prueba aislada lo reprodujo con el aviso nuevo creado 50 ms o más después del cierre, y siempre que antes se había cerrado otro aviso con el mismo id. En la app pasaba así: después de un Undo, el siguiente «Moved to Watched» se iba solo. También pasaba con la red lenta: «Saving…» se cerraba y el aviso con Undo que lo reemplazaba se iba con él.
+
+- **`StatusToast`.** Recuerda el id del aviso a la vista. Mientras siga abierto, el siguiente lo reemplaza en el lugar, como antes. Si ya se cerró (por `cerrarAvisoEstado`, porque venció o porque lo descartó el usuario, gracias a `onAutoClose` y `onDismiss`), el siguiente estrena id (`estado-ficha-<n>`).
+- **`terminar(true)`.** Cuando enseguida viene otro aviso (el de siempre, o el de error), el hook del guardado ya no cierra «Saving…»: el aviso nuevo lo reemplaza en el lugar. Si lo cerrara, el nuevo entraría mientras el viejo todavía se va y se verían dos.
+- **Tests.** `tests/status-toast.test.tsx` usa el `<Toaster>` real con timers reales y falla sin el arreglo. Watching suma el caso de «Undo y después un guardado lento». La ficha y Watching verifican que el aviso de Undo sigue ahí un segundo después de reemplazar a «Saving…». `title-view` compara el id usado en vez del fijo.
+
+Archivos: `frontend/components/features/title/StatusToast.tsx`, `use-aviso-guardado.ts`, `use-estado-ficha.ts`, `frontend/components/features/lists/use-estado-viendo.ts`, `frontend/tests/{status-toast,watching-list,estado-ficha,title-view}.test.tsx`, `openspec/specs/{lists-ui,title-page-ui}/spec.md`
+
 ---
 
 ## Reseñas y calificaciones

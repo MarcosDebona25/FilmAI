@@ -97,7 +97,7 @@ export function useEstadoViendo({
       terminar();
       cerrarAvisoEstado();
     } catch {
-      terminar();
+      terminar(true);
       avisarError();
     } finally {
       enCurso.current = false;
@@ -112,7 +112,7 @@ export function useEstadoViendo({
     const indice = sacar(item);
     try {
       await guardarEstado({ idTmdb: item.id_tmdb, tipo: item.tipo, estado });
-      terminar();
+      terminar(true);
       mostrarConUndo(
         item,
         indice,
@@ -123,7 +123,7 @@ export function useEstadoViendo({
       );
     } catch {
       meter(item, indice);
-      terminar();
+      terminar(true);
       avisarError();
     } finally {
       enCurso.current = false;
