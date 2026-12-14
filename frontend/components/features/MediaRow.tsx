@@ -31,7 +31,7 @@ const ALTO_DE_POSTERS = "md:h-[calc(1.5_*_(100cqw_-_(var(--cols)_-_1)_*_1.25rem)
  * celular, swipe con snap y la tarjeta siguiente asomando. Desde `md`, una
  * grilla de una sola fila con `--cols` tarjetas enteras por página (4, 5, 6 o 7
  * según el ancho, globals.css) y flechas que avanzan exactamente una página.
- * Vacía y sin cargar no se dibuja (doc 04 §5: la fila sin datos se oculta).
+ * Vacía y sin cargar no se dibuja (spec `home-ui`: la fila sin datos no se dibuja).
  */
 export function MediaRow({
   title,
