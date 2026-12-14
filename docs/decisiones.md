@@ -1434,6 +1434,14 @@ Archivos: `frontend/components/Navbar.tsx`, `MobileTabs.tsx`, `NavbarSearch.tsx`
 
 - **Título de la página (21/11/2026).** El h1, el título de la pestaña, la miga de la ficha, el enlace del pie y el de la pantalla 404 (Not Found) dicen «Browse» / «Explorar», igual que la navbar y la pestaña del celular. La clave `nav.main.search` queda sin uso en pantalla. Archivos: `frontend/app/search/page.tsx`, `SearchView.tsx`, `TitleView.tsx`, `Footer.tsx`, `ErrorScreens.tsx` y sus tests.
 
+### 14/12/2026 — Sin rectángulo blanco alrededor del botón de Google
+
+En Log in (y en el alta con Google) el botón «Sign in with Google» aparecía dentro de un rectángulo blanco sobre el fondo oscuro. La causa no estaba en el botón: la raíz de la app declara `color-scheme: dark` (solo tema oscuro, 18/10/2026) y el iframe que dibuja Google Identity Services es claro. Cuando el esquema del iframe no coincide con el de la página que lo contiene, el navegador le pinta un fondo opaco (blanco) en lugar de dejarlo transparente, y ese fondo asoma en el margen del iframe alrededor del botón.
+
+El contenedor del botón pasa a llevar `scheme-light` (Tailwind: `color-scheme: light`). El iframe lo hereda, los esquemas coinciden y el margen queda transparente. Afecta solo a ese contenedor: el resto de la página sigue en oscuro. Verificado en Chrome con capturas antes y después del cambio.
+
+Archivos: `frontend/components/GoogleButton.tsx`, `frontend/tests/i18n-google.test.tsx` y este archivo.
+
 ---
 
 ## Seguridad

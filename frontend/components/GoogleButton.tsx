@@ -3,6 +3,8 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 
+import { cn } from "@/lib/utils";
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
 declare global {
   interface Window {
@@ -96,7 +98,10 @@ export function GoogleButton({
       ref={containerRef}
       aria-label={auth("continue")}
       // El alto reservado (botón `large` de GIS) evita que el contenido salte al dibujarlo.
-      className={fullWidth ? "flex min-h-10 w-full justify-center" : undefined}
+      // `scheme-light`: la página es oscura y el iframe de Google, claro; si los
+      // esquemas no coinciden, el navegador pinta el fondo del iframe de blanco
+      // opaco y aparece un rectángulo alrededor del botón (14/12/2026).
+      className={cn("scheme-light", fullWidth && "flex min-h-10 w-full justify-center")}
     />
   );
 }

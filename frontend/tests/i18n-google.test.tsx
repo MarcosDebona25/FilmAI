@@ -59,3 +59,15 @@ it("una carga tardía del SDK usa el idioma nuevo y no deja escuchas del compone
   script.dispatchEvent(new Event("load"));
   expect(renderButton).toHaveBeenCalledOnce();
 });
+it("el contenedor usa el esquema claro para que el iframe de Google no pinte un fondo blanco", () => {
+  vi.stubEnv("NEXT_PUBLIC_GOOGLE_CLIENT_ID", "test");
+  window.google = { accounts: { id: { initialize: vi.fn(), renderButton: vi.fn() } } };
+  const view = render(
+    <NextIntlClientProvider locale="en" messages={en}>
+      <GoogleButton onSuccess={vi.fn()} />
+    </NextIntlClientProvider>
+  );
+  // La página declara `color-scheme: dark`; el iframe de GIS es claro. Con
+  // esquemas distintos el navegador le pone un fondo opaco al iframe.
+  expect(view.container.firstElementChild).toHaveClass("scheme-light");
+});
