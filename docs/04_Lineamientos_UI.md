@@ -37,31 +37,31 @@ Home y Explore (y la ficha) se ven sin sesión; calificar, las listas y el chat 
 
 Las secciones son las del canvas.
 
-| Pantalla                                   | Ruta                            | Caso de uso    | Sección del canvas                 | Spec                               |
-| ------------------------------------------ | ------------------------------- | -------------- | ---------------------------------- | ---------------------------------- |
-| Landing                                    | `/`                             | —              | 6 · Access                         | `i18n-core` (selector de idioma)   |
-| Log in                                     | `/login`                        | CU-003         | 6 · Access                         | —                                  |
-| Sign up en 3 pasos                         | `/register`                     | CU-001         | 16 · Sign-up by steps              | `auth-ui`                          |
-| Completar alta con Google                  | `/complete-signup`              | CU-001, CU-003 | 16 · Sign-up by steps              | `auth-ui`                          |
-| Confirmación de cuenta                     | `/confirm-email/[key]`          | CU-002         | 6 · Access                         | `auth-ui`                          |
-| Restablecer contraseña                     | `/reset-password/[uid]/[token]` | CU-020         | 6 · Access                         | `emails`                           |
-| Home                                       | `/home`                         | CU-008         | 2 · Home                           | `home-ui`, `recommendations-api`   |
-| Explore y lupa de la navbar                | `/search`                       | CU-008, CU-010 | 4 · Search, 13 · lupa de la navbar | `search-ui`, `navbar-search`       |
-| Ficha de película o serie                  | `/movie/[id]`, `/tv/[id]`       | CU-008, CU-011 | 3 · Title page                     | `title-page-ui`                    |
-| Modal de calificar y reseñar               | (en la ficha)                   | CU-015         | 3 · Title page + rating            | `title-page-ui`, `reviews-api`     |
-| «More like {title}» y sugerencias de lista | (ficha y listas)                | CU-008, CU-012 | 14 · Similar titles                | `similar-titles`, `list-detail-ui` |
-| Botón de estado y lista Watching           | (ficha y listas)                | CU-011, CU-012 | 15 · Watching                      | `lists-ui`, `title-page-ui`        |
-| «Dónde ver»                                | (en la ficha)                   | CU-008         | 17 · Stream or rent                | `title-page-ui`                    |
-| Lists                                      | `/lists`                        | CU-009, CU-012 | 7 · Lists                          | `lists-ui`                         |
-| Detalle de lista                           | `/lists/[id]`                   | CU-009, CU-012 | 7 · Lists                          | `lists-ui`, `list-detail-ui`       |
-| My profile                                 | `/profile`                      | CU-005, CU-006 | 8 · Profile and settings           | `profile-ui`                       |
-| Settings                                   | `/settings`                     | CU-005, CU-007 | 8 · Profile and settings           | `profile-ui`                       |
-| Ratings & reviews                          | `/my-reviews`                   | CU-015         | 5 · Ratings & reviews              | `profile-ui`, `reviews-api`        |
-| Terms and Conditions                       | `/terms`                        | CU-001         | 8 · Profile and settings           | `tmdb-compliance` (créditos)       |
-| Chat                                       | (panel, sin ruta)               | CU-013, CU-014 | 9 · Chatbot                        | `chat-ui`                          |
-| 404 y error inesperado                     | (cualquier ruta)                | —              | 10 · Errors                        | —                                  |
-| Acceso a la documentación de la API        | `/api/docs/` (Django)           | —              | 11 · Admin access                  | `admin-api-docs`                   |
-| Correos transaccionales                    | —                               | CU-002, CU-020 | 12 · Emails                        | `emails`                           |
+| Pantalla                                   | Ruta                            | Caso de uso    | Sección del canvas                  | Spec                               |
+| ------------------------------------------ | ------------------------------- | -------------- | ----------------------------------- | ---------------------------------- |
+| Landing                                    | `/`                             | —              | 6 · Access                          | `i18n-core` (selector de idioma)   |
+| Log in                                     | `/login`                        | CU-003         | 6 · Access                          | —                                  |
+| Sign up en 3 pasos                         | `/register`                     | CU-001         | 16 · Sign-up by steps               | `auth-ui`                          |
+| Completar alta con Google                  | `/complete-signup`              | CU-001, CU-003 | 16 · Sign-up by steps               | `auth-ui`                          |
+| Confirmación de cuenta                     | `/confirm-email/[key]`          | CU-002         | 6 · Access                          | `auth-ui`                          |
+| Restablecer contraseña                     | `/reset-password/[uid]/[token]` | CU-020         | 6 · Access                          | `emails`                           |
+| Home                                       | `/home`                         | CU-008         | 2 · Home                            | `home-ui`, `recommendations-api`   |
+| Explore y lupa de la navbar                | `/search`                       | CU-008, CU-010 | 4 · Explore, 13 · lupa de la navbar | `search-ui`, `navbar-search`       |
+| Ficha de película o serie                  | `/movie/[id]`, `/tv/[id]`       | CU-008, CU-011 | 3 · Title page                      | `title-page-ui`                    |
+| Modal de calificar y reseñar               | (en la ficha)                   | CU-015         | 3 · Title page + rating             | `title-page-ui`, `reviews-api`     |
+| «More like {title}» y sugerencias de lista | (ficha y listas)                | CU-008, CU-012 | 14 · Similar titles                 | `similar-titles`, `list-detail-ui` |
+| Botón de estado y lista Watching           | (ficha y listas)                | CU-011, CU-012 | 15 · Watching                       | `lists-ui`, `title-page-ui`        |
+| «Dónde ver»                                | (en la ficha)                   | CU-008         | 17 · Stream or rent                 | `title-page-ui`                    |
+| Lists                                      | `/lists`                        | CU-009, CU-012 | 7 · Lists                           | `lists-ui`                         |
+| Detalle de lista                           | `/lists/[id]`                   | CU-009, CU-012 | 7 · Lists                           | `lists-ui`, `list-detail-ui`       |
+| My profile                                 | `/profile`                      | CU-005, CU-006 | 8 · Profile and settings            | `profile-ui`                       |
+| Settings                                   | `/settings`                     | CU-005, CU-007 | 8 · Profile and settings            | `profile-ui`                       |
+| Ratings & reviews                          | `/my-reviews`                   | CU-015         | 5 · Ratings & reviews               | `profile-ui`, `reviews-api`        |
+| Terms and Conditions                       | `/terms`                        | CU-001         | 8 · Profile and settings            | `tmdb-compliance` (créditos)       |
+| Chat                                       | (panel, sin ruta)               | CU-013, CU-014 | 9 · Chatbot                         | `chat-ui`                          |
+| 404 y error inesperado                     | (cualquier ruta)                | —              | 10 · Errors                         | —                                  |
+| Acceso a la documentación de la API        | `/api/docs/` (Django)           | —              | 11 · Admin access                   | `admin-api-docs`                   |
+| Correos transaccionales                    | —                               | CU-002, CU-020 | 12 · Emails                         | `emails`                           |
 
 **Sin pantalla propia**: la gestión de usuarios (CU-016) y la moderación de reseñas (CU-017) se hacen en el Django Admin nativo, con el rol de administrador (`is_staff`/`is_superuser`). Los chats múltiples están en el modelo de clases, pero la interfaz tiene una sola conversación por usuario.
 
