@@ -1750,3 +1750,26 @@ Lo más lento es la búsqueda por texto en frío (p50 731 ms, p90 1 597 ms, máx
 **Veredicto.** RNF #4 (90 % de las navegaciones y búsquedas en menos de 2 s): se cumple; en frío, el 99,5 % de los pedidos tardó menos de 2 s. RNF #9 (búsquedas sobre grandes volúmenes en menos de 3 s): se cumple; el peor caso fue de 2,3 s. RNF #10 (respuesta en menos de 2 s en condiciones normales): se cumple, también con 10 usuarios simultáneos. **Límites de la medición:** mide la API y no el render del navegador; el entorno es de desarrollo, más lento que uno de producción; todos los pedidos salen de una máquina; la latencia de TMDB depende de la red de ese momento. La búsqueda semántica del chatbot no se midió acá: su tiempo entra en el del turno (RNF #6, ver Chatbot).
 
 Archivos: este archivo y `docs/05_Plan_de_Desarrollo.md` (el script quedó fuera del repositorio).
+
+### 14/12/2026 — «More like»: `DISTANCIA_MAXIMA` se queda en 0,40 con el catálogo poblado
+
+El 21/11/2026 (#231) quedó pendiente repetir la medición del umbral con un catálogo grande antes de tocarlo. Se midió sobre la base de desarrollo poblada (12 350 producciones, 10 663 con vector `ready`), con el mismo camino que usa la ficha (`_centroide` y `candidatos` de `catalogo/services/similares.py`) y el relleno de TMDB (`relleno_tmdb`, en `es-MX`) para comparar.
+
+**Títulos puntuales** (distancia de los vecinos 1, 10 y 20; todos tienen los 100 candidatos por debajo de 0,40):
+
+| Título                 | Vecino 1 | Vecino 10 | Vecino 20 | Cómo se ven                                                                                              |
+| ---------------------- | -------- | --------- | --------- | -------------------------------------------------------------------------------------------------------- |
+| _The Avengers_ (2012)  | 0,157    | 0,234     | 0,264     | Bien: Age of Ultron, Infinity War, Endgame, Civil War, Thor, Spider-Man. Lo que faltaba el 21/11 ya está |
+| _Inception_            | 0,247    | 0,293     | 0,308     | Bien: Predestination, Arrival, Transcendence, In Time, A Scanner Darkly                                  |
+| _Breaking Bad_ (serie) | 0,213    | 0,300     | 0,311     | Bien arriba (El Camino, Better Call Saul, Barry); en el medio aparecen Batman y Superbad                 |
+| _The Lighthouse_       | 0,271    | 0,323     | 0,330     | Mixto: The Witch, The Shining, Nosferatu, The Night House, junto con The Blue Lagoon y Ghostbusters      |
+| _Dark_ (serie)         | 0,256    | 0,301     | 0,310     | Mixto: Black Mirror, Fringe, Dark Matter, pero también títulos que solo comparten la palabra «Dark»      |
+| _Severance_ (serie)    | 0,290    | 0,327     | 0,334     | Flojo: Predestination y The Expanse, junto con Bones, Casualty y Designated Survivor                     |
+
+**Muestra de 300 títulos al azar**: el vecino 1 está a 0,284 de mediana y el 20, a 0,346 (p10 0,308, p90 0,394). Con 0,40, el 8 % tiene menos de 20 cercanos y pide relleno a TMDB (el 13/11/2026, con 6 077 vectores, era el 14 %). Con otros umbrales, la parte que pediría relleno sería: 0,38 → 17 %, 0,35 → 45 %, 0,33 → 69 % y 0,30 → 96 %.
+
+**Qué trae TMDB en su lugar**: para _Severance_, Emergence, Mr. Mercedes, The Institute y Fantasy Island; para _Dark_, From, Unsolved Mysteries y Twin Peaks junto con Wallander y Grimm; para _Inception_, Paycheck, The Dark Tower y Han Solo, peor que lo local. `/recommendations` no es mejor que los vecinos locales en los títulos flojos y es peor en los populares.
+
+**Decisión (Marcos, 14/12/2026)**: `DISTANCIA_MAXIMA` se queda en 0,40 y la ficha no le da prioridad a TMDB. El criterio del plan («si en los de nicho el puesto 20 pasa de ~0,30 y no se parece al título, se baja el umbral o se prioriza TMDB») se cumplía a medias, pero ninguna de las dos salidas mejora lo que se ve: no hay un umbral que separe los vecinos buenos de los flojos, porque unos y otros están entre 0,29 y 0,33, y bajar a 0,33 mandaría a TMDB a 7 de cada 10 fichas sin ganar calidad. Lo flojo viene del texto que se embebe (el título pesa: _Dark_ trae títulos con «Dark»), no del umbral; cambiar `construir_texto_canonico` obligaría a regenerar los 10 663 vectores y queda como mejora futura.
+
+Archivos: este archivo y `docs/05_Plan_de_Desarrollo.md` (el script quedó fuera del repositorio; el código no cambió).
