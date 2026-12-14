@@ -4,7 +4,10 @@ import { useSyncExternalStore } from "react";
 import { Check, CircleAlert, LoaderCircle, Undo2 } from "lucide-react";
 import { toast } from "sonner";
 
-/** Todos los avisos de estado comparten id: el segundo reemplaza al primero. */
+/**
+ * Prefijo del id de los avisos de estado. Mientras uno está a la vista, el
+ * siguiente usa su mismo id y lo reemplaza en el lugar.
+ */
 export const ID_AVISO_ESTADO = "estado-ficha";
 
 /** Cuánto dura un aviso con Undo, y los demás (canvas: «Watching · title page»). */
@@ -123,17 +126,34 @@ function Aviso({ aviso, vuelta }: { aviso: AvisoEstado; vuelta: number }) {
   );
 }
 
+/**
+ * El id del aviso a la vista, o `null` si ya se cerró. Sonner no reutiliza bien
+ * el id de un aviso cerrado: el nuevo se funde con el viejo, hereda su borrado y
+ * desaparece al aparecer (pasaba tras un Undo, o con «Saving…» y la red lenta;
+ * 14/12/2026). Por eso, después de un cierre, el aviso siguiente estrena id.
+ */
+let idVisible: string | null = null;
+
+function cerrado(id: string | number) {
+  if (idVisible === id) idVisible = null;
+}
+
 /** Muestra (o reemplaza) el aviso de estado (ficha y lista Watching). */
 export function mostrarAvisoEstado(aviso: AvisoEstado) {
   const vuelta = ++secuencia;
+  idVisible ??= `${ID_AVISO_ESTADO}-${vuelta}`;
   toast.custom(() => <Aviso aviso={aviso} vuelta={vuelta} />, {
-    id: ID_AVISO_ESTADO,
+    id: idVisible,
     // El de guardado no se va solo: lo cierra `terminar()` del hook compartido.
     duration: aviso.cargando ? Infinity : (aviso.ms ?? (aviso.deshacer ? MS_CON_UNDO : MS_SIMPLE)),
+    onAutoClose: (t) => cerrado(t.id),
+    onDismiss: (t) => cerrado(t.id),
   });
 }
 
 /** Cierra el aviso (al salir de la página el cambio queda, sin Undo). */
 export function cerrarAvisoEstado() {
-  toast.dismiss(ID_AVISO_ESTADO);
+  if (idVisible === null) return;
+  toast.dismiss(idVisible);
+  idVisible = null;
 }

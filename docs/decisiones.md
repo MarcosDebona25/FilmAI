@@ -828,6 +828,16 @@ Elegido por Marcos entre las variantes 5A–5F del canvas, partiendo de 4F.
 
 Archivos: `frontend/components/features/lists/ListCard.tsx`, `frontend/tests/lists-view.test.tsx`, `frontend/e2e/listas.spec.ts`, `docs/04_Lineamientos_UI.md` y este archivo.
 
+### 14/12/2026 — El aviso de estado no desaparece tras un Undo ni tras «Saving…»
+
+El test «Undo con la tarjeta ya en la grilla no suma el conteo» de la lista Watching fallaba de a ratos en el CI: el botón Undo ya no estaba. La causa es de Sonner 2.0.8, no del test. Todos los avisos de estado (ficha y Watching) usaban el mismo id, `estado-ficha`. Al cerrar uno, Sonner lo marca como borrado en el frame siguiente. Si después se crea otro con ese id, el nuevo se funde con el cerrado, hereda la marca y desaparece apenas aparece. Una prueba aislada lo reprodujo con el aviso nuevo creado 50 ms o más después del cierre, y siempre que antes se había cerrado otro aviso con el mismo id. En la app pasaba así: después de un Undo, el siguiente «Moved to Watched» se iba solo. También pasaba con la red lenta: «Saving…» se cerraba y el aviso con Undo que lo reemplazaba se iba con él.
+
+- **`StatusToast`.** Recuerda el id del aviso a la vista. Mientras siga abierto, el siguiente lo reemplaza en el lugar, como antes. Si ya se cerró (por `cerrarAvisoEstado`, porque venció o porque lo descartó el usuario, gracias a `onAutoClose` y `onDismiss`), el siguiente estrena id (`estado-ficha-<n>`).
+- **`terminar(true)`.** Cuando enseguida viene otro aviso (el de siempre, o el de error), el hook del guardado ya no cierra «Saving…»: el aviso nuevo lo reemplaza en el lugar. Si lo cerrara, el nuevo entraría mientras el viejo todavía se va y se verían dos.
+- **Tests.** `tests/status-toast.test.tsx` usa el `<Toaster>` real con timers reales y falla sin el arreglo. Watching suma el caso de «Undo y después un guardado lento». La ficha y Watching verifican que el aviso de Undo sigue ahí un segundo después de reemplazar a «Saving…». `title-view` compara el id usado en vez del fijo.
+
+Archivos: `frontend/components/features/title/StatusToast.tsx`, `use-aviso-guardado.ts`, `use-estado-ficha.ts`, `frontend/components/features/lists/use-estado-viendo.ts`, `frontend/tests/{status-toast,watching-list,estado-ficha,title-view}.test.tsx`, `openspec/specs/{lists-ui,title-page-ui}/spec.md`
+
 ---
 
 ## Reseñas y calificaciones
@@ -1105,6 +1115,21 @@ Archivos: `backend/chatbot/management/commands/chatear.py`, `backend/chatbot/gol
 Mide cuántos títulos recomendados quedan sin tarjeta por el tope de 3 (propuesto el 15/11/2026). Es `mencionados - tarjetas - saga_descartadas`: una parte de saga salteada ya tiene su contador. No cambia lo que ve el usuario. Una parte de saga que viene después de llenar el tope no se llega a mirar y cuenta acá. En la red sin marcadores cuenta los candidatos que el texto nombra, recomendados o no: al medir conviene filtrar `tarjetas=red_sin_marcadores`.
 
 Archivos: `backend/chatbot/orquestador.py`, `backend/chatbot/tests_marcadores.py`, `backend/chatbot/README.md`
+
+### 14/12/2026 — Chatbot: piso de nota 6, géneros de series por keyword y sin marcado de tools
+
+Pasada sobre los hallazgos de la medición del piso de nota (38 consultas por piso, de punta a punta con DeepSeek, y 44 búsquedas sueltas).
+
+- **Piso de nota en 6 (`CHAT_PISO_NOTA`).** Sin una nota pedida, `descubrir` y `buscar_semantico` piden 6 o más, y `descubrir` también 50 votos. Sin piso salían títulos de 4,8 (Recep İvedik 8) y sin estrenar (Avengers: Doomsday, con 37 votos). Con 6, los títulos de menos de 6, los de menos de 50 votos y los sin estrenar quedan en cero, y se conservan 219 de 290 resultados. Con 7 se perdían títulos válidos de comedia, romance y terror (X, 6,7; Madre siniestra, 6,6). La opción de 6,5 apenas cambiaba el promedio. Una nota pedida manda aunque sea menor que el piso. Vacía, no hay piso. El piso no cubre `buscar_por_titulo`, `similares_a` ni las listas del usuario: por eso «películas malas de culto» sigue funcionando, porque el modelo las busca por título.
+- **Terror, thriller y romance en series.** TMDB no tiene esos géneros para series, así que «una serie de terror» volvía vacía. Ahora se buscan por su keyword: 315058 trae From, American Horror Story y Stranger Things; 316362, Severance y El agente nocturno; 9840, Outlander y This Is Us. El keyword se usa solo si ninguno de los géneros pedidos existe en series, porque TMDB combina género y keyword con «y», y «terror o comedia» quedaría en comedias de terror. TMDB tampoco admite mezclar coma y barra en `with_keywords`: junto con «basada en un libro» va un solo keyword de género.
+- **Sin talk shows ni concursos.** «Comedia» traía The Tonight Show y Running Man, y «familiar», Jeopardy! y Dancing with the Stars. Las series dejan afuera News, Reality y Talk salvo que se pidan. Explorar ya excluía News y Talk en la grilla sin género.
+- **`nota_minima` solo si se pide.** La descripción del argumento dice que la búsqueda ya deja afuera los títulos flojos. Con piso 6, el modelo la agregaba solo en 7 de 38 turnos; ahora, en 0 de 45.
+- **Un dato, sin tarjeta.** «¿Cuánto dura Interstellar?» mostraba la tarjeta en 3 de 4 corridas porque el modelo escribía `[[ref]]`. La regla del prompt ahora dice que se escriba el nombre sin `[[ref]]`: 0 de 3 casos con tarjeta (Interstellar, Dark y Matrix).
+- **Marcado de tools en la última llamada.** En la llamada sin tools (`_ultima_llamada`), DeepSeek escribió una vez su marcado interno como texto (`<｜｜DSML｜｜ calls>…`), y el usuario lo habría visto. Pasó con la búsqueda semántica caída. Desde `<｜` no sale nada más. Si no quedó texto antes, el turno es un error, como una última llamada vacía.
+
+Corrida final, con el piso en 6 y 45 consultas: 44 de 45 casos del set dorado en verde, 3,3 s de promedio, sin marcado filtrado. El rojo es `sin_filtros_de_mas`: el modelo agrega `tipo: "movie"` en 2 de 8 repeticiones de «Quiero ver algo de terror». Es variación del modelo y no lo causa este cambio; queda para el repaso de flujos.
+
+Archivos: `backend/chatbot/tools/busqueda.py`, `tools/esquemas.py`, `prompts.py`, `orquestador.py`, `tests_tools.py`, `tests_orquestador.py`, `backend/filmai/settings.py`, `openspec/specs/chat-api/spec.md`
 
 ---
 
