@@ -1515,6 +1515,12 @@ El contenedor del botón pasa a llevar `scheme-light` (Tailwind: `color-scheme: 
 
 Archivos: `frontend/components/GoogleButton.tsx`, `frontend/tests/i18n-google.test.tsx` y este archivo.
 
+### 14/12/2026 — Ancho máximo unificado de 1080 px (`67.5rem`) en pantallas intermedias
+
+Decidido por Marcos. Las pantallas de cuenta, reseñas y lectura usaban cuatro anchos máximos distintos (`47.5rem` en Settings, `57.5rem` en My profile, `67.5rem` en Ratings & reviews y `70rem` en Terms), lo que producía saltos de columna al navegar entre ellas. Se unificaron las cuatro en `max-w-[67.5rem]` (1080 px a tamaño base de 16 px; sigue escalando en `rem` desde 1440 px). Los límites internos de lectura (`68ch–80ch` en Terms y `md:max-w-[30rem]` en el bloque de edición de Profile) se conservan para mantener líneas cómodas. Pendiente de alinear en el canvas de Claude Design los artboards de Terms, Profile y Settings.
+
+Archivos: `frontend/app/terms/page.tsx`, `frontend/app/profile/page.tsx`, `frontend/app/settings/page.tsx` y este archivo.
+
 ---
 
 ## Seguridad

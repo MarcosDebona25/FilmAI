@@ -83,7 +83,7 @@ export default function SettingsPage() {
   return (
     <main
       id="contenido"
-      className="mx-auto flex max-w-[47.5rem] flex-col gap-9 px-5 pt-4 pb-[7.5rem] md:gap-14 md:px-10 md:pt-12 md:pb-24"
+      className="mx-auto flex max-w-[67.5rem] flex-col gap-9 px-5 pt-4 pb-[7.5rem] md:gap-14 md:px-10 md:pt-12 md:pb-24"
     >
       <div className="flex flex-col gap-2.5 md:gap-3.5">
         <Link
