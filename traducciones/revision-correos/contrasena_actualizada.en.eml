@@ -135,7 +135,7 @@ Content-Transfer-Encoding: 8bit
               <td align="left" style="padding: 24px 40px 0 40px">
                 <a
                   href="http://localhost:3000/login/"
-                  style="display: inline-block; background-color: transparent; color: #ededf2; border: 1px solid #84849a; text-decoration: none; font-weight: 600; font-size: 16px; line-height: 24px; padding: 13px 32px; border-radius: 10px"
+                  style="display: inline-block; background-color: #f5c518; color: #14110a; border: 1px solid #f5c518; text-decoration: none; font-weight: 600; font-size: 16px; line-height: 24px; padding: 13px 32px; border-radius: 10px"
                   >Recover my account</a
                 >
               </td>
