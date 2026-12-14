@@ -116,6 +116,16 @@ Se contrastó la documentación con `develop` (tras el #244) y se corrigió lo q
 
 Archivos: `docs/decisiones.md`, `docs/05_Plan_de_Desarrollo.md`, `AGENTS.md`, `.pr_agent.toml`, `.env.example`, `README.md`, `docs/02_Especificación de Requerimientos.md`, `docs/03_Modelos de Datos y de Diseño.md`, `docs/04_Lineamientos_UI.md`, `openspec/specs/`, `traducciones/guia.md`, `openspec/changes/brevo-respaldo/` (borrado).
 
+### 14/12/2026 — Doc 04 como índice del canvas y docs 01 a 03 sin referencias al código
+
+Decisiones de Marcos al revisar el estado del repositorio antes del informe final (18/12/2026):
+
+- **Doc 04.** `docs/04_Lineamientos_UI.md` (141 KB) había quedado atrás del código: el inventario no tenía Términos, el restablecimiento de contraseña, el alta con Google ni Watching, y seguía hablando del enlace «Buscar», que hoy es «Explore». Lo mismo estaba escrito en tres lugares: el 04, las specs `*-ui` de `openspec/` y el canvas. Pasa a ser un índice: el canvas de Claude Design es la fuente de verdad de la interfaz, y el 04 une cada pantalla con su ruta, su caso de uso, su sección del canvas y su spec. Conserva la arquitectura de información, las reglas transversales, el selector de idioma (sección 4.1, que cita el doc 02) y los requisitos generales de accesibilidad. Antes de recortarlo se verificó que cada regla citada desde el código (búsqueda con espera, miga de Buscar, reglas de contraseña, fila vacía del Inicio, botón del chat, «Recomendado para ti») ya estuviera en su spec. Las referencias a secciones viejas del 04 en comentarios, specs y docs pasaron a apuntar a la spec; las líneas `Archivos:` de este registro no se tocaron, porque son históricas. La versión completa sigue en git (commit `79702574`). Descartados: borrarlo (el canvas no está en el repositorio y se perdían reglas que solo estaban escritas ahí) y mantenerlo al día (triple mantenimiento).
+- **Docs 01, 02 y 03.** Son documentos de planificación: no referencian código, archivos, endpoints, migraciones, issues ni PRs; el detalle de implementación va a este registro y a `openspec/specs/`. Queda en `AGENTS.md` (sección 2). Su contenido actual lo revisa Marcos en una pasada dedicada; sus fechas de presentación (2025) no cambian, y el informe final combinado lleva la del 18/12/2026.
+- **Cierre antes del informe, sin despliegue.** No se despliega antes del 18/12/2026: primero se repasan todos los flujos y se termina el desarrollo pendiente. Del pendiente 7 se hacen la instalación limpia y la prueba del chat con el teclado de un celular real; los correos en un cliente real se revisan al cerrar el repaso; NVDA queda fuera por ahora. De la prueba de Brevo falta el reenvío y el restablecimiento. Los controles de Settings sin efecto (perfil público y notificaciones) se quedan, con su aviso, como mejora futura.
+
+Archivos: `docs/04_Lineamientos_UI.md`, `AGENTS.md`, `docs/05_Plan_de_Desarrollo.md`, `README.md`, `frontend/README.md`, `openspec/specs/{home-ui,chat-ui,recommendations-api}/spec.md`, comentarios de `frontend/` y `backend/catalogo/`.
+
 ---
 
 ## Infraestructura

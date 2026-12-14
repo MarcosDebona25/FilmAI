@@ -23,7 +23,7 @@ type Lista = { results: TmdbItem[] };
 type Recomendado = { generos: string[]; results: TmdbItem[] };
 type Generos = { genres: { id: number; name: string }[] };
 
-/** Una página de TMDB por fila (doc 04 §5, 13/10/2026); Recomendado trae hasta 15. */
+/** Una página de TMDB por fila (spec `home-ui`, 13/10/2026); Recomendado trae hasta 15. */
 const POR_FILA = 20;
 /** Series del año con al menos 50 votos (verificado contra TMDB el 13/10/2026). */
 const MIN_VOTOS_SERIES = 50;

@@ -141,7 +141,7 @@
 | GET    | `/discover/tv`    | Descubrir series por filtros.                                |
 
 > **Uso en FilmAI**: base de la herramienta `descubrir` del chatbot y del
-> "Recomendado para ti" (Home, doc 04 sección 3.3). El filtro `duracion_max`
+> "Recomendado para ti" (Home, spec `recommendations-api`). El filtro `duracion_max`
 > del cliente se traduce a `with_runtime.gte=1` y `with_runtime.lte`, y solo
 > se usa en películas (ver «Uso en FilmAI (tool calling)»).
 

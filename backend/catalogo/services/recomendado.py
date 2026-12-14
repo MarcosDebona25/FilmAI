@@ -1,4 +1,4 @@
-"""«Recomendado para ti» del Home (C-05, doc 04 §3.3).
+"""«Recomendado para ti» del Home (C-05, spec `recommendations-api`).
 
 Parte de lo que el usuario calificó con 7 o más: por tipo, los 3 géneros más
 repetidos. Con ellos pide a TMDB lo más popular de esos géneros (unidos con OR,
