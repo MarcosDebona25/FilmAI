@@ -1645,3 +1645,21 @@ En el detalle de una lista, «Show more suggestions» dejaba de pedir la página
 - **Textos.** Claves nuevas `lists.suggestions.noMore`, `lists.suggestions.refreshesLeft`, `lists.suggestions.allSeen` y `lists.suggestions.refreshed`; se reutiliza `lists.suggestions.showMore`.
 
 Archivos: `backend/listas/{views,tests_sugerencias}.py`, `frontend/components/features/lists/ListSuggestions.tsx`, `frontend/tests/list-suggestions.test.tsx`, `frontend/e2e/listas-sugerencias.spec.ts`, `traducciones/{claves,claves-extra}.csv` y catálogos generados, `openspec/specs/{list-detail-ui,similar-titles}/spec.md`, `docs/05_Plan_de_Desarrollo.md` y este archivo.
+
+### 14/12/2026 — RNF #4, #9 y #10 medidos con la base poblada
+
+Se midió la latencia de la API con el volumen de `seed_masivo`: 10 504 producciones (10 400 con embedding), 498 cuentas, 19 991 calificaciones, 15 993 reseñas y 33 635 ítems de listas. La cuenta usada, `masivo0015`, tiene 300 calificaciones (el máximo del seed).
+
+**Cómo.** Un script con `httpx` corrió dentro del contenedor del backend contra la API (sin el navegador), en el entorno de desarrollo: `DEBUG=True`, el servidor de desarrollo de Daphne y WSL2. Hizo 207 pedidos en 9 grupos: búsqueda por texto (25 consultas que nadie había buscado en la sesión), sugerencias de la lupa, Explore con filtros de género, año y década, Inicio, ficha (detalle, créditos, «Dónde ver» y reseñas de la comunidad de 20 títulos al azar), «More like» (búsqueda vectorial sobre los 10 400 vectores), listas y su detalle con filtros, Mis reseñas con búsqueda y filtros, y perfil. Corrió una pasada en frío (caché de TMDB vacía para esos pedidos), una repetida y una carga de 10 usuarios simultáneos con 300 pedidos mezclados. Para medir latencia y no los límites, la corrida usó un servidor temporal con los topes por minuto subidos: desde una sola IP, 207 pedidos seguidos chocan con el límite de 60 por minuto del catálogo y con el de 300 llamadas a TMDB por IP, y esas respuestas 429 (Too Many Requests), que tardan milisegundos, falseaban los tiempos de una primera corrida. Ninguna respuesta de la medición final fue un error.
+
+| Corrida                               | p50    | p90    | Máximo   | Menos de 2 s |
+| ------------------------------------- | ------ | ------ | -------- | ------------ |
+| En frío (207 pedidos)                 | 78 ms  | 414 ms | 2 295 ms | 206 de 207   |
+| Repetida (207 pedidos)                | 32 ms  | 69 ms  | 146 ms   | todos        |
+| 10 usuarios simultáneos (300 pedidos) | 212 ms | 330 ms | 900 ms   | todos        |
+
+Lo más lento es la búsqueda por texto en frío (p50 731 ms, p90 1 597 ms, máximo 2 295 ms), porque combina varias llamadas a TMDB; repetida baja a un p90 de 100 ms. La ficha en frío tiene un p90 de 398 ms; «More like», de 274 ms; Mis reseñas y las listas, que solo usan la base, de 88 y 80 ms.
+
+**Veredicto.** RNF #4 (90 % de las navegaciones y búsquedas en menos de 2 s): se cumple; en frío, el 99,5 % de los pedidos tardó menos de 2 s. RNF #9 (búsquedas sobre grandes volúmenes en menos de 3 s): se cumple; el peor caso fue de 2,3 s. RNF #10 (respuesta en menos de 2 s en condiciones normales): se cumple, también con 10 usuarios simultáneos. **Límites de la medición:** mide la API y no el render del navegador; el entorno es de desarrollo, más lento que uno de producción; todos los pedidos salen de una máquina; la latencia de TMDB depende de la red de ese momento. La búsqueda semántica del chatbot no se midió acá: su tiempo entra en el del turno (RNF #6, ver Chatbot).
+
+Archivos: este archivo y `docs/05_Plan_de_Desarrollo.md` (el script quedó fuera del repositorio).
