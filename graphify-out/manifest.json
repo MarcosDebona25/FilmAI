@@ -174,9 +174,9 @@
     "semantic_hash": ""
   },
   "backend/filmai/settings.py": {
-    "mtime": 1797267260.5348866,
-    "seen": 1797267428.5896478,
-    "ast_hash": "65af9e52fc8c42ec4239528ef39acd4b",
+    "mtime": 1797267819.8765101,
+    "seen": 1797267856.922936,
+    "ast_hash": "c3ef527d7fc747aeb1cd93edf4a280a2",
     "semantic_hash": ""
   },
   "backend/filmai/tests.py": {
@@ -396,8 +396,8 @@
     "semantic_hash": ""
   },
   "docs/03_DiagramaClases_DiagramaTablas.json": {
-    "mtime": 1797267405.8042634,
-    "seen": 1797267428.600077,
+    "mtime": 1797267822.3216093,
+    "seen": 1797267856.9337976,
     "ast_hash": "978de69bf4d04d5f078131ce7ab0da87",
     "semantic_hash": ""
   },
@@ -540,26 +540,26 @@
     "semantic_hash": ""
   },
   "docs/01_Presentaci\u00f3n Idea-Proyecto.docx.md": {
-    "mtime": 1797267405.799054,
-    "seen": 1797267428.6170611,
+    "mtime": 1797267822.3175673,
+    "seen": 1797267856.9566643,
     "ast_hash": "fce0af48b74a7ed1399aadd275febcb2",
     "semantic_hash": ""
   },
   "docs/02_Especificaci\u00f3n de Requerimientos.md": {
-    "mtime": 1797267405.8038194,
-    "seen": 1797267428.6170626,
+    "mtime": 1797267822.3216093,
+    "seen": 1797267856.9566662,
     "ast_hash": "4d90fd6a1c3385401b40f59e1c326187",
     "semantic_hash": ""
   },
   "docs/03_DiagramaCU.md": {
-    "mtime": 1797267405.8040483,
-    "seen": 1797267428.617064,
+    "mtime": 1797267822.3216093,
+    "seen": 1797267856.9566674,
     "ast_hash": "a5fa7dd652da2bf20ef188d88b8174e8",
     "semantic_hash": ""
   },
   "docs/03_Modelos de Datos y de Dise\u00f1o.md": {
-    "mtime": 1797267405.8045192,
-    "seen": 1797267428.6170657,
+    "mtime": 1797267822.3216093,
+    "seen": 1797267856.9566684,
     "ast_hash": "82b7bf373faa00dad9d1f18d056d592d",
     "semantic_hash": ""
   },
@@ -582,9 +582,9 @@
     "semantic_hash": ""
   },
   "docs/decisiones.md": {
-    "mtime": 1797267405.8068244,
-    "seen": 1797267428.617071,
-    "ast_hash": "cf7434ef991cd6340777843897e33671",
+    "mtime": 1797267822.3256512,
+    "seen": 1797267856.9567745,
+    "ast_hash": "021a076a3af72061c0b62299f8d35c3a",
     "semantic_hash": ""
   },
   "frontend/README.md": {
@@ -3378,8 +3378,8 @@
     "semantic_hash": ""
   },
   "frontend/tests/title-view.test.tsx": {
-    "mtime": 1797267404.9626684,
-    "seen": 1797267428.612038,
+    "mtime": 1797267822.3311334,
+    "seen": 1797267856.9510357,
     "ast_hash": "32d47cfcde8f028af7365cc5334a956f",
     "semantic_hash": ""
   },
@@ -3408,8 +3408,8 @@
     "semantic_hash": ""
   },
   "openspec/specs/title-page-ui/spec.md": {
-    "mtime": 1797267405.0339339,
-    "seen": 1797267428.618368,
+    "mtime": 1797267822.3976867,
+    "seen": 1797267856.9580016,
     "ast_hash": "54d2a729f90c02a7fe0ea7cb97d63faf",
     "semantic_hash": ""
   },
@@ -4380,9 +4380,9 @@
     "semantic_hash": ""
   },
   "backend/chatbot/tests_tools.py": {
-    "mtime": 1795318689.7468696,
-    "seen": 1797193820.1985006,
-    "ast_hash": "ec765b251008cf1f5086885c574fe6b6",
+    "mtime": 1797267819.8747768,
+    "seen": 1797267856.9210665,
+    "ast_hash": "b9ab6e7d7c5914f4152c7d5292f30196",
     "semantic_hash": ""
   },
   "backend/chatbot/tools/__init__.py": {
@@ -4392,15 +4392,15 @@
     "semantic_hash": ""
   },
   "backend/chatbot/tools/busqueda.py": {
-    "mtime": 1797264216.6729481,
-    "seen": 1797264581.2619414,
-    "ast_hash": "10e7882e6b60fcf3622858fc3adc49ed",
+    "mtime": 1797267819.8765101,
+    "seen": 1797267856.9211142,
+    "ast_hash": "a3bc2d46a8f5519e75158e0c411f4ef4",
     "semantic_hash": ""
   },
   "backend/chatbot/tools/esquemas.py": {
-    "mtime": 1795318689.7468696,
-    "seen": 1797193820.1985044,
-    "ast_hash": "6a7c66fb82daaae9acc2bf24f55f5d6f",
+    "mtime": 1797267819.8765101,
+    "seen": 1797267856.9211156,
+    "ast_hash": "7fd74f4ecfcdf5132020231be9cc2fad",
     "semantic_hash": ""
   },
   "backend/chatbot/tools/personales.py": {
@@ -4452,15 +4452,15 @@
     "semantic_hash": ""
   },
   "backend/chatbot/orquestador.py": {
-    "mtime": 1797191329.5382833,
-    "seen": 1797193820.1984718,
-    "ast_hash": "f1ea5b146c3eb7e62b627a9fecd0ec56",
+    "mtime": 1797267819.8684287,
+    "seen": 1797267856.9199479,
+    "ast_hash": "7ed4ef2e9b6e2930a3d0f55486e705d4",
     "semantic_hash": ""
   },
   "backend/chatbot/prompts.py": {
-    "mtime": 1795318689.7347572,
-    "seen": 1797193820.1984751,
-    "ast_hash": "eeb7d3021a44164c5c01fa037231d201",
+    "mtime": 1797267819.8747768,
+    "seen": 1797267856.9200633,
+    "ast_hash": "f6f97d02183690ce3af208ca8576b14b",
     "semantic_hash": ""
   },
   "backend/chatbot/puente.py": {
@@ -4470,9 +4470,9 @@
     "semantic_hash": ""
   },
   "backend/chatbot/tests_orquestador.py": {
-    "mtime": 1797190957.649135,
-    "seen": 1797193820.1984925,
-    "ast_hash": "41216970077bd3c9edf203ed027c89ad",
+    "mtime": 1797267819.8747768,
+    "seen": 1797267856.920757,
+    "ast_hash": "f05dea774556f5d28290357a12fee8e4",
     "semantic_hash": ""
   },
   "frontend/lib/fondos.ts": {
@@ -4668,9 +4668,9 @@
     "semantic_hash": ""
   },
   "openspec/specs/chat-api/spec.md": {
-    "mtime": 1797190957.7211351,
-    "seen": 1797193820.1995583,
-    "ast_hash": "a5776048f3836efaaf2b9165664f67fc",
+    "mtime": 1797267820.1250236,
+    "seen": 1797267856.9572303,
+    "ast_hash": "7285ed06dc4ca0e0b6f48e447e1e5285",
     "semantic_hash": ""
   },
   "openspec/specs/chat-ui/spec.md": {
@@ -5124,8 +5124,8 @@
     "semantic_hash": ""
   },
   "frontend/components/features/lists/use-estado-viendo.ts": {
-    "mtime": 1797267404.9588273,
-    "seen": 1797267428.6038072,
+    "mtime": 1797267822.3273234,
+    "seen": 1797267856.9378014,
     "ast_hash": "58a6811ce5cfa60ec1a32280b8b3f908",
     "semantic_hash": ""
   },
@@ -5136,14 +5136,14 @@
     "semantic_hash": ""
   },
   "frontend/components/features/title/StatusToast.tsx": {
-    "mtime": 1797267404.960129,
-    "seen": 1797267428.6043797,
+    "mtime": 1797267822.3273234,
+    "seen": 1797267856.9387445,
     "ast_hash": "7dff506990c7167f6c00662b38f52806",
     "semantic_hash": ""
   },
   "frontend/components/features/title/use-estado-ficha.ts": {
-    "mtime": 1797267404.961045,
-    "seen": 1797267428.6045768,
+    "mtime": 1797267822.3289683,
+    "seen": 1797267856.9389586,
     "ast_hash": "3fcc7c18b9eefc40a11452820f5e1799",
     "semantic_hash": ""
   },
@@ -5202,8 +5202,8 @@
     "semantic_hash": ""
   },
   "frontend/tests/estado-ficha.test.tsx": {
-    "mtime": 1797267404.961045,
-    "seen": 1797267428.609827,
+    "mtime": 1797267822.329728,
+    "seen": 1797267856.9483697,
     "ast_hash": "566793fda6d31e7ecfb5f7ac333622b6",
     "semantic_hash": ""
   },
@@ -5232,14 +5232,14 @@
     "semantic_hash": ""
   },
   "frontend/tests/watching-list.test.tsx": {
-    "mtime": 1797267404.9633474,
-    "seen": 1797267428.6123836,
+    "mtime": 1797267822.331824,
+    "seen": 1797267856.9513485,
     "ast_hash": "7bb7fff93626394c88b636b0c43e30bf",
     "semantic_hash": ""
   },
   "openspec/specs/lists-ui/spec.md": {
-    "mtime": 1797267405.0328786,
-    "seen": 1797267428.6178694,
+    "mtime": 1797267822.3969822,
+    "seen": 1797267856.9576607,
     "ast_hash": "0ed5057ff8b8b18da97869ca9853b7e0",
     "semantic_hash": ""
   },
@@ -5340,8 +5340,8 @@
     "semantic_hash": ""
   },
   "frontend/components/features/title/use-aviso-guardado.ts": {
-    "mtime": 1797267404.9606428,
-    "seen": 1797267428.6045747,
+    "mtime": 1797267822.328392,
+    "seen": 1797267856.9389567,
     "ast_hash": "7122b8224745b790559aec8f74145343",
     "semantic_hash": ""
   },
@@ -5496,8 +5496,8 @@
     "semantic_hash": ""
   },
   "frontend/tests/status-toast.test.tsx": {
-    "mtime": 1797267404.961045,
-    "seen": 1797267428.6117625,
+    "mtime": 1797267822.330327,
+    "seen": 1797267856.950637,
     "ast_hash": "b83c36c7d34b789d78274152def07871",
     "semantic_hash": ""
   }

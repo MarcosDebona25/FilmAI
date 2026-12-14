@@ -1103,6 +1103,21 @@ Mide cuántos títulos recomendados quedan sin tarjeta por el tope de 3 (propues
 
 Archivos: `backend/chatbot/orquestador.py`, `backend/chatbot/tests_marcadores.py`, `backend/chatbot/README.md`
 
+### 14/12/2026 — Chatbot: piso de nota 6, géneros de series por keyword y sin marcado de tools
+
+Pasada sobre los hallazgos de la medición del piso de nota (38 consultas por piso, de punta a punta con DeepSeek, y 44 búsquedas sueltas).
+
+- **Piso de nota en 6 (`CHAT_PISO_NOTA`).** Sin una nota pedida, `descubrir` y `buscar_semantico` piden 6 o más, y `descubrir` también 50 votos. Sin piso salían títulos de 4,8 (Recep İvedik 8) y sin estrenar (Avengers: Doomsday, con 37 votos). Con 6, los títulos de menos de 6, los de menos de 50 votos y los sin estrenar quedan en cero, y se conservan 219 de 290 resultados. Con 7 se perdían títulos válidos de comedia, romance y terror (X, 6,7; Madre siniestra, 6,6). La opción de 6,5 apenas cambiaba el promedio. Una nota pedida manda aunque sea menor que el piso. Vacía, no hay piso. El piso no cubre `buscar_por_titulo`, `similares_a` ni las listas del usuario: por eso «películas malas de culto» sigue funcionando, porque el modelo las busca por título.
+- **Terror, thriller y romance en series.** TMDB no tiene esos géneros para series, así que «una serie de terror» volvía vacía. Ahora se buscan por su keyword: 315058 trae From, American Horror Story y Stranger Things; 316362, Severance y El agente nocturno; 9840, Outlander y This Is Us. El keyword se usa solo si ninguno de los géneros pedidos existe en series, porque TMDB combina género y keyword con «y», y «terror o comedia» quedaría en comedias de terror. TMDB tampoco admite mezclar coma y barra en `with_keywords`: junto con «basada en un libro» va un solo keyword de género.
+- **Sin talk shows ni concursos.** «Comedia» traía The Tonight Show y Running Man, y «familiar», Jeopardy! y Dancing with the Stars. Las series dejan afuera News, Reality y Talk salvo que se pidan. Explorar ya excluía News y Talk en la grilla sin género.
+- **`nota_minima` solo si se pide.** La descripción del argumento dice que la búsqueda ya deja afuera los títulos flojos. Con piso 6, el modelo la agregaba solo en 7 de 38 turnos; ahora, en 0 de 45.
+- **Un dato, sin tarjeta.** «¿Cuánto dura Interstellar?» mostraba la tarjeta en 3 de 4 corridas porque el modelo escribía `[[ref]]`. La regla del prompt ahora dice que se escriba el nombre sin `[[ref]]`: 0 de 3 casos con tarjeta (Interstellar, Dark y Matrix).
+- **Marcado de tools en la última llamada.** En la llamada sin tools (`_ultima_llamada`), DeepSeek escribió una vez su marcado interno como texto (`<｜｜DSML｜｜ calls>…`), y el usuario lo habría visto. Pasó con la búsqueda semántica caída. Desde `<｜` no sale nada más. Si no quedó texto antes, el turno es un error, como una última llamada vacía.
+
+Corrida final, con el piso en 6 y 45 consultas: 44 de 45 casos del set dorado en verde, 3,3 s de promedio, sin marcado filtrado. El rojo es `sin_filtros_de_mas`: el modelo agrega `tipo: "movie"` en 2 de 8 repeticiones de «Quiero ver algo de terror». Es variación del modelo y no lo causa este cambio; queda para el repaso de flujos.
+
+Archivos: `backend/chatbot/tools/busqueda.py`, `tools/esquemas.py`, `prompts.py`, `orquestador.py`, `tests_tools.py`, `tests_orquestador.py`, `backend/filmai/settings.py`, `openspec/specs/chat-api/spec.md`
+
 ---
 
 ## Multiidioma
