@@ -22,8 +22,11 @@ services:
   # solo Debian, así que este cambio pasa de musl a glibc: al adoptarlo hay
   # que recrear el volumen `pgdata` (las reglas de ordenamiento de texto de
   # los índices difieren entre ambas librerías). Ver docs/decisiones.md.
+  # La variante de Debian va fija: `pg16` a secas pasó de Debian 12 a 13 el
+  # 08/12/2026 y, con otra glibc, Postgres avisa que la collation de las bases
+  # ya creadas no coincide. Cambiar de variante exige reindexar las bases.
   db:
-    image: pgvector/pgvector:pg16
+    image: pgvector/pgvector:pg16-bookworm
     container_name: filmai_db
     mem_limit: 512m
     memswap_limit: 512m
