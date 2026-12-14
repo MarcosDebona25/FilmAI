@@ -55,6 +55,11 @@ _AVISO_DE_ULTIMA_LLAMADA = (
     "más herramientas."
 )
 _MENSAJES_DE_HISTORIAL = 10
+# Sin tools en la llamada, DeepSeek a veces escribe como texto su marcado interno de
+# llamadas: «<», dos barras de ancho completo (U+FF5C), «DSML» y otras dos. Pasó el
+# 14/12/2026 con la búsqueda semántica caída. Desde ahí no sale nada más.
+_BARRA_ANCHA = "\uff5c"
+_MARCADO_DE_TOOLS = "<" + _BARRA_ANCHA
 # Cuánto texto de una vuelta se retiene antes de mandarlo. Un preámbulo («I'll
 # look that up.») es corto: si la vuelta termina antes de este largo y pidió
 # buscar, se descarta. Una respuesta de verdad lo pasa enseguida y sigue en vivo.
@@ -649,6 +654,36 @@ async def _buscar(turno, vuelta):
     return a_tiempo
 
 
+class _CorteDeMarcado:
+    """Deja pasar el texto hasta el marcado de tools (`_MARCADO_DE_TOOLS`), sin él.
+
+    Un «<» al final de un trozo puede ser el comienzo del marcado: se retiene hasta
+    ver el trozo siguiente, o hasta `cerrar()`.
+    """
+
+    def __init__(self):
+        self.pendiente = ""
+        self.cortado = False
+
+    def alimentar(self, trozo):
+        if self.cortado:
+            return ""
+        texto = self.pendiente + trozo
+        self.pendiente = ""
+        if (inicio := texto.find(_MARCADO_DE_TOOLS)) >= 0:
+            self.cortado = True
+            logger.warning("La última llamada escribió marcado de tools: se corta")
+            return texto[:inicio]
+        if texto.endswith("<"):
+            self.pendiente = "<"
+            return texto[:-1]
+        return texto
+
+    def cerrar(self):
+        resto, self.pendiente = self.pendiente, ""
+        return resto
+
+
 async def _ultima_llamada(turno, motivo):
     """Una llamada más, sin tools, para que el modelo responda con lo que ya tiene.
 
@@ -670,6 +705,24 @@ async def _ultima_llamada(turno, motivo):
     separar = bool(turno.respuesta().strip())
     escrito = False
     corte = turno.plazo.cortar()
+    marcado = _CorteDeMarcado()
+
+    def salida(trozo):
+        """Los eventos de un trozo de texto, ya sin marcado de tools ni `[[n]]`."""
+        nonlocal separar, escrito
+        saliente = turno.filtro.alimentar(trozo) if trozo else ""
+        if not saliente:
+            return []
+        eventos = []
+        if separar:
+            turno.partes.append("\n\n")
+            eventos.append(Texto("\n\n"))
+            separar = False
+        escrito = escrito or bool(saliente.strip())
+        turno.partes.append(saliente)
+        eventos.append(Texto(saliente))
+        return eventos
+
     try:
         async for item in recorrer(turno.proveedor.escribir(turno.mensajes, []), corte):
             # Si el modelo pidiera tools igual, la `Vuelta` final se ignora: solo
@@ -677,18 +730,10 @@ async def _ultima_llamada(turno, motivo):
             if isinstance(item, Vuelta):
                 turno.medicion.sumar(item)
                 continue
-            if not item:
-                continue
-            saliente = turno.filtro.alimentar(item)
-            if not saliente:
-                continue
-            if separar:
-                turno.partes.append("\n\n")
-                yield Texto("\n\n")
-                separar = False
-            escrito = escrito or bool(saliente.strip())
-            turno.partes.append(saliente)
-            yield Texto(saliente)
+            for evento in salida(marcado.alimentar(item) if item else ""):
+                yield evento
+        for evento in salida(marcado.cerrar()):
+            yield evento
     except Exception as error:
         if not (isinstance(error, TimeoutError) and corte.vencio()):
             logger.exception("La última llamada falló")

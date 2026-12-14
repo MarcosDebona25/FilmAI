@@ -63,7 +63,13 @@ _FILTROS = {
     "tipo": _TIPO,
     "anio_desde": _ANIO,
     "anio_hasta": _ANIO,
-    "nota_minima": {"type": "number", "description": "Nota de TMDB, de 0 a 10."},
+    "nota_minima": {
+        "type": "number",
+        "description": (
+            "Nota de TMDB, de 0 a 10. Solo si el usuario pidió una nota: sin ella, "
+            "la búsqueda ya deja afuera los títulos flojos."
+        ),
+    },
     "duracion_max": {
         "type": "integer",
         "minimum": 1,

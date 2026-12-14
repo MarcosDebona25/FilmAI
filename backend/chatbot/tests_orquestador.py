@@ -193,6 +193,11 @@ def pelicula_de_mentira(id_tmdb, nombre, anio=2009, tipo="movie", original=None)
     )
 
 
+# El marcado de DeepSeek usa barras de ancho completo (U+FF5C).
+BARRA = "\uff5c"
+DSML = f"{BARRA * 2}DSML{BARRA * 2}"
+
+
 class FallosTests(BaseOrquestador):
     async def test_la_quinta_vuelta_con_tools_pide_una_ultima_llamada_sin_tools(self):
         guion = [[tool("descubrir")] for _ in range(5)] + [["Con lo que hay: Moon."]]
@@ -246,6 +251,31 @@ class FallosTests(BaseOrquestador):
 
         with self.assertRaises(ErrorDelTurno):
             await self.correr(guion)
+
+    async def test_el_marcado_de_tools_escrito_como_texto_no_sale(self):
+        # Sin tools, DeepSeek escribió su marcado de llamadas como texto (14/12/2026).
+        guion = [[tool("descubrir")] for _ in range(5)] + [
+            ["Con lo que hay: Moon.\n\n<", f"{DSML} calls>\n<{DSML} invoke>"]
+        ]
+
+        eventos = await self.correr(guion)
+
+        textos = "".join(e.delta for e in eventos if isinstance(e, Texto))
+        self.assertEqual(textos.strip(), "Con lo que hay: Moon.")
+        self.assertNotIn(BARRA, eventos[-1].texto)
+
+    async def test_si_solo_escribio_marcado_de_tools_es_un_error_del_turno(self):
+        guion = [[tool("descubrir")] for _ in range(5)] + [[f"<{DSML} calls>"]]
+
+        with self.assertRaises(ErrorDelTurno):
+            await self.correr(guion)
+
+    async def test_un_menor_que_al_final_de_un_trozo_no_se_pierde(self):
+        guion = [[tool("descubrir")] for _ in range(5)] + [["Duran 2 h o <", " 3 h."]]
+
+        eventos = await self.correr(guion)
+
+        self.assertEqual(eventos[-1].texto, "Duran 2 h o < 3 h.")
 
     async def test_la_ultima_llamada_no_cuenta_si_solo_pide_tools(self):
         # Sin esquemas no debería pasar, pero si el modelo igual las pide, se ignoran.

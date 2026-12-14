@@ -79,6 +79,12 @@ CHAT_TMDB_REINTENTOS = config("CHAT_TMDB_REINTENTOS", default=1, cast=int)
 CHAT_VENTANA_SESION_MINUTOS = config(
     "CHAT_VENTANA_SESION_MINUTOS", default=45, cast=int
 )
+# Nota mínima de TMDB que el chatbot aplica al buscar qué recomendar cuando el
+# usuario no pidió una (`descubrir` y `semantico`). 6 se eligió midiendo 6, 6,5 y 7
+# (14/12/2026). Vacía: sin piso.
+CHAT_PISO_NOTA = config(
+    "CHAT_PISO_NOTA", default="6", cast=lambda v: float(v) if v else None
+)
 # Mensajes válidos por usuario y por hora; el siguiente recibe 429 (Too Many Requests).
 CHAT_MENSAJES_POR_HORA = config("CHAT_MENSAJES_POR_HORA", default=20, cast=int)
 

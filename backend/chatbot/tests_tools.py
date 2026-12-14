@@ -7,7 +7,7 @@ El catálogo falso copia la forma real de las respuestas de TMDB, consultada el
 from datetime import date
 from unittest.mock import patch
 
-from django.test import TestCase
+from django.test import TestCase, override_settings
 
 from catalogo.exceptions import TMDBPresupuestoAgotado
 from catalogo.models import (
@@ -63,6 +63,8 @@ class CatalogoFalso:
                     "movie": {"id": 878, "name": "Science Fiction"},
                     "tv": {"id": 10765, "name": "Sci-Fi & Fantasy"},
                 }[tipo],
+                # Terror existe como género solo en películas, como en TMDB.
+                *([{"id": 27, "name": "Horror"}] if tipo == "movie" else []),
             ]
         }
 
@@ -422,19 +424,107 @@ class DescubrirTests(BaseTools):
         self.assertIsNone(self.filtros("tv")["con_keywords"])
 
     def test_un_genero_que_el_tipo_no_tiene_no_devuelve_cualquier_cosa(self):
+        # «History» no es un género de series en TMDB y no tiene keyword que lo cubra.
+        self.catalogo.resultados["tv"] = [serie(2)]
+
+        resultado = ejecutar(
+            self.contexto(), "descubrir", {"tipo": "tv", "generos": ["History"]}
+        )
+
+        self.assertEqual(resultado["resultados"], [])
+        self.assertEqual(self.catalogo.llamadas, [])
+
+    def test_terror_en_series_se_busca_por_su_keyword(self):
+        # TMDB no tiene «Horror» entre los géneros de series: antes, «serie de
+        # terror» volvía vacía. El keyword 315058 («horror») trae Stranger Things.
         self.catalogo.resultados["tv"] = [serie(2)]
 
         resultado = ejecutar(
             self.contexto(), "descubrir", {"tipo": "tv", "generos": ["Horror"]}
         )
 
-        self.assertEqual(resultado["resultados"], [])
+        self.assertEqual(len(resultado["resultados"]), 1)
+        self.assertIsNone(self.filtros("tv")["genero"])
+        self.assertEqual(self.filtros("tv")["con_keywords"], "315058")
+
+    def test_en_peliculas_terror_sigue_siendo_un_genero(self):
+        ejecutar(self.contexto(), "descubrir", {"generos": ["Horror"]})
+
+        self.assertEqual(self.filtros("movie")["genero"], "27")
+        self.assertIsNone(self.filtros("movie")["con_keywords"])
+        self.assertEqual(self.filtros("tv")["con_keywords"], "315058")
+
+    def test_varios_generos_sin_par_en_series_alcanza_con_uno(self):
+        ejecutar(
+            self.contexto(),
+            "descubrir",
+            {"tipo": "tv", "generos": ["Thriller", "Romance"]},
+        )
+
+        self.assertEqual(self.filtros("tv")["con_keywords"], "316362|9840")
+
+    def test_si_algun_genero_existe_en_series_no_se_suma_el_keyword(self):
+        # Género y keyword se combinan con «y»: «terror o comedia» serían solo
+        # comedias de terror. Queda el género que sí existe, como antes.
+        ejecutar(
+            self.contexto(),
+            "descubrir",
+            {"tipo": "tv", "generos": ["Horror", "Comedy"]},
+        )
+
+        self.assertEqual(self.filtros("tv")["genero"], "35")
+        self.assertIsNone(self.filtros("tv")["con_keywords"])
+
+    def test_basada_en_libro_con_un_keyword_de_genero_pide_los_dos(self):
+        # TMDB no admite mezclar coma y barra: con el libro va un solo género.
+        ejecutar(
+            self.contexto(),
+            "descubrir",
+            {"tipo": "tv", "generos": ["Horror", "Thriller"], "basada_en_libro": True},
+        )
+
+        self.assertEqual(self.filtros("tv")["con_keywords"], "818,315058")
+
+    def test_las_series_dejan_afuera_noticias_entrevistas_y_realities(self):
+        # «comedia» traía talk shows y «familiar», concursos.
+        ejecutar(self.contexto(), "descubrir", {"generos": ["Comedy"]})
+
+        self.assertEqual(self.filtros("tv")["sin_generos"], "10763,10764,10767")
+        self.assertIsNone(self.filtros("movie")["sin_generos"])
+
+    def test_un_programa_pedido_no_se_excluye(self):
+        ejecutar(
+            self.contexto(), "descubrir", {"tipo": "tv", "generos": ["Comedy", "Talk"]}
+        )
+
+        self.assertEqual(self.filtros("tv")["sin_generos"], "10763,10764")
 
     def test_la_nota_minima_pide_un_minimo_de_votos(self):
         ejecutar(self.contexto(), "descubrir", {"tipo": "movie", "nota_minima": 7})
 
         self.assertEqual(self.filtros()["min_rating"], 7)
         self.assertGreater(self.filtros()["min_votos"], 0)
+
+    @override_settings(CHAT_PISO_NOTA=6.0)
+    def test_sin_nota_pedida_aplica_el_piso_con_minimo_de_votos(self):
+        # Sin piso salían títulos de 4,8 y otros sin estrenar (37 votos).
+        ejecutar(self.contexto(), "descubrir", {"tipo": "movie"})
+
+        self.assertEqual(self.filtros()["min_rating"], 6.0)
+        self.assertGreater(self.filtros()["min_votos"], 0)
+
+    @override_settings(CHAT_PISO_NOTA=6.0)
+    def test_una_nota_pedida_manda_aunque_sea_menor_que_el_piso(self):
+        ejecutar(self.contexto(), "descubrir", {"tipo": "movie", "nota_minima": 5})
+
+        self.assertEqual(self.filtros()["min_rating"], 5)
+
+    @override_settings(CHAT_PISO_NOTA=None)
+    def test_sin_piso_configurado_no_filtra_por_nota_ni_por_votos(self):
+        ejecutar(self.contexto(), "descubrir", {"tipo": "movie"})
+
+        self.assertIsNone(self.filtros()["min_rating"])
+        self.assertIsNone(self.filtros()["min_votos"])
 
     def test_la_duracion_sin_tipo_solo_busca_peliculas(self):
         # TMDB casi no tiene la duración de las series.
@@ -604,6 +694,12 @@ class BuscarSemanticoTests(BaseTools):
         self.assertEqual(filtros["anio_hasta"], 2010)
         self.assertEqual(filtros["nota_minima"], 7)
         self.assertEqual(filtros["duracion_max"], 60)
+
+    @override_settings(CHAT_PISO_NOTA=6.0)
+    def test_sin_nota_pedida_aplica_el_piso(self):
+        _, buscar = self.buscar(self.contexto(), [])
+
+        self.assertEqual(buscar.call_args.kwargs["nota_minima"], 6.0)
 
     def test_basada_en_libro_llega_al_catalogo_local(self):
         _, buscar = self.buscar(self.contexto(), [], basada_en_libro=True)

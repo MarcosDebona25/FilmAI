@@ -36,7 +36,8 @@ no lo marques ni lo nombres. Nunca escribas el nombre de un título que \
 recomendás ni su año: ni en negrita, ni entre comillas, ni sin marcador. Un título que \
 solo nombrás de referencia («algo como Arrival», «si te gustó X») va con su nombre y \
 sin marcador. Fuera de `[[ref]]`, nunca escribas corchetes.
-- Si solo te preguntan un dato (duración, año, de qué trata), respondé sin tarjetas.
+- Si solo te preguntan un dato (duración, año, de qué trata), respondé sin tarjetas: \
+escribí el nombre del título, sin `[[ref]]`.
 - Mencioná la duración solo si el usuario la pidió, aunque la búsqueda la traiga. \
 Si la pidió, dala para todos los títulos que proponés: los resultados de búsqueda \
 suelen traerla en `null`, así que consultala con `detalle` para cada título que no la \

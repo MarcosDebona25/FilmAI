@@ -18,6 +18,15 @@ _VOTOS_MINIMOS = 50
 # `/discover/movie` y `/discover/tv` lo respetan en `with_keywords`.
 _KEYWORD_BASADA_EN_LIBRO = 818
 
+# Géneros que TMDB tiene en películas pero no en series. En series se buscan por su
+# keyword (verificado el 14/12/2026): «horror» trae Stranger Things y The Walking
+# Dead; «thriller», Breaking Bad y Dexter; «romance», Outlander y This Is Us.
+_KEYWORDS_EN_SERIES = {"Horror": 315058, "Thriller": 316362, "Romance": 9840}
+
+# Programas diarios que llenan la popularidad de `/discover/tv`: «comedia» traía
+# talk shows y «familiar», concursos (14/12/2026). Quedan afuera salvo que se pidan.
+_PROGRAMAS = {"News": 10763, "Reality": 10764, "Talk": 10767}
+
 # TMDB nombra distinto algunos géneros de películas y de series.
 _EQUIVALENTES = {
     "Action": ["Action & Adventure"],
@@ -73,6 +82,30 @@ def _ids_de_generos(generos, tipo):
     return [por_nombre[g] for g in _ampliar(generos) if g in por_nombre]
 
 
+def _keywords_de_generos(generos, tipo):
+    """Los keywords de los géneros pedidos que el tipo no tiene (solo series)."""
+    if tipo != "tv":
+        return []
+    return [_KEYWORDS_EN_SERIES[g] for g in generos or [] if g in _KEYWORDS_EN_SERIES]
+
+
+def _con_keywords(basada_en_libro, keywords):
+    """El filtro `with_keywords`: la coma pide todos y la barra, alguno.
+
+    TMDB no admite mezclar las dos («818,315058|316362» solo aplica el primero de
+    la barra), así que con «basada en un libro» va un solo keyword de género.
+    """
+    if basada_en_libro:
+        return ",".join(str(k) for k in [_KEYWORD_BASADA_EN_LIBRO, *keywords[:1]])
+    return "|".join(str(k) for k in keywords) or None
+
+
+def _sin_programas(generos):
+    """Los programas que se excluyen de las series: los que no se pidieron."""
+    ids = [str(i) for nombre, i in _PROGRAMAS.items() if nombre not in (generos or [])]
+    return ",".join(ids) or None
+
+
 def _desde_tmdb(item, tipo, generos):
     """Un título a partir de un ítem de TMDB; las series usan otros campos."""
     fecha = item.get("release_date") or item.get("first_air_date") or ""
@@ -90,6 +123,15 @@ def _desde_tmdb(item, tipo, generos):
         poster=item.get("poster_path"),
         original=item.get("original_title") or item.get("original_name"),
     )
+
+
+def _nota_minima(pedida):
+    """La nota que pidió el usuario o, si no pidió ninguna, el piso configurado.
+
+    El piso evita recomendar títulos flojos o sin estrenar. Una nota pedida manda
+    aunque sea menor que el piso: es lo que el usuario quiere ver.
+    """
+    return pedida if pedida is not None else settings.CHAT_PISO_NOTA
 
 
 def _publicar_de_tmdb(ctx, servicio, por_tipo, orden=None, sacar_vistas=True):
@@ -143,13 +185,18 @@ def descubrir(
     Hace una búsqueda por tipo y las mezcla por popularidad.
     """
     servicio = _servicio(ctx)
+    nota_minima = _nota_minima(nota_minima)
     # TMDB casi no tiene la duración de las series: sin un tipo pedido, un
     # límite de duración significa películas.
     tipos = ["movie"] if duracion_max and not tipo else _tipos(tipo)
     por_tipo = {}
     for t in tipos:
         ids = _ids_de_generos(generos, t)
-        if generos and not ids:
+        # Un keyword reemplaza al género solo si ninguno de los pedidos existe en el
+        # tipo: TMDB combina género y keyword con «y», no con «o», y «terror o
+        # comedia» quedaría en comedias de terror.
+        keywords = [] if ids else _keywords_de_generos(generos, t)
+        if generos and not ids and not keywords:
             # Ese género no existe en este tipo: buscar sin él traería cualquier cosa.
             continue
         por_tipo[t] = servicio.discover(
@@ -158,9 +205,10 @@ def descubrir(
             anio_desde=anio_desde,
             anio_hasta=anio_hasta,
             min_rating=nota_minima,
-            min_votos=_VOTOS_MINIMOS if nota_minima else None,
+            min_votos=_VOTOS_MINIMOS if nota_minima is not None else None,
             duracion_max=duracion_max if t == "movie" else None,
-            con_keywords=str(_KEYWORD_BASADA_EN_LIBRO) if basada_en_libro else None,
+            con_keywords=_con_keywords(basada_en_libro, keywords),
+            sin_generos=_sin_programas(generos) if t == "tv" else None,
         ).get("results")
     return {"resultados": _publicar_de_tmdb(ctx, servicio, por_tipo, "popularity")}
 
@@ -246,7 +294,7 @@ def semantico(
         tipo=tipo,
         anio_desde=anio_desde,
         anio_hasta=anio_hasta,
-        nota_minima=nota_minima,
+        nota_minima=_nota_minima(nota_minima),
         duracion_max=duracion_max,
         basada_en_libro=basada_en_libro,
         excluir=ctx.vistas,
