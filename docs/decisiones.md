@@ -172,6 +172,19 @@ Archivos: `backend/requirements.txt`
 El tag `pgvector/pgvector:pg16` pasó el 08/12/2026 de Debian 12 (glibc 2.36) a Debian 13 (glibc 2.41). Al recrear el contenedor con la imagen nueva sobre el volumen de siempre, Postgres avisó que la collation de las bases ya creadas no coincidía, y no se podía crear la base de los tests (`template1` con la versión 2.36 contra la 2.41 del sistema). El cambio no vino del código del proyecto: le pasa a cualquiera que vuelva a bajar la imagen. Se fija `pg16-bookworm` en el compose y en el CI, que es la imagen con la que se crearon las bases de Marcos y de Gonza, así nadie tiene que reindexar. Descartado: quedarse en `pg16-trixie`, que obliga a reindexar cada base de desarrollo. Si alguien ya recreó el contenedor con Debian 13: volver a levantar `db` con la imagen fija, `REINDEX DATABASE filmai_dev` y `ALTER DATABASE <base> REFRESH COLLATION VERSION` en las bases que avisen.
 Archivos: `docker-compose.yml`, `.github/workflows/ci.yml`, `README.md`
 
+### 14/12/2026 — `.env.example` con el formato del `.env`
+
+Pedido de Marcos: que `.env.example` tenga la misma forma que el `.env` de trabajo (secciones `# --- Tema ---`, una variable por línea) y que alguien pueda leerlo y completarlo sin saber del proyecto.
+
+- **Mismas secciones y en el mismo orden que el `.env`**: PostgreSQL, Django, Django Admin, JWT, Google, TMDB, LLM, Resend con Brevo, Redis, Frontend, Ollama y logo de los correos.
+- **Lo que hay que completar va vacío**; lo que ya tiene valor sirve tal cual en desarrollo. Cada variable que no se explica sola lleva una línea de comentario arriba (de dónde sale la clave, qué cambia en producción).
+- **Solo lo necesario**: las variables con valor por defecto en `settings.py` que no hace falta tocar (los ajustes del chat, `TMDB_TIMEOUT`, `OLLAMA_KEEP_ALIVE`, `NUM_PROXIES`, las URLs de Redis) ya no se listan.
+- **Sin `NEXT_PUBLIC_GOOGLE_CLIENT_ID`**: `docker-compose.yml` la arma desde `GOOGLE_CLIENT_ID`, y la del `.env` no se usaba.
+- **Suma `FRONTEND_URL`**, base de los enlaces de los correos, y `CORREOS_URL_LOGO` con la copia del logo publicada en `main`, para que Gmail lo muestre en desarrollo. En producción va vacía.
+- Verificado con `docker compose config` y comparando las claves con el `.env` de trabajo.
+
+Archivos: `.env.example`
+
 ---
 
 ## Modelo de datos
