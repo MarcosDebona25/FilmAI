@@ -1282,6 +1282,18 @@ En la prueba de Brevo (22/11/2026) los títulos de los correos se veían angosto
 
 Archivos: `backend/templates/correos/base.html`, `backend/filmai/tests_golden/correos/`, `traducciones/revision-correos/`
 
+### 14/12/2026 — Correos en español neutro, botón relleno en todos y logo con URL configurable
+
+Tres ajustes tras revisar los ocho correos de prueba en Gmail.
+
+- **Español neutro.** «Confirmá tu correo» o «Restablecé tu contraseña» sonaban demasiado rioplatenses para un correo. Los cuatro casos en español (asunto, texto plano, HTML y `base_es.html`) pasan a tú: «Confirma», «Restablece», «puedes», «ignora», «Recibes este correo», «copia y pega», «tendrás que». La interfaz sigue en voseo (decisión de multiidioma) hasta que se decida lo contrario; las citas a botones de la app («¿Olvidaste tu contraseña?») no cambian.
+- **«Recuperar mi cuenta» relleno.** El correo de contraseña actualizada usaba un botón de contorno gris, que se perdía sobre la tarjeta oscura. Ahora usa el botón principal amarillo, como los otros tres correos. No hay otro botón que compita: es la única acción del correo.
+- **`CORREOS_URL_LOGO`.** El logo sale de `FRONTEND_URL/correos/ticket.png`. En desarrollo esa URL es `localhost` y Gmail no puede bajarla, así que el ticket no aparecía. La variable nueva permite apuntar a una copia pública. En desarrollo se usa la de `main` en `raw.githubusercontent.com`; en producción queda vacía y la imagen sale del dominio de la app. No se usa GitHub en producción porque depende de que el repositorio sea público, porque los filtros de spam desconfían de imágenes servidas desde otro dominio y porque raw no es una CDN.
+
+Se regeneraron las referencias de `tests_golden/correos/` y las vistas previas de `traducciones/revision-correos/`, y se actualizaron las filas `emails.*` de `traducciones/claves.csv`. Hay tests nuevos para el logo, con y sin `CORREOS_URL_LOGO`, y el del diseño exige el botón relleno en los cuatro casos.
+
+Archivos: `backend/templates/correos/`, `backend/filmai/correos/servicio.py`, `backend/filmai/settings.py`, `.env.example`, `backend/filmai/test_servicio_correos.py`, `backend/filmai/tests_golden/correos/`, `traducciones/revision-correos/`, `traducciones/claves.csv`, `traducciones/guia.md`, `openspec/specs/emails/spec.md` y este archivo.
+
 ---
 
 ## Interfaz

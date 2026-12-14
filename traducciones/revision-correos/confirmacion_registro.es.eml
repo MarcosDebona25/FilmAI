@@ -16,17 +16,17 @@ Hola Ana Pérez,
 
 ¡Bienvenido/a a FilmAI! Para activar tu cuenta necesitamos confirmar tu dirección de correo electrónico.
 
-Confirmá tu cuenta abriendo este enlace:
+Confirma tu cuenta abriendo este enlace:
 
 http://localhost:3000/confirm-email/revision/
 
-Este enlace es válido durante 24 horas. Si se venció, podés pedir otro desde la pantalla de registro con «Reenviar enlace».
+Este enlace es válido durante 24 horas. Si se venció, puedes pedir otro desde la pantalla de registro con «Reenviar enlace».
 
 Si no creaste esta cuenta, no abras este enlace: alguien pudo haber usado tu correo, y la cuenta se elimina sola si no se confirma.
 
 El equipo de FilmAI
 
-Recibís este correo porque alguien registró esta dirección en FilmAI.
+Recibes este correo porque alguien registró esta dirección en FilmAI.
 © 2026 FilmAI. Datos e imágenes de películas y series provistos por TMDB.
 --===============6012834799256705139==
 Content-Type: text/html; charset="utf-8"
@@ -40,7 +40,7 @@ Content-Transfer-Encoding: 8bit
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
     <meta name="supported-color-schemes" content="dark" />
-    <title>Confirmá tu cuenta</title>
+    <title>Confirma tu cuenta</title>
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&amp;family=Hanken+Grotesk:wght@400;600&amp;display=swap"
@@ -117,7 +117,7 @@ Content-Transfer-Encoding: 8bit
                 "
               >
                 <h1 style="margin: 0; font: inherit; color: inherit">
-                  Confirmá tu cuenta
+                  Confirma tu cuenta
                 </h1>
               </td>
             </tr>
@@ -154,7 +154,7 @@ Content-Transfer-Encoding: 8bit
                   color: #84849a;
                 "
               >
-                Si el botón no funciona, copiá y pegá este enlace en tu navegador:<br />
+                Si el botón no funciona, copia y pega este enlace en tu navegador:<br />
                 <a
                   href="http://localhost:3000/confirm-email/revision/"
                   style="color: #f5c518; word-break: break-all"
@@ -181,7 +181,7 @@ Content-Transfer-Encoding: 8bit
                         color: #a6a6b8;
                       "
                     >
-                      Este enlace es válido durante 24 horas. Si se venció, podés pedir otro desde la pantalla de registro con «Reenviar enlace». Si no creaste esta cuenta, no hagas clic en el botón: alguien pudo haber usado tu correo, y la cuenta se elimina sola si no se confirma.
+                      Este enlace es válido durante 24 horas. Si se venció, puedes pedir otro desde la pantalla de registro con «Reenviar enlace». Si no creaste esta cuenta, no hagas clic en el botón: alguien pudo haber usado tu correo, y la cuenta se elimina sola si no se confirma.
                     </td>
                   </tr>
                 </table>
@@ -216,7 +216,7 @@ Content-Transfer-Encoding: 8bit
                   color: #84849a;
                 "
               >
-                Recibís este correo porque alguien registró esta dirección en FilmAI.
+                Recibes este correo porque alguien registró esta dirección en FilmAI.
                 <br />
                 © 2026 FilmAI. Datos e imágenes de películas y series provistos por TMDB.
               </td>

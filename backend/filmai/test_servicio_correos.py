@@ -99,14 +99,34 @@ class ServicioCorreosTests(SimpleTestCase):
                     self.assertNotIn('height="4"', html)
                     self.assertNotIn("height: 4px", html)
                     enlace = self.contexto["activate_url"]
+                    # Botón principal relleno en los cuatro casos: «Recuperar mi
+                    # cuenta» dejó de ser un contorno (14/12/2026).
+                    self.assertIn("background-color: #f5c518; color: #14110a", html)
+                    self.assertNotIn("background-color: transparent", html)
                     if caso == "contrasena_actualizada":
-                        # Botón secundario con borde y sin fila de enlace copiable.
-                        self.assertIn("border: 1px solid #84849a", html)
+                        # Sin fila de enlace copiable: el botón lleva al login.
                         self.assertEqual(html.count("/login/"), 1)
                     else:
-                        # Botón principal relleno y enlace alternativo visible.
-                        self.assertIn("color: #14110a", html)
                         self.assertEqual(html.count(enlace), 3)  # botón, href y texto
+
+    def test_logo_sale_del_frontend_sin_url_propia(self):
+        with self.settings(FRONTEND_URL="https://filmai.test/", CORREOS_URL_LOGO=""):
+            enviar_correo(
+                "confirmacion_registro", "correo@example.com", self.contexto, "es"
+            )
+        html = mail.outbox[-1].alternatives[0][0]
+        self.assertIn('src="https://filmai.test/correos/ticket.png"', html)
+
+    def test_logo_usa_la_url_publica_configurada(self):
+        # En desarrollo Gmail no descarga imágenes de localhost (14/12/2026).
+        url = "https://cdn.example.com/ticket.png"
+        with self.settings(FRONTEND_URL="http://localhost:3000", CORREOS_URL_LOGO=url):
+            enviar_correo(
+                "confirmacion_registro", "correo@example.com", self.contexto, "es"
+            )
+        html = mail.outbox[-1].alternatives[0][0]
+        self.assertIn(f'src="{url}"', html)
+        self.assertNotIn("localhost:3000/correos/ticket.png", html)
 
     def test_caso_o_idioma_desconocido_no_envia(self):
         """Entradas internas inválidas se rechazan antes de encolar nada."""
