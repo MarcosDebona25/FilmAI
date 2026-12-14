@@ -918,6 +918,12 @@ class PresupuestoDeTmdbTests(BaseOrquestador):
 class ComandoChatearTests(TestCase):
     def setUp(self):
         self.usuario = UsuarioFactory(nombre_usuario="juanp")
+        # El comando carga Ollama antes de empezar: acá no hay Ollama.
+        parche = patch(
+            "chatbot.management.commands.chatear.generar_vector", return_value=[0.0]
+        )
+        parche.start()
+        self.addCleanup(parche.stop)
 
     def chatear(self, guion, **opciones):
         salida = StringIO()

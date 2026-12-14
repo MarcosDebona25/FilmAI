@@ -17,6 +17,7 @@ from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.test import SimpleTestCase, TestCase
 
+from catalogo.services.embeddings import EmbeddingProviderError
 from chatbot.llm import LlamadaTool, ProveedorFalso
 from chatbot.management.commands.chatear import GOLDEN, cargar_golden, verificar
 from chatbot.models import Mensaje
@@ -240,8 +241,21 @@ class VerificarTests(SimpleTestCase):
         self.assertEqual(len(verificar({"tarjetas": [0, 1]}, [], [{}] * 2)), 1)
 
 
-class ComandoGoldenTests(ConArchivos, TestCase):
+class SinOllama:
+    """Los tests del comando no hablan con Ollama: el calentamiento se reemplaza."""
+
     def setUp(self):
+        super().setUp()
+        parche = patch(
+            "chatbot.management.commands.chatear.generar_vector", return_value=[0.0]
+        )
+        self.calentar = parche.start()
+        self.addCleanup(parche.stop)
+
+
+class ComandoGoldenTests(SinOllama, ConArchivos, TestCase):
+    def setUp(self):
+        super().setUp()
         UsuarioFactory(nombre_usuario="juanp")
         # La tool real llamaría a TMDB: la reemplaza una que no busca nada.
         parche = patch.dict(FUNCIONES, {"descubrir": lambda ctx, **_: {}})
@@ -361,6 +375,20 @@ class ComandoGoldenTests(ConArchivos, TestCase):
 
         self.assertIn("Verifica: 1 de 2 casos en ok.", salida)
 
+    def test_carga_ollama_una_vez_antes_de_la_primera_pregunta(self):
+        salida, _ = self.golden([["Hola"], ["Algo"]])
+
+        self.calentar.assert_called_once()
+        self.assertLess(salida.index("[Ollama listo"), salida.index("=== saludo"))
+
+    def test_si_ollama_no_responde_avisa_y_corre_igual(self):
+        self.calentar.side_effect = EmbeddingProviderError("caído")
+
+        salida, errores = self.golden([["Hola"], ["Algo"]])
+
+        self.assertIn("Ollama no respondió", errores)
+        self.assertIn("=== terror", salida)
+
     def test_no_guarda_ningun_turno(self):
         self.golden([["Hola"], ["Algo"]])
 
@@ -385,10 +413,11 @@ class ComandoGoldenTests(ConArchivos, TestCase):
             )
 
 
-class CasosConHistorialTests(ConArchivos, TestCase):
+class CasosConHistorialTests(SinOllama, ConArchivos, TestCase):
     """Un caso con `historial` siembra mensajes previos, solo mientras dura la pregunta."""
 
     def setUp(self):
+        super().setUp()
         UsuarioFactory(nombre_usuario="juanp")
 
     def correr(self, guion):

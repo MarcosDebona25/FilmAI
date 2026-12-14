@@ -64,7 +64,7 @@ def pedir_carga_del_modelo():
 def _presupuesto(cargado):
     """Cuánto esperar a Ollama: el presupuesto de siempre, sin pasarse del plazo.
 
-    Con el modelo sin cargar la espera es de hasta 20 s (`PRESUPUESTO_CARGA`). Si el
+    Con el modelo sin cargar la espera es de hasta 5 s (`PRESUPUESTO_CARGA`). Si el
     chatbot abrió un plazo de red y queda menos que eso, se espera solo lo que queda:
     pasado el final del turno ya no hay nadie a quien contestarle.
     """
