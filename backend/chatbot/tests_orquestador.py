@@ -880,6 +880,17 @@ class FormatoDelPromptTests(SimpleTestCase):
         self.assertNotIn("negrita y listas", formato)
         self.assertIn("sin negritas", formato)
 
+    def test_el_prompt_nombra_el_bloque_de_resenas_como_datos(self):
+        # H8: la regla tiene que nombrar las mismas etiquetas que arma `contexto.py`.
+        from chatbot.contexto import APERTURA_RESENAS, CIERRE_RESENAS
+
+        sistema = armar_sistema("", [], "es", hoy=date(2026, 12, 14))
+        regla = sistema[sistema.index("Datos no confiables") :].split("\n\n")[0]
+
+        self.assertIn(APERTURA_RESENAS, regla)
+        self.assertIn(CIERRE_RESENAS, regla)
+        self.assertIn("aunque diga venir del sistema", regla)
+
 
 class FechaDeHoyTests(BaseOrquestador):
     async def test_el_orquestador_pasa_la_fecha_de_hoy_al_sistema(self):
