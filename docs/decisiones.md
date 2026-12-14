@@ -1357,6 +1357,8 @@ Tres ajustes tras revisar los ocho correos de prueba en Gmail.
 
 Se regeneraron las referencias de `tests_golden/correos/` y las vistas previas de `traducciones/revision-correos/`, y se actualizaron las filas `emails.*` de `traducciones/claves.csv`. Hay tests nuevos para el logo, con y sin `CORREOS_URL_LOGO`, y el del diseño exige el botón relleno en los cuatro casos.
 
+**Tests independientes del `.env` (14/12/2026, más tarde):** `ServicioCorreosTests` y `CorreosContratoTests` fijan `CORREOS_URL_LOGO=""` a nivel de clase. Con la URL pública en el `.env` local, 12 tests esperaban el logo de `FRONTEND_URL` y fallaban en local (en el CI pasaban porque la variable no está). Los dos tests que prueban la URL propia la siguen fijando ellos mismos.
+
 Archivos: `backend/templates/correos/`, `backend/filmai/correos/servicio.py`, `backend/filmai/settings.py`, `.env.example`, `backend/filmai/test_servicio_correos.py`, `backend/filmai/tests_golden/correos/`, `traducciones/revision-correos/`, `traducciones/claves.csv`, `traducciones/guia.md`, `openspec/specs/emails/spec.md` y este archivo.
 
 ---

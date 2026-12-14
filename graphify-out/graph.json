@@ -470,7 +470,7 @@
       "file_type": "code",
       "norm_label": "correoscontratoinglestests",
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L150"
+      "source_location": "L153"
     },
     {
       "id": "backend_filmai_tests_correos_contrato_correoscontratotests",
@@ -483,7 +483,7 @@
       "file_type": "code",
       "norm_label": "correoscontratotests",
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L23"
+      "source_location": "L26"
     },
     {
       "id": "backend_usuarios_errores_camponombreusuario",
@@ -5176,7 +5176,7 @@
       "file_type": "code",
       "norm_label": "serviciocorreostests",
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L13"
+      "source_location": "L19"
     },
     {
       "id": "backend_usuarios_tests_corpus_resenas_compilartests",
@@ -14484,7 +14484,7 @@
       "file_type": "code",
       "norm_label": ".assert_correo()",
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L34"
+      "source_location": "L37"
     },
     {
       "id": "backend_filmai_tests_correos_contrato_correoscontratotests_crear_usuario",
@@ -14496,7 +14496,7 @@
       "file_type": "code",
       "norm_label": ".crear_usuario()",
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L77"
+      "source_location": "L80"
     },
     {
       "id": "backend_filmai_tests_correos_contrato_correoscontratotests_setup",
@@ -14508,7 +14508,7 @@
       "file_type": "code",
       "norm_label": ".setup()",
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L29"
+      "source_location": "L32"
     },
     {
       "id": "backend_filmai_tests_correos_contrato_correoscontratotests_test_confirmacion_registro",
@@ -14520,7 +14520,7 @@
       "file_type": "code",
       "norm_label": ".test_confirmacion_registro()",
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L86"
+      "source_location": "L89"
     },
     {
       "id": "backend_filmai_tests_correos_contrato_correoscontratotests_test_contrasena_actualizada",
@@ -14532,7 +14532,7 @@
       "file_type": "code",
       "norm_label": ".test_contrasena_actualizada()",
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L130"
+      "source_location": "L133"
     },
     {
       "id": "backend_filmai_tests_correos_contrato_correoscontratotests_test_reenvio_confirmacion",
@@ -14544,7 +14544,7 @@
       "file_type": "code",
       "norm_label": ".test_reenvio_confirmacion()",
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L107"
+      "source_location": "L110"
     },
     {
       "id": "backend_filmai_tests_correos_contrato_correoscontratotests_test_restablecimiento",
@@ -14556,7 +14556,7 @@
       "file_type": "code",
       "norm_label": ".test_restablecimiento()",
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L121"
+      "source_location": "L124"
     },
     {
       "id": "agents_skills_impeccable_scripts_live_browser_ignores_globtoregex",
@@ -35556,7 +35556,7 @@
       "file_type": "code",
       "norm_label": ".setup()",
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L14"
+      "source_location": "L20"
     },
     {
       "id": "backend_filmai_test_servicio_correos_serviciocorreostests_test_caso_o_idioma_desconocido_no_envia",
@@ -35568,7 +35568,7 @@
       "file_type": "code",
       "norm_label": ".test_caso_o_idioma_desconocido_no_envia()",
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L131"
+      "source_location": "L137"
     },
     {
       "id": "backend_filmai_test_servicio_correos_serviciocorreostests_test_cuatro_casos_se_envian_con_formatos_previos",
@@ -35580,7 +35580,7 @@
       "file_type": "code",
       "norm_label": ".test_cuatro_casos_se_envian_con_formatos_previos()",
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L22"
+      "source_location": "L28"
     },
     {
       "id": "backend_filmai_test_servicio_correos_serviciocorreostests_test_html_sigue_el_diseno_del_canvas",
@@ -35592,7 +35592,7 @@
       "file_type": "code",
       "norm_label": ".test_html_sigue_el_diseno_del_canvas()",
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L85"
+      "source_location": "L91"
     },
     {
       "id": "backend_filmai_test_servicio_correos_serviciocorreostests_test_logo_es_el_ticket_de_la_navbar_servido_por_el_frontend",
@@ -35604,7 +35604,7 @@
       "file_type": "code",
       "norm_label": ".test_logo_es_el_ticket_de_la_navbar_servido_por_el_frontend()",
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L39"
+      "source_location": "L45"
     },
     {
       "id": "backend_filmai_test_servicio_correos_serviciocorreostests_test_logo_sale_del_frontend_sin_url_propia",
@@ -35616,7 +35616,7 @@
       "file_type": "code",
       "norm_label": ".test_logo_sale_del_frontend_sin_url_propia()",
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L112"
+      "source_location": "L118"
     },
     {
       "id": "backend_filmai_test_servicio_correos_serviciocorreostests_test_logo_usa_la_url_publica_configurada",
@@ -35628,7 +35628,7 @@
       "file_type": "code",
       "norm_label": ".test_logo_usa_la_url_publica_configurada()",
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L120"
+      "source_location": "L126"
     },
     {
       "id": "backend_filmai_test_servicio_correos_serviciocorreostests_test_notificacion_enlaza_al_inicio_de_sesion_real",
@@ -35640,7 +35640,7 @@
       "file_type": "code",
       "norm_label": ".test_notificacion_enlaza_al_inicio_de_sesion_real()",
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L76"
+      "source_location": "L82"
     },
     {
       "id": "backend_filmai_test_servicio_correos_serviciocorreostests_test_vigencia_sale_de_la_configuracion",
@@ -35652,7 +35652,7 @@
       "file_type": "code",
       "norm_label": ".test_vigencia_sale_de_la_configuracion()",
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L53"
+      "source_location": "L59"
     },
     {
       "id": "backend_usuarios_tests_corpus_resenas_compilartests_compilar",
@@ -75875,7 +75875,7 @@
       "source_location": ""
     },
     {
-      "id": "backend_filmai_tests_correos_contrato_rationale_108",
+      "id": "backend_filmai_tests_correos_contrato_rationale_111",
       "label": "Reenv\u00edo usa su plantilla completa y conserva el mismo asunto.",
       "_origin": "ast",
       "community": 100,
@@ -75883,10 +75883,10 @@
       "file_type": "rationale",
       "norm_label": "reenvio usa su plantilla completa y conserva el mismo asunto.",
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L108"
+      "source_location": "L111"
     },
     {
-      "id": "backend_filmai_tests_correos_contrato_rationale_122",
+      "id": "backend_filmai_tests_correos_contrato_rationale_125",
       "label": "Recuperaci\u00f3n produce las dos variantes con enlace normalizado.",
       "_origin": "ast",
       "community": 100,
@@ -75894,10 +75894,10 @@
       "file_type": "rationale",
       "norm_label": "recuperacion produce las dos variantes con enlace normalizado.",
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L122"
+      "source_location": "L125"
     },
     {
-      "id": "backend_filmai_tests_correos_contrato_rationale_131",
+      "id": "backend_filmai_tests_correos_contrato_rationale_134",
       "label": "Cambio ejecuta el env\u00edo posterior al commit, hoy solo de texto.",
       "_origin": "ast",
       "community": 100,
@@ -75905,10 +75905,10 @@
       "file_type": "rationale",
       "norm_label": "cambio ejecuta el envio posterior al commit, hoy solo de texto.",
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L131"
+      "source_location": "L134"
     },
     {
-      "id": "backend_filmai_tests_correos_contrato_rationale_151",
+      "id": "backend_filmai_tests_correos_contrato_rationale_154",
       "label": "Las mismas cuatro rutas reales, con el request en ingl\u00e9s (OT-52).",
       "_origin": "ast",
       "community": 100,
@@ -75916,10 +75916,10 @@
       "file_type": "rationale",
       "norm_label": "las mismas cuatro rutas reales, con el request en ingles (ot-52).",
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L151"
+      "source_location": "L154"
     },
     {
-      "id": "backend_filmai_tests_correos_contrato_rationale_24",
+      "id": "backend_filmai_tests_correos_contrato_rationale_27",
       "label": "Ejercita cada flujo de env\u00edo; no reconstruye las plantillas en el test.",
       "_origin": "ast",
       "community": 100,
@@ -75927,10 +75927,10 @@
       "file_type": "rationale",
       "norm_label": "ejercita cada flujo de envio; no reconstruye las plantillas en el test.",
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L24"
+      "source_location": "L27"
     },
     {
-      "id": "backend_filmai_tests_correos_contrato_rationale_87",
+      "id": "backend_filmai_tests_correos_contrato_rationale_90",
       "label": "Registro env\u00eda saludo, vigencia y enlace en texto y HTML.",
       "_origin": "ast",
       "community": 100,
@@ -75938,7 +75938,7 @@
       "file_type": "rationale",
       "norm_label": "registro envia saludo, vigencia y enlace en texto y html.",
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L87"
+      "source_location": "L90"
     },
     {
       "id": "agents_skills_impeccable_scripts_live_browser_ignores",
@@ -89180,7 +89180,7 @@
       "source_location": "L96"
     },
     {
-      "id": "backend_filmai_test_servicio_correos_rationale_132",
+      "id": "backend_filmai_test_servicio_correos_rationale_138",
       "label": "Entradas internas inv\u00e1lidas se rechazan antes de encolar nada.",
       "_origin": "ast",
       "community": 243,
@@ -89188,10 +89188,10 @@
       "file_type": "rationale",
       "norm_label": "entradas internas invalidas se rechazan antes de encolar nada.",
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L132"
+      "source_location": "L138"
     },
     {
-      "id": "backend_filmai_test_servicio_correos_rationale_23",
+      "id": "backend_filmai_test_servicio_correos_rationale_29",
       "label": "Los cuatro casos salen con texto y HTML (OT-51 suma el de la notificaci\u00f3n).",
       "_origin": "ast",
       "community": 243,
@@ -89199,10 +89199,10 @@
       "file_type": "rationale",
       "norm_label": "los cuatro casos salen con texto y html (ot-51 suma el de la notificacion).",
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L23"
+      "source_location": "L29"
     },
     {
-      "id": "backend_filmai_test_servicio_correos_rationale_40",
+      "id": "backend_filmai_test_servicio_correos_rationale_46",
       "label": "El logo es la imagen `/correos/ticket.png` del frontend, no un glifo de texto.\u2026",
       "_origin": "ast",
       "community": 243,
@@ -89210,10 +89210,10 @@
       "file_type": "rationale",
       "norm_label": "el logo es la imagen `/correos/ticket.png` del frontend, no un glifo de texto....",
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L40"
+      "source_location": "L46"
     },
     {
-      "id": "backend_filmai_test_servicio_correos_rationale_54",
+      "id": "backend_filmai_test_servicio_correos_rationale_60",
       "label": "Cambiar el ajuste cambia el texto, con singular y plural correctos.",
       "_origin": "ast",
       "community": 243,
@@ -89221,10 +89221,10 @@
       "file_type": "rationale",
       "norm_label": "cambiar el ajuste cambia el texto, con singular y plural correctos.",
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L54"
+      "source_location": "L60"
     },
     {
-      "id": "backend_filmai_test_servicio_correos_rationale_86",
+      "id": "backend_filmai_test_servicio_correos_rationale_92",
       "label": "Los cuatro casos comparten marca, titular y colores de los correos del canvas.",
       "_origin": "ast",
       "community": 243,
@@ -89232,7 +89232,7 @@
       "file_type": "rationale",
       "norm_label": "los cuatro casos comparten marca, titular y colores de los correos del canvas.",
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L86"
+      "source_location": "L92"
     },
     {
       "id": "backend_usuarios_tests_corpus_resenas_py_testcase",
@@ -184906,7 +184906,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L139",
+      "source_location": "L145",
       "weight": 1.0
     },
     {
@@ -184918,7 +184918,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L26",
+      "source_location": "L32",
       "weight": 1.0
     },
     {
@@ -184930,7 +184930,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L90",
+      "source_location": "L96",
       "weight": 1.0
     },
     {
@@ -184942,7 +184942,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L48",
+      "source_location": "L54",
       "weight": 1.0
     },
     {
@@ -184954,7 +184954,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L114",
+      "source_location": "L120",
       "weight": 1.0
     },
     {
@@ -184966,7 +184966,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L124",
+      "source_location": "L130",
       "weight": 1.0
     },
     {
@@ -184978,7 +184978,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L78",
+      "source_location": "L84",
       "weight": 1.0
     },
     {
@@ -184990,7 +184990,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L71",
+      "source_location": "L77",
       "weight": 1.0
     },
     {
@@ -185494,7 +185494,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L78",
+      "source_location": "L81",
       "weight": 1.0
     },
     {
@@ -185506,7 +185506,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L105",
+      "source_location": "L108",
       "weight": 1.0
     },
     {
@@ -185518,7 +185518,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L132",
+      "source_location": "L135",
       "weight": 1.0
     },
     {
@@ -185530,7 +185530,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L147",
+      "source_location": "L150",
       "weight": 1.0
     },
     {
@@ -185542,7 +185542,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L109",
+      "source_location": "L112",
       "weight": 1.0
     },
     {
@@ -185554,7 +185554,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L119",
+      "source_location": "L122",
       "weight": 1.0
     },
     {
@@ -185566,7 +185566,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L123",
+      "source_location": "L126",
       "weight": 1.0
     },
     {
@@ -185578,7 +185578,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L128",
+      "source_location": "L131",
       "weight": 1.0
     },
     {
@@ -209650,7 +209650,7 @@
       "confidence_score": 1.0,
       "context": "decorator",
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L12",
+      "source_location": "L15",
       "weight": 1.0
     },
     {
@@ -303418,7 +303418,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L13",
+      "source_location": "L19",
       "weight": 1.0
     },
     {
@@ -303572,7 +303572,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L150",
+      "source_location": "L153",
       "weight": 1.0
     },
     {
@@ -303583,7 +303583,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L23",
+      "source_location": "L26",
       "weight": 1.0
     },
     {
@@ -332532,7 +332532,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L13",
+      "source_location": "L19",
       "weight": 1.0
     },
     {
@@ -332598,7 +332598,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L150",
+      "source_location": "L153",
       "weight": 1.0
     },
     {
@@ -332609,7 +332609,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L23",
+      "source_location": "L26",
       "weight": 1.0
     },
     {
@@ -358272,7 +358272,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L112",
+      "source_location": "L118",
       "weight": 1.0
     },
     {
@@ -358283,7 +358283,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L120",
+      "source_location": "L126",
       "weight": 1.0
     },
     {
@@ -358294,7 +358294,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L131",
+      "source_location": "L137",
       "weight": 1.0
     },
     {
@@ -358305,7 +358305,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L14",
+      "source_location": "L20",
       "weight": 1.0
     },
     {
@@ -358316,7 +358316,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L22",
+      "source_location": "L28",
       "weight": 1.0
     },
     {
@@ -358327,7 +358327,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L39",
+      "source_location": "L45",
       "weight": 1.0
     },
     {
@@ -358338,7 +358338,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L53",
+      "source_location": "L59",
       "weight": 1.0
     },
     {
@@ -358349,7 +358349,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L76",
+      "source_location": "L82",
       "weight": 1.0
     },
     {
@@ -358360,7 +358360,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L85",
+      "source_location": "L91",
       "weight": 1.0
     },
     {
@@ -358800,7 +358800,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L107",
+      "source_location": "L110",
       "weight": 1.0
     },
     {
@@ -358811,7 +358811,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L121",
+      "source_location": "L124",
       "weight": 1.0
     },
     {
@@ -358822,7 +358822,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L130",
+      "source_location": "L133",
       "weight": 1.0
     },
     {
@@ -358833,7 +358833,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L29",
+      "source_location": "L32",
       "weight": 1.0
     },
     {
@@ -358844,7 +358844,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L34",
+      "source_location": "L37",
       "weight": 1.0
     },
     {
@@ -358855,7 +358855,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L77",
+      "source_location": "L80",
       "weight": 1.0
     },
     {
@@ -358866,7 +358866,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L86",
+      "source_location": "L89",
       "weight": 1.0
     },
     {
@@ -377702,58 +377702,58 @@
       "weight": 1.0
     },
     {
-      "source": "backend_filmai_test_servicio_correos_rationale_132",
+      "source": "backend_filmai_test_servicio_correos_rationale_138",
       "target": "backend_filmai_test_servicio_correos_serviciocorreostests_test_caso_o_idioma_desconocido_no_envia",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L132",
+      "source_location": "L138",
       "weight": 1.0
     },
     {
-      "source": "backend_filmai_test_servicio_correos_rationale_23",
+      "source": "backend_filmai_test_servicio_correos_rationale_29",
       "target": "backend_filmai_test_servicio_correos_serviciocorreostests_test_cuatro_casos_se_envian_con_formatos_previos",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L23",
+      "source_location": "L29",
       "weight": 1.0
     },
     {
-      "source": "backend_filmai_test_servicio_correos_rationale_40",
+      "source": "backend_filmai_test_servicio_correos_rationale_46",
       "target": "backend_filmai_test_servicio_correos_serviciocorreostests_test_logo_es_el_ticket_de_la_navbar_servido_por_el_frontend",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L40",
+      "source_location": "L46",
       "weight": 1.0
     },
     {
-      "source": "backend_filmai_test_servicio_correos_rationale_54",
+      "source": "backend_filmai_test_servicio_correos_rationale_60",
       "target": "backend_filmai_test_servicio_correos_serviciocorreostests_test_vigencia_sale_de_la_configuracion",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L54",
+      "source_location": "L60",
       "weight": 1.0
     },
     {
-      "source": "backend_filmai_test_servicio_correos_rationale_86",
+      "source": "backend_filmai_test_servicio_correos_rationale_92",
       "target": "backend_filmai_test_servicio_correos_serviciocorreostests_test_html_sigue_el_diseno_del_canvas",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/test_servicio_correos.py",
-      "source_location": "L86",
+      "source_location": "L92",
       "weight": 1.0
     },
     {
@@ -377889,69 +377889,69 @@
       "weight": 1.0
     },
     {
-      "source": "backend_filmai_tests_correos_contrato_rationale_108",
+      "source": "backend_filmai_tests_correos_contrato_rationale_111",
       "target": "backend_filmai_tests_correos_contrato_correoscontratotests_test_reenvio_confirmacion",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L108",
+      "source_location": "L111",
       "weight": 1.0
     },
     {
-      "source": "backend_filmai_tests_correos_contrato_rationale_122",
+      "source": "backend_filmai_tests_correos_contrato_rationale_125",
       "target": "backend_filmai_tests_correos_contrato_correoscontratotests_test_restablecimiento",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L122",
+      "source_location": "L125",
       "weight": 1.0
     },
     {
-      "source": "backend_filmai_tests_correos_contrato_rationale_131",
+      "source": "backend_filmai_tests_correos_contrato_rationale_134",
       "target": "backend_filmai_tests_correos_contrato_correoscontratotests_test_contrasena_actualizada",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L131",
+      "source_location": "L134",
       "weight": 1.0
     },
     {
-      "source": "backend_filmai_tests_correos_contrato_rationale_151",
+      "source": "backend_filmai_tests_correos_contrato_rationale_154",
       "target": "backend_filmai_tests_correos_contrato_correoscontratoinglestests",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L151",
+      "source_location": "L154",
       "weight": 1.0
     },
     {
-      "source": "backend_filmai_tests_correos_contrato_rationale_24",
+      "source": "backend_filmai_tests_correos_contrato_rationale_27",
       "target": "backend_filmai_tests_correos_contrato_correoscontratotests",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L24",
+      "source_location": "L27",
       "weight": 1.0
     },
     {
-      "source": "backend_filmai_tests_correos_contrato_rationale_87",
+      "source": "backend_filmai_tests_correos_contrato_rationale_90",
       "target": "backend_filmai_tests_correos_contrato_correoscontratotests_test_confirmacion_registro",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L87",
+      "source_location": "L90",
       "weight": 1.0
     },
     {
@@ -387682,7 +387682,7 @@
       "confidence_score": 0.85,
       "context": "call",
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L54",
+      "source_location": "L57",
       "weight": 1.0
     },
     {
@@ -396929,7 +396929,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L109",
+      "source_location": "L112",
       "weight": 0.8
     },
     {
@@ -396940,7 +396940,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "backend/filmai/tests_correos_contrato.py",
-      "source_location": "L78",
+      "source_location": "L81",
       "weight": 0.8
     },
     {
@@ -413286,5 +413286,5 @@
       "source_file": "docs/decisiones.md"
     }
   ],
-  "built_at_commit": "11553f371b3df6f9fdcecc0d8920a8fbdd303e35"
+  "built_at_commit": "8a162cba983b149c85e840be6212db6d2d8af528"
 }
