@@ -2,7 +2,7 @@
 
 ## Purpose
 
-«Recommended for you», the row of the Home (C-05) built from what the user rated highly. Algorithmic, through TMDB `discover`, with no LLM involved (doc 04 §3.3). Reads `Calificacion` (from `reviews-api`) and the `Vistas` list (from `list-endpoints`), and calls TMDB through the cache of `tmdb-cache`. The design lives in this spec and in `docs/decisiones.md`; the Home screen that shows it is in `home-ui`.
+«Recommended for you», the row of the Home (C-05) built from what the user rated highly. Algorithmic, through TMDB `discover`, with no LLM involved. Reads `Calificacion` (from `reviews-api`) and the `Vistas` list (from `list-endpoints`), and calls TMDB through the cache of `tmdb-cache`. The design lives in this spec and in `docs/decisiones.md`; the Home screen that shows it is in `home-ui`.
 
 ## Requirements
 

@@ -926,7 +926,7 @@ class ResenasDeLaComunidadTests(_BaseLectura):
     """`GET /api/reviews/?id_tmdb=&tipo=`: lo que la ficha muestra de los demás."""
 
     def test_devuelve_los_campos_de_la_review_card(self):
-        # §5c del doc 04: avatar, @usuario, rating X/10, fecha y texto.
+        # Spec `reviews-api`: autor (usuario y avatar), nota, fecha y texto.
         otro = UsuarioFactory(nombre_usuario="marcos", avatar_id=7)
         self._resena(usuario=otro, valor=10, texto="Un clásico.")
 

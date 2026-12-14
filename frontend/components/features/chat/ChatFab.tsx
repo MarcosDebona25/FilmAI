@@ -8,7 +8,7 @@ import { useChat } from "@/components/ChatProvider";
 import { isAccessPath } from "@/lib/routes";
 
 /**
- * El botón flotante del chat (doc 04 §3.1): en todas las pantallas salvo las
+ * El botón flotante del chat (spec `chat-ui`): en todas las pantallas salvo las
  * de acceso. Sin sesión se ve deshabilitado y no pide nada. Su nombre es el
  * texto visible («Ask FilmAI»; en celular, oculto pero leído): quien usa
  * control por voz dice lo que ve (WCAG 2.5.3, 06/11/2026).

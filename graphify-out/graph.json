@@ -99169,12 +99169,12 @@
     },
     {
       "id": "backend_catalogo_services_recomendado_rationale_1",
-      "label": "\u00abRecomendado para ti\u00bb del Home (C-05, doc 04 \u00a73.3). Parte de lo que el usuario\u2026",
+      "label": "\u00abRecomendado para ti\u00bb del Home (C-05, spec `recommendations-api`). Parte de lo\u2026",
       "_origin": "ast",
       "community": 413,
       "community_name": "TipoProduccion",
       "file_type": "rationale",
-      "norm_label": "\u00abrecomendado para ti\u00bb del home (c-05, doc 04 \u00a73.3). parte de lo que el usuario...",
+      "norm_label": "\u00abrecomendado para ti\u00bb del home (c-05, spec `recommendations-api`). parte de lo...",
       "source_file": "backend/catalogo/services/recomendado.py",
       "source_location": "L1"
     },
@@ -410765,5 +410765,5 @@
       "source_file": "docs/decisiones.md"
     }
   ],
-  "built_at_commit": "41e9ce3b9d8d739b7b666dca19149c10f8a777d4"
+  "built_at_commit": "57ba557a554e9985c3e2ee625a1b2944e638fcda"
 }
