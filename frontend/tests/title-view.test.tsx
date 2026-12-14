@@ -315,10 +315,10 @@ describe("ficha con sesión", () => {
 
     // Sin estado previo no hay Undo: el aviso de la ficha dura 2 s (canvas).
     await waitFor(() =>
-      expect(toast.custom).toHaveBeenCalledWith(expect.any(Function), {
-        id: "estado-ficha",
-        duration: 2000,
-      })
+      expect(toast.custom).toHaveBeenCalledWith(
+        expect.any(Function),
+        expect.objectContaining({ id: expect.stringMatching(/^estado-ficha-/), duration: 2000 })
+      )
     );
     expect(pedidas("/api/reviews/", "POST")[0].body).toEqual({
       id_tmdb: 157336,
@@ -341,21 +341,26 @@ describe("ficha con sesión", () => {
     fireEvent.click(within(dialogo).getByRole("button", { name: "Post" }));
 
     await waitFor(() =>
-      expect(toast.custom).toHaveBeenCalledWith(expect.any(Function), {
-        id: "estado-ficha",
-        duration: 6000,
-      })
+      expect(toast.custom).toHaveBeenCalledWith(
+        expect.any(Function),
+        expect.objectContaining({ id: expect.stringMatching(/^estado-ficha-/), duration: 6000 })
+      )
     );
     expect(await screen.findByRole("button", { name: "Status: Watched" })).toBeInTheDocument();
   });
 
   it("al salir de la ficha cierra el aviso de estado", async () => {
     const { unmount } = render(<TitleView tipo="movie" id={157336} />, { locale: "en" });
-    await screen.findByRole("heading", { name: "Interstellar" });
+    fireEvent.click(await screen.findByRole("button", { name: "Rate" }));
+    const dialogo = screen.getByRole("dialog", { name: "Rate Interstellar" });
+    fireEvent.click(within(dialogo).getByRole("radio", { name: "8 out of 10" }));
+    fireEvent.click(within(dialogo).getByRole("button", { name: "Post" }));
+    await waitFor(() => expect(toast.custom).toHaveBeenCalled());
+    const { id } = vi.mocked(toast.custom).mock.lastCall![1] as { id: string };
 
     unmount();
 
-    expect(toast.dismiss).toHaveBeenCalledWith("estado-ficha");
+    expect(toast.dismiss).toHaveBeenCalledWith(id);
   });
 
   it("vaciar el texto al editar lo borra aparte y actualiza la nota", async () => {
