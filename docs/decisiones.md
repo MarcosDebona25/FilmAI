@@ -1266,6 +1266,12 @@ Archivos: `backend/filmai/tasks.py`, `backend/filmai/correos/servicio.py`, `back
 
 Archivos: `backend/filmai/email_backends.py`, `backend/filmai/test_email_respaldo.py`, `openspec/specs/emails/spec.md`
 
+### 14/12/2026 — Correos: títulos sin Arial Narrow cuando no carga la tipografía
+
+En la prueba de Brevo (22/11/2026) los títulos de los correos se veían angostos en Gmail: Gmail no carga Big Shoulders Display (descarta el `<link>` a Google Fonts) y la pila de respaldo caía en Arial Narrow, que está instalada en Windows y macOS. Se sacó Arial Narrow de la pila de la marca y del título (`'Big Shoulders Display', Arial, Helvetica, sans-serif`): los clientes que cargan la tipografía no cambian, y los que no la cargan muestran Arial en negrita, al tamaño del canvas. Descartados: el título como imagen (no se traduce, no lo leen los lectores de pantalla y lo bloquean los clientes que no cargan imágenes) y Arial Black (demasiado ancha para títulos de dos líneas). Se actualizaron las referencias congeladas de `tests_golden/correos/` y las vistas previas de `traducciones/revision-correos/`; la revisión en un cliente real queda para el cierre del repaso.
+
+Archivos: `backend/templates/correos/base.html`, `backend/filmai/tests_golden/correos/`, `traducciones/revision-correos/`
+
 ---
 
 ## Interfaz
