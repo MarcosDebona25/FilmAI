@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The discovery Home at `/home` (C-05, doc 04 §5): a Hero, «Recommended for you», «Trending this week» and «New releases», with an `All · Movies · TV shows` selector. Public: a visitor without a session sees everything but the recommendations. Consumes the public catalog endpoints of `tmdb-endpoints` and, with a session, `recommendations-api`. Visual source of truth: the canvas artboards «Home · desktop» and «Home · mobile».
+The discovery Home at `/home` (C-05, canvas section 2): a Hero, «Recommended for you», «Trending this week» and «New releases», with an `All · Movies · TV shows` selector. Public: a visitor without a session sees everything but the recommendations. Consumes the public catalog endpoints of `tmdb-endpoints` and, with a session, `recommendations-api`. Visual source of truth: the canvas artboards «Home · desktop» and «Home · mobile».
 
 ## Requirements
 

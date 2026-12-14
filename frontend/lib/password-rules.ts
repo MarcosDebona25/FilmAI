@@ -2,7 +2,7 @@ const SPECIAL = "@#$%&*!";
 
 export type PasswordRules = Record<"length" | "case" | "number" | "symbol", boolean>;
 
-/** Las cuatro reglas de la lista de requisitos del registro (doc 04). */
+/** Las cuatro reglas de la lista de requisitos del registro (spec `auth-ui`). */
 export function passwordRules(password: string): PasswordRules {
   return {
     length: password.length >= 8 && password.length <= 20,

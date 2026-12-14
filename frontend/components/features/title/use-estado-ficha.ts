@@ -56,7 +56,7 @@ export function useEstadoFicha({
     try {
       const respuesta = await guardarEstado({ idTmdb, tipo, estado, fechaAgregado });
       onListasChange(respuesta.listas);
-      terminar();
+      terminar(true);
       const anterior = respuesta.estado_anterior;
       mostrarAvisoEstado({
         texto: !estado
@@ -84,7 +84,7 @@ export function useEstadoFicha({
       });
     } catch {
       onListasChange(previas);
-      terminar();
+      terminar(true);
       mostrarAvisoEstado({ texto: t("title.status.error"), tono: "error", ms: 6000 });
     } finally {
       enCurso.current = false;

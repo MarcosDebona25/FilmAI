@@ -134,6 +134,28 @@ Every title a tool returns in a turn MUST carry a `ref` (its order of appearance
 - WHEN `similares_a` runs
 - THEN *Moon* is not in what the model receives
 
+### Requirement: Recommendation searches skip weak titles and talk shows
+
+When the user did not ask for a rating, `descubrir` and `buscar_semantico` MUST apply the floor `CHAT_PISO_NOTA` (6 by default, measured against 6.5 and 7 on 14/12/2026; empty disables it) as the minimum TMDB rating, and `descubrir` MUST also require at least 50 votes. A rating the user asked for MUST win, even below the floor. In series, the genres TMDB only has for movies (`Horror`, `Thriller`, `Romance`) MUST be searched by their TMDB keyword (315058, 316362 and 9840), but only when none of the requested genres exists for series, because TMDB joins genre and keyword with «and». News, Reality and Talk MUST be excluded from series unless one of them was requested.
+
+#### Scenario: Horror series
+
+- GIVEN the user asks for «una serie de terror»
+- WHEN `descubrir` runs with `tipo: "tv"` and `generos: ["Horror"]`
+- THEN TMDB is queried with the keyword 315058 and no genre, and the results are not empty
+
+#### Scenario: No rating asked
+
+- GIVEN the floor is 6 and the user asks for «una de terror»
+- WHEN `descubrir` runs without `nota_minima`
+- THEN TMDB is queried with a minimum rating of 6 and at least 50 votes
+
+#### Scenario: Comedy without talk shows
+
+- GIVEN the user asks for «una comedia»
+- WHEN `descubrir` runs without `tipo`
+- THEN the series query excludes News, Reality and Talk
+
 ### Requirement: No full name, username or email reaches the provider
 
 The profile, the review excerpts and `mis_listas` results MUST NOT contain the user's first name, last name or username. The current message and the history MUST NOT contain the user's first and last name together, nor the username; a loose first or last name MUST stay, so a person with that name can be searched, and this wins when the username equals that name (31/10/2026). No text sent to the provider MAY contain an email address. Catalog results from TMDB MUST NOT be anonymized. Replacements apply only to the copy sent to the provider (RNF #3, CU-018). The stored and displayed text MUST remain the original. The model MUST NOT be able to address data of another user: `mis_listas` MUST take no user argument, read only the authenticated user's lists, and address custom lists by `id`, not by name.

@@ -15,6 +15,8 @@ Instrucciones obligatorias para cualquier agente (o asistente de IA) que trabaje
 
 - Antes de implementar o modificar algo, leer la documentación de dominio en `docs/` (archivos 01 a 06) como fuente de verdad.
 - El código debe ser consistente con la documentación. Si divergen, actualizar la documentación para reflejar el estado real (o acordar el cambio primero).
+- **Los documentos 01, 02 y 03 son de planificación** (presentación, requerimientos, modelos): no referencian código, archivos, funciones, endpoints, migraciones, issues ni PRs. Un cambio se refleja ahí en términos del dominio y su detalle de implementación va a `docs/decisiones.md` y a `openspec/specs/` (decidido el 14/12/2026).
+- **Interfaz**: la fuente de verdad es el canvas de Claude Design; `docs/04_Lineamientos_UI.md` es su índice (pantalla, sección del canvas y spec).
 
 ## 3. Ante ambigüedad, consultar al usuario
 
@@ -91,7 +93,7 @@ Instrucciones obligatorias para cualquier agente (o asistente de IA) que trabaje
 
 ## 9. Estructura de documentación
 
-- **`docs/`**: Documentación de dominio (requerimientos, modelos de datos, UI, decisiones de diseño, plan de desarrollo). Es la fuente de verdad del proyecto.
+- **`docs/`**: Documentación de dominio (requerimientos, modelos de datos, índice de la UI, decisiones de diseño, plan de desarrollo). Es la fuente de verdad del proyecto, salvo lo visual de la interfaz, que vive en el canvas de Claude Design (índice en `docs/04_Lineamientos_UI.md`).
 - **`openspec/specs/`**: Especificaciones canónicas de cada módulo (qué hace, requisitos, escenarios). Son útiles como referencia rápida.
 - **`openspec/changes/`**: Solo contiene cambios activos en progreso. Los cambios completados se archivan (se eliminan) porque la información de decisiones ya está registrada en `docs/decisiones.md`.
 - **`traducciones/`**: Textos de la interfaz en inglés y español (`claves.csv`, `claves-extra.csv`), la guía de multiidioma (`guia.md`) y los correos de ejemplo para revisión. Son datos que el build y los tests leen, no documentación académica (ver sección 10).

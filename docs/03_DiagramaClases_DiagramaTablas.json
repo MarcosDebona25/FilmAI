@@ -5,7 +5,10 @@
       "id": "page-clases",
       "name": "Diagrama de Clases",
       "cells": [
-        { "id": "1", "type": "layer" },
+        {
+          "id": "1",
+          "type": "layer"
+        },
         {
           "id": "cls-usuario",
           "type": "node",
@@ -82,7 +85,7 @@
           "id": "cls-embedding",
           "type": "node",
           "parent": "1",
-          "label": "ProduccionEmbedding\n+ idEmbedding: Integer\n+ vector: Vector(1024) [pgvector]\n+ sourceHash: String\n+ modelVersion: String\n+ estado: EstadoEmbedding\n+ fechaActualizacion: DateTime\n+ generarVector(): Void\n+ requiereRegeneracion(): Bool"
+          "label": "ProduccionEmbedding\n+ idEmbedding: Integer\n+ vector: Vector(1024) [pgvector]\n+ sourceHash: String\n+ modelVersion: String\n+ estado: EstadoEmbedding\n+ fechaCreacion: DateTime\n+ fechaActualizacion: DateTime\n+ generarVector(): Void\n+ requiereRegeneracion(): Bool"
         },
         {
           "id": "cls-traduccion",
@@ -234,12 +237,15 @@
       "id": "page-tablas",
       "name": "Diagrama de Tablas",
       "cells": [
-        { "id": "1", "type": "layer" },
+        {
+          "id": "1",
+          "type": "layer"
+        },
         {
           "id": "tbl-usuario",
           "type": "node",
           "parent": "1",
-          "label": "Usuario\nPK  id INTEGER\n    nombreUsuario VARCHAR(25) UNIQUE\n    correo VARCHAR(100) UNIQUE\n    contraseña VARCHAR(128)\n    googleId VARCHAR(100) UNIQUE [null]\n    nombre VARCHAR(50)\n    apellido VARCHAR(50)\n    fechaNacimiento DATE\n    genero VARCHAR(25)\n    pais VARCHAR(2)\n    estado VARCHAR(25)\n    fechaRegistro DATE\n    fechaAceptacionTerminos TIMESTAMP [null]\n    avatarId TINYINT\n    idioma VARCHAR(2) [null]\n    perfilPublico BOOLEAN\n    notifRecomendaciones BOOLEAN\n    notifReseñas BOOLEAN\n    notifNovedades BOOLEAN"
+          "label": "Usuario\nPK  id INTEGER\n    nombreUsuario VARCHAR(25) UNIQUE (sin distinguir mayúsculas)\n    correo VARCHAR(100) UNIQUE\n    contraseña VARCHAR(128)\n    googleId VARCHAR(100) UNIQUE [null]\n    nombre VARCHAR(50)\n    apellido VARCHAR(50)\n    fechaNacimiento DATE\n    genero VARCHAR(25)\n    pais VARCHAR(2)\n    estado VARCHAR(25)\n    fechaRegistro DATE\n    fechaAceptacionTerminos TIMESTAMP [null]\n    avatarId SMALLINT\n    idioma VARCHAR(2) [null]\n    perfilPublico BOOLEAN\n    notifRecomendaciones BOOLEAN\n    notifReseñas BOOLEAN\n    notifNovedades BOOLEAN"
         },
         {
           "id": "nota-campos-tecnicos",
@@ -257,7 +263,7 @@
           "id": "tbl-calificacion",
           "type": "node",
           "parent": "1",
-          "label": "Calificacion\nPK  idCalificacion INTEGER\n    valor INTEGER (1-10)\n    fecha DATE\n    activa BOOLEAN\nFK  idUsuario INTEGER\nFK  idProduccion INTEGER\nUNIQUE (idUsuario, idProduccion)"
+          "label": "Calificacion\nPK  idCalificacion INTEGER\n    valor INTEGER (1-10)\n    fecha DATE\n    activa BOOLEAN\nFK  idUsuario INTEGER\nFK  idProduccion INTEGER\nUNIQUE (idUsuario, idProduccion)\nCHECK (valor entre 1 y 10)"
         },
         {
           "id": "tbl-resena",
@@ -269,19 +275,19 @@
           "id": "tbl-lista",
           "type": "node",
           "parent": "1",
-          "label": "Lista\nPK  idLista INTEGER\n    nombre VARCHAR(80)\n    clave VARCHAR(25) [null]\n    tipo VARCHAR(25)\n    activa BOOLEAN\n    orden INTEGER\nFK  idUsuario INTEGER\nUNIQUE (idUsuario, nombre)\nUNIQUE (idUsuario, clave) [clave no nula]"
+          "label": "Lista\nPK  idLista INTEGER\n    nombre VARCHAR(80)\n    clave VARCHAR(25) [null]\n    tipo VARCHAR(25)\n    activa BOOLEAN\n    orden INTEGER\nFK  idUsuario INTEGER\nUNIQUE (idUsuario, nombre)\nUNIQUE (idUsuario, clave) [clave no nula]\nCHECK (predeterminada con clave, personalizada sin clave)"
         },
         {
           "id": "tbl-tiene",
           "type": "node",
           "parent": "1",
-          "label": "Tiene\nPK/FK  idLista INTEGER\nPK/FK  idProduccion INTEGER\n       fechaAgregado TIMESTAMP"
+          "label": "Tiene\nPK  idTiene INTEGER\nFK  idLista INTEGER\nFK  idProduccion INTEGER\n    fechaAgregado TIMESTAMP\nUNIQUE (idLista, idProduccion)"
         },
         {
           "id": "tbl-chat",
           "type": "node",
           "parent": "1",
-          "label": "Chat\nPK  idChat INTEGER\n    titulo VARCHAR(25)\n    contexto JSONB\n    fecha DATE\n    activo BOOLEAN\nFK  idUsuario INTEGER"
+          "label": "Chat\nPK  idChat INTEGER\n    titulo VARCHAR(25)\n    contexto JSONB\n    fecha DATE\n    activo BOOLEAN\nFK  idUsuario INTEGER UNIQUE (un chat por usuario)"
         },
         {
           "id": "tbl-mensaje",
@@ -293,7 +299,7 @@
           "id": "tbl-embedding",
           "type": "node",
           "parent": "1",
-          "label": "ProduccionEmbedding\nPK  idEmbedding INTEGER\n    vector VECTOR(1024) [pgvector]\n    sourceHash VARCHAR(64)\n    modelVersion VARCHAR(50)\n    estado VARCHAR(20) (pending|processing|ready|failed)\n    fechaActualizacion TIMESTAMP\nFK  idProduccion INTEGER UNIQUE (1:1)\nINDEX HNSW (vector vector_cosine_ops)"
+          "label": "ProduccionEmbedding\nPK  idEmbedding INTEGER\n    vector VECTOR(1024) [pgvector]\n    sourceHash VARCHAR(64)\n    modelVersion VARCHAR(50)\n    estado VARCHAR(20) (pending|processing|ready|failed)\n    fechaCreacion TIMESTAMP\n    fechaActualizacion TIMESTAMP\nFK  idProduccion INTEGER UNIQUE (1:1)\nINDEX HNSW (vector vector_cosine_ops)\nCHECK (estado ready requiere vector)"
         },
         {
           "id": "tbl-traduccion",

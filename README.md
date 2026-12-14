@@ -74,7 +74,7 @@ Desarrollar una aplicación web integral que permita gestionar, calificar y expl
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Backend**           | Python 3.12, Django 5.x, Django REST Framework                                                                                                       |
 | **Frontend**          | Next.js 15 (App Router), Tailwind CSS v4, Shadcn/ui                                                                                                  |
-| **Base de datos**     | PostgreSQL 16 con pgvector (imagen `pgvector/pgvector:pg16`)                                                                                         |
+| **Base de datos**     | PostgreSQL 16 con pgvector (imagen `pgvector/pgvector:pg16-bookworm`)                                                                                |
 | **Caché y colas**     | Redis (DB 0: caché de TMDB · DB 1: broker de Celery · DB 2: resultados)                                                                              |
 | **Tareas asíncronas** | Celery (worker + Beat, cinco tareas nocturnas en hora de Argentina; ver abajo). El worker también envía los correos de cuenta                        |
 | **Embeddings**        | pgvector sobre PostgreSQL + Ollama (bge-m3), generación asíncrona vía Celery, con backfill nocturno                                                  |
@@ -454,7 +454,7 @@ Referencia de verificación: [WebAIM WCAG 2 Checklist](https://webaim.org/standa
 | [`01_Presentación Idea-Proyecto`](docs/01_Presentaci%C3%B3n%20Idea-Proyecto.docx.md)          | Propuesta inicial, problemática y objetivos               |
 | [`02_Especificación de Requerimientos`](docs/02_Especificaci%C3%B3n%20de%20Requerimientos.md) | Requerimientos funcionales, no funcionales y casos de uso |
 | [`03_Modelos de Datos y de Diseño`](docs/03_Modelos%20de%20Datos%20y%20de%20Dise%C3%B1o.md)   | Diagrama de clases y modelo relacional                    |
-| [`04_Lineamientos UI`](docs/04_Lineamientos_UI.md)                                            | Diseño de interfaces, componentes y accesibilidad         |
+| [`04_Lineamientos UI`](docs/04_Lineamientos_UI.md)                                            | Índice de pantallas: canvas de Claude Design y specs      |
 | [`05_Plan de Desarrollo`](docs/05_Plan_de_Desarrollo.md)                                      | Tareas, criterios y estado de los módulos                 |
 | [`06_TMDB API Referencia`](docs/06_TMDB_API_Referencia.md)                                    | Referencia técnica de la API de TMDB                      |
 

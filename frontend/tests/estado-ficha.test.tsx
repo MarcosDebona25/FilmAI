@@ -335,6 +335,9 @@ describe("bloqueo mientras se guarda el estado", () => {
     await aviso("Moved to Watching");
     expect(screen.queryByText("Saving…")).toBeNull();
     expect(screen.getByRole("button", { name: "Undo" })).toBeEnabled();
+    // El aviso de Undo no hereda el borrado del de «Saving…» (14/12/2026).
+    await act(async () => void vi.advanceTimersByTime(1000));
+    expect(screen.getByRole("button", { name: "Undo" })).toBeEnabled();
   });
 
   it("el Undo no se puede pulsar mientras el nuevo guardado está en curso", async () => {

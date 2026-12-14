@@ -116,6 +116,28 @@ Se contrastó la documentación con `develop` (tras el #244) y se corrigió lo q
 
 Archivos: `docs/decisiones.md`, `docs/05_Plan_de_Desarrollo.md`, `AGENTS.md`, `.pr_agent.toml`, `.env.example`, `README.md`, `docs/02_Especificación de Requerimientos.md`, `docs/03_Modelos de Datos y de Diseño.md`, `docs/04_Lineamientos_UI.md`, `openspec/specs/`, `traducciones/guia.md`, `openspec/changes/brevo-respaldo/` (borrado).
 
+### 14/12/2026 — Doc 04 como índice del canvas y docs 01 a 03 sin referencias al código
+
+Decisiones de Marcos al revisar el estado del repositorio antes del informe final (18/12/2026):
+
+- **Doc 04.** `docs/04_Lineamientos_UI.md` (141 KB) había quedado atrás del código: el inventario no tenía Términos, el restablecimiento de contraseña, el alta con Google ni Watching, y seguía hablando del enlace «Buscar», que hoy es «Explore». Lo mismo estaba escrito en tres lugares: el 04, las specs `*-ui` de `openspec/` y el canvas. Pasa a ser un índice: el canvas de Claude Design es la fuente de verdad de la interfaz, y el 04 une cada pantalla con su ruta, su caso de uso, su sección del canvas y su spec. Conserva la arquitectura de información, las reglas transversales, el selector de idioma (sección 4.1, que cita el doc 02) y los requisitos generales de accesibilidad. Antes de recortarlo se verificó que cada regla citada desde el código (búsqueda con espera, miga de Buscar, reglas de contraseña, fila vacía del Inicio, botón del chat, «Recomendado para ti») ya estuviera en su spec. Las referencias a secciones viejas del 04 en comentarios, specs y docs pasaron a apuntar a la spec; las líneas `Archivos:` de este registro no se tocaron, porque son históricas. La versión completa sigue en git (commit `79702574`). Descartados: borrarlo (el canvas no está en el repositorio y se perdían reglas que solo estaban escritas ahí) y mantenerlo al día (triple mantenimiento).
+- **Docs 01, 02 y 03.** Son documentos de planificación: no referencian código, archivos, endpoints, migraciones, issues ni PRs; el detalle de implementación va a este registro y a `openspec/specs/`. Queda en `AGENTS.md` (sección 2). Su contenido actual lo revisa Marcos en una pasada dedicada; sus fechas de presentación (2025) no cambian, y el informe final combinado lleva la del 18/12/2026.
+- **Cierre antes del informe, sin despliegue.** No se despliega antes del 18/12/2026: primero se repasan todos los flujos y se termina el desarrollo pendiente. Del pendiente 7 se hacen la instalación limpia y la prueba del chat con el teclado de un celular real; los correos en un cliente real se revisan al cerrar el repaso; NVDA queda fuera por ahora. De la prueba de Brevo falta el reenvío y el restablecimiento. Los controles de Settings sin efecto (perfil público y notificaciones) se quedan, con su aviso, como mejora futura.
+
+Archivos: `docs/04_Lineamientos_UI.md`, `AGENTS.md`, `docs/05_Plan_de_Desarrollo.md`, `README.md`, `frontend/README.md`, `openspec/specs/{home-ui,chat-ui,recommendations-api}/spec.md`, comentarios de `frontend/` y `backend/catalogo/`.
+
+### 14/12/2026 — Docs 01, 02 y 03 al día con lo implementado
+
+Pasada pedida por Marcos para que los documentos de planificación coincidan con el código, en su formato original y orientados al diseño de la aplicación, sin referencias al código.
+
+- **Doc 01.** Los objetivos nombran las cuatro listas predeterminadas (Favoritos, Pendientes, Viendo y Vistas) más las personalizadas, la exploración del catálogo y un objetivo nuevo: recomendaciones fuera del chatbot (fila de la página de inicio y sugerencias en las listas). «Predicciones de compatibilidad» pasa a «estimar si un título encaja con sus gustos»: el chatbot responde «¿me va a gustar X?», pero no hay un puntaje de compatibilidad. Se quitan las fechas de 2026.
+- **Doc 02.** Cada ficha vuelve a ser una sola tabla, como en la plantilla original (ID, Nombre, …, Flujo Principal / Flujo Alternativo, Flujos de excepción, Observaciones). Las fichas se reescribieron con el comportamiento actual: registro en tres pasos y alta con Google (CU-001 y CU-003), estados del enlace de confirmación (CU-002), Inicio con sus filas y Explorar con filtros y orden (CU-008), sugerencias en las listas (CU-009), lupa con sugerencias y búsqueda por persona (CU-010), menú de Viendo y «Deshacer» (CU-011 y CU-012), «Mis reseñas» y reseñas de la comunidad (CU-015) y el restablecimiento completo (CU-020). Los anexos «Gestión de reseñas propias desde perfil», «Multiidioma» y «Perfil: país y plataformas» se integraron a los requerimientos y a las fichas. Se suma la sección 6, «Mejoras futuras» (perfil público, notificaciones, chats múltiples, aviso al Administrador y catálogo local como respaldo). La numeración RNF #1 a #17 no cambia; el RNF #5 y el #17 se redactaron sin términos técnicos.
+- **Doc 03.** Se corrigió la tabla Tiene, que tiene su propia clave primaria y una restricción de unicidad sobre (lista, producción), no una clave compuesta. Se describen las restricciones que faltaban: la calificación entre 1 y 10, un chat por usuario, la clave de las listas y el embedding listo con vector. También se agregaron las relaciones de Producción Audiovisual con sus traducciones y su embedding. El archivo de diagramas suma `fechaCreacion` en el embedding y pasa `avatarId` a SMALLINT. El diagrama de casos de uso suma a Google como actor de CU-001 y CU-003, asocia CU-007 directamente al usuario (se llega desde Preferencias, no desde el perfil) y nombra el actor de CU-021 como «tarea programada».
+
+Antes de quitar cada detalle de implementación (endpoints, migraciones, nombres de tareas, códigos de error), se verificó que estuviera en este registro o en `openspec/specs/`. Los que no figuraban en ninguno de los dos se conservaron en las fichas, redactados como reglas del sistema: 60 segundos entre reenvíos, 5 solicitudes de recuperación por día y 1000 caracteres por reseña. Las fechas de presentación (2025) no cambian.
+
+Archivos: `docs/01_Presentación Idea-Proyecto.docx.md`, `docs/02_Especificación de Requerimientos.md`, `docs/03_Modelos de Datos y de Diseño.md`, `docs/03_DiagramaCU.md`, `docs/03_DiagramaClases_DiagramaTablas.json` y este archivo.
+
 ---
 
 ## Infraestructura
@@ -144,6 +166,24 @@ Archivos: `backend/requirements.txt`, `frontend/package.json`
 
 `celery` sin extras dejaba instalar kombu 5.7, que exige `redis>=6.4` y `packaging` solo en su extra `[redis]`: con `redis<6` ninguna tarea llegaba al worker y no se veía ningún error. Se declara `kombu[redis]>=5.7,<6` con `redis>=6.4,<7`; se descartó `celery[redis]`, que bajaba Celery a 5.3.1. Un test corre el chequeo de versión de kombu, porque los demás simulaban `.delay()`.
 Archivos: `backend/requirements.txt`
+
+### 14/12/2026 — Imagen de Postgres fija en Debian 12
+
+El tag `pgvector/pgvector:pg16` pasó el 08/12/2026 de Debian 12 (glibc 2.36) a Debian 13 (glibc 2.41). Al recrear el contenedor con la imagen nueva sobre el volumen de siempre, Postgres avisó que la collation de las bases ya creadas no coincidía, y no se podía crear la base de los tests (`template1` con la versión 2.36 contra la 2.41 del sistema). El cambio no vino del código del proyecto: le pasa a cualquiera que vuelva a bajar la imagen. Se fija `pg16-bookworm` en el compose y en el CI, que es la imagen con la que se crearon las bases de Marcos y de Gonza, así nadie tiene que reindexar. Descartado: quedarse en `pg16-trixie`, que obliga a reindexar cada base de desarrollo. Si alguien ya recreó el contenedor con Debian 13: volver a levantar `db` con la imagen fija, `REINDEX DATABASE filmai_dev` y `ALTER DATABASE <base> REFRESH COLLATION VERSION` en las bases que avisen.
+Archivos: `docker-compose.yml`, `.github/workflows/ci.yml`, `README.md`
+
+### 14/12/2026 — `.env.example` con el formato del `.env`
+
+Pedido de Marcos: que `.env.example` tenga la misma forma que el `.env` de trabajo (secciones `# --- Tema ---`, una variable por línea) y que alguien pueda leerlo y completarlo sin saber del proyecto.
+
+- **Mismas secciones y en el mismo orden que el `.env`**: PostgreSQL, Django, Django Admin, JWT, Google, TMDB, LLM, Resend con Brevo, Redis, Frontend, Ollama y logo de los correos.
+- **Lo que hay que completar va vacío**; lo que ya tiene valor sirve tal cual en desarrollo. Cada variable que no se explica sola lleva una línea de comentario arriba (de dónde sale la clave, qué cambia en producción).
+- **Solo lo necesario**: las variables con valor por defecto en `settings.py` que no hace falta tocar (los ajustes del chat, `TMDB_TIMEOUT`, `OLLAMA_KEEP_ALIVE`, `NUM_PROXIES`, las URLs de Redis) ya no se listan.
+- **Sin `NEXT_PUBLIC_GOOGLE_CLIENT_ID`**: `docker-compose.yml` la arma desde `GOOGLE_CLIENT_ID`, y la del `.env` no se usaba.
+- **Suma `FRONTEND_URL`**, base de los enlaces de los correos, y `CORREOS_URL_LOGO` con la copia del logo publicada en `main`, para que Gmail lo muestre en desarrollo. En producción va vacía.
+- Verificado con `docker compose config` y comparando las claves con el `.env` de trabajo.
+
+Archivos: `.env.example`
 
 ---
 
@@ -788,6 +828,16 @@ Elegido por Marcos entre las variantes 5A–5F del canvas, partiendo de 4F.
 
 Archivos: `frontend/components/features/lists/ListCard.tsx`, `frontend/tests/lists-view.test.tsx`, `frontend/e2e/listas.spec.ts`, `docs/04_Lineamientos_UI.md` y este archivo.
 
+### 14/12/2026 — El aviso de estado no desaparece tras un Undo ni tras «Saving…»
+
+El test «Undo con la tarjeta ya en la grilla no suma el conteo» de la lista Watching fallaba de a ratos en el CI: el botón Undo ya no estaba. La causa es de Sonner 2.0.8, no del test. Todos los avisos de estado (ficha y Watching) usaban el mismo id, `estado-ficha`. Al cerrar uno, Sonner lo marca como borrado en el frame siguiente. Si después se crea otro con ese id, el nuevo se funde con el cerrado, hereda la marca y desaparece apenas aparece. Una prueba aislada lo reprodujo con el aviso nuevo creado 50 ms o más después del cierre, y siempre que antes se había cerrado otro aviso con el mismo id. En la app pasaba así: después de un Undo, el siguiente «Moved to Watched» se iba solo. También pasaba con la red lenta: «Saving…» se cerraba y el aviso con Undo que lo reemplazaba se iba con él.
+
+- **`StatusToast`.** Recuerda el id del aviso a la vista. Mientras siga abierto, el siguiente lo reemplaza en el lugar, como antes. Si ya se cerró (por `cerrarAvisoEstado`, porque venció o porque lo descartó el usuario, gracias a `onAutoClose` y `onDismiss`), el siguiente estrena id (`estado-ficha-<n>`).
+- **`terminar(true)`.** Cuando enseguida viene otro aviso (el de siempre, o el de error), el hook del guardado ya no cierra «Saving…»: el aviso nuevo lo reemplaza en el lugar. Si lo cerrara, el nuevo entraría mientras el viejo todavía se va y se verían dos.
+- **Tests.** `tests/status-toast.test.tsx` usa el `<Toaster>` real con timers reales y falla sin el arreglo. Watching suma el caso de «Undo y después un guardado lento». La ficha y Watching verifican que el aviso de Undo sigue ahí un segundo después de reemplazar a «Saving…». `title-view` compara el id usado en vez del fijo.
+
+Archivos: `frontend/components/features/title/StatusToast.tsx`, `use-aviso-guardado.ts`, `use-estado-ficha.ts`, `frontend/components/features/lists/use-estado-viendo.ts`, `frontend/tests/{status-toast,watching-list,estado-ficha,title-view}.test.tsx`, `openspec/specs/{lists-ui,title-page-ui}/spec.md`
+
 ---
 
 ## Reseñas y calificaciones
@@ -1066,6 +1116,21 @@ Mide cuántos títulos recomendados quedan sin tarjeta por el tope de 3 (propues
 
 Archivos: `backend/chatbot/orquestador.py`, `backend/chatbot/tests_marcadores.py`, `backend/chatbot/README.md`
 
+### 14/12/2026 — Chatbot: piso de nota 6, géneros de series por keyword y sin marcado de tools
+
+Pasada sobre los hallazgos de la medición del piso de nota (38 consultas por piso, de punta a punta con DeepSeek, y 44 búsquedas sueltas).
+
+- **Piso de nota en 6 (`CHAT_PISO_NOTA`).** Sin una nota pedida, `descubrir` y `buscar_semantico` piden 6 o más, y `descubrir` también 50 votos. Sin piso salían títulos de 4,8 (Recep İvedik 8) y sin estrenar (Avengers: Doomsday, con 37 votos). Con 6, los títulos de menos de 6, los de menos de 50 votos y los sin estrenar quedan en cero, y se conservan 219 de 290 resultados. Con 7 se perdían títulos válidos de comedia, romance y terror (X, 6,7; Madre siniestra, 6,6). La opción de 6,5 apenas cambiaba el promedio. Una nota pedida manda aunque sea menor que el piso. Vacía, no hay piso. El piso no cubre `buscar_por_titulo`, `similares_a` ni las listas del usuario: por eso «películas malas de culto» sigue funcionando, porque el modelo las busca por título.
+- **Terror, thriller y romance en series.** TMDB no tiene esos géneros para series, así que «una serie de terror» volvía vacía. Ahora se buscan por su keyword: 315058 trae From, American Horror Story y Stranger Things; 316362, Severance y El agente nocturno; 9840, Outlander y This Is Us. El keyword se usa solo si ninguno de los géneros pedidos existe en series, porque TMDB combina género y keyword con «y», y «terror o comedia» quedaría en comedias de terror. TMDB tampoco admite mezclar coma y barra en `with_keywords`: junto con «basada en un libro» va un solo keyword de género.
+- **Sin talk shows ni concursos.** «Comedia» traía The Tonight Show y Running Man, y «familiar», Jeopardy! y Dancing with the Stars. Las series dejan afuera News, Reality y Talk salvo que se pidan. Explorar ya excluía News y Talk en la grilla sin género.
+- **`nota_minima` solo si se pide.** La descripción del argumento dice que la búsqueda ya deja afuera los títulos flojos. Con piso 6, el modelo la agregaba solo en 7 de 38 turnos; ahora, en 0 de 45.
+- **Un dato, sin tarjeta.** «¿Cuánto dura Interstellar?» mostraba la tarjeta en 3 de 4 corridas porque el modelo escribía `[[ref]]`. La regla del prompt ahora dice que se escriba el nombre sin `[[ref]]`: 0 de 3 casos con tarjeta (Interstellar, Dark y Matrix).
+- **Marcado de tools en la última llamada.** En la llamada sin tools (`_ultima_llamada`), DeepSeek escribió una vez su marcado interno como texto (`<｜｜DSML｜｜ calls>…`), y el usuario lo habría visto. Pasó con la búsqueda semántica caída. Desde `<｜` no sale nada más. Si no quedó texto antes, el turno es un error, como una última llamada vacía.
+
+Corrida final, con el piso en 6 y 45 consultas: 44 de 45 casos del set dorado en verde, 3,3 s de promedio, sin marcado filtrado. El rojo es `sin_filtros_de_mas`: el modelo agrega `tipo: "movie"` en 2 de 8 repeticiones de «Quiero ver algo de terror». Es variación del modelo y no lo causa este cambio; queda para el repaso de flujos.
+
+Archivos: `backend/chatbot/tools/busqueda.py`, `tools/esquemas.py`, `prompts.py`, `orquestador.py`, `tests_tools.py`, `tests_orquestador.py`, `backend/filmai/settings.py`, `openspec/specs/chat-api/spec.md`
+
 ---
 
 ## Multiidioma
@@ -1266,6 +1331,24 @@ Archivos: `backend/filmai/tasks.py`, `backend/filmai/correos/servicio.py`, `back
 
 Archivos: `backend/filmai/email_backends.py`, `backend/filmai/test_email_respaldo.py`, `openspec/specs/emails/spec.md`
 
+### 14/12/2026 — Correos: títulos sin Arial Narrow cuando no carga la tipografía
+
+En la prueba de Brevo (22/11/2026) los títulos de los correos se veían angostos en Gmail: Gmail no carga Big Shoulders Display (descarta el `<link>` a Google Fonts) y la pila de respaldo caía en Arial Narrow, que está instalada en Windows y macOS. Se sacó Arial Narrow de la pila de la marca y del título (`'Big Shoulders Display', Arial, Helvetica, sans-serif`): los clientes que cargan la tipografía no cambian, y los que no la cargan muestran Arial en negrita, al tamaño del canvas. Descartados: el título como imagen (no se traduce, no lo leen los lectores de pantalla y lo bloquean los clientes que no cargan imágenes) y Arial Black (demasiado ancha para títulos de dos líneas). Se actualizaron las referencias congeladas de `tests_golden/correos/` y las vistas previas de `traducciones/revision-correos/`; la revisión en un cliente real queda para el cierre del repaso.
+
+Archivos: `backend/templates/correos/base.html`, `backend/filmai/tests_golden/correos/`, `traducciones/revision-correos/`
+
+### 14/12/2026 — Correos en español neutro, botón relleno en todos y logo con URL configurable
+
+Tres ajustes tras revisar los ocho correos de prueba en Gmail.
+
+- **Español neutro.** «Confirmá tu correo» o «Restablecé tu contraseña» sonaban demasiado rioplatenses para un correo. Los cuatro casos en español (asunto, texto plano, HTML y `base_es.html`) pasan a tú: «Confirma», «Restablece», «puedes», «ignora», «Recibes este correo», «copia y pega», «tendrás que». La interfaz sigue en voseo (decisión de multiidioma) hasta que se decida lo contrario; las citas a botones de la app («¿Olvidaste tu contraseña?») no cambian.
+- **«Recuperar mi cuenta» relleno.** El correo de contraseña actualizada usaba un botón de contorno gris, que se perdía sobre la tarjeta oscura. Ahora usa el botón principal amarillo, como los otros tres correos. No hay otro botón que compita: es la única acción del correo.
+- **`CORREOS_URL_LOGO`.** El logo sale de `FRONTEND_URL/correos/ticket.png`. En desarrollo esa URL es `localhost` y Gmail no puede bajarla, así que el ticket no aparecía. La variable nueva permite apuntar a una copia pública. En desarrollo se usa la de `main` en `raw.githubusercontent.com`; en producción queda vacía y la imagen sale del dominio de la app. No se usa GitHub en producción porque depende de que el repositorio sea público, porque los filtros de spam desconfían de imágenes servidas desde otro dominio y porque raw no es una CDN.
+
+Se regeneraron las referencias de `tests_golden/correos/` y las vistas previas de `traducciones/revision-correos/`, y se actualizaron las filas `emails.*` de `traducciones/claves.csv`. Hay tests nuevos para el logo, con y sin `CORREOS_URL_LOGO`, y el del diseño exige el botón relleno en los cuatro casos.
+
+Archivos: `backend/templates/correos/`, `backend/filmai/correos/servicio.py`, `backend/filmai/settings.py`, `.env.example`, `backend/filmai/test_servicio_correos.py`, `backend/filmai/tests_golden/correos/`, `traducciones/revision-correos/`, `traducciones/claves.csv`, `traducciones/guia.md`, `openspec/specs/emails/spec.md` y este archivo.
+
 ---
 
 ## Interfaz
@@ -1423,6 +1506,14 @@ Decidido por Marcos. Desde el 14/11/2026 en escritorio `/search` solo se alcanza
 Archivos: `frontend/components/Navbar.tsx`, `MobileTabs.tsx`, `NavbarSearch.tsx`, `campo-busqueda.ts`, `features/SearchView.tsx`, `frontend/messages/*/common.json` y `common.d.json.ts`, `traducciones/claves-extra.csv`, `frontend/tests/errors-and-account-menu.test.tsx`, `search-view.test.tsx`, `frontend/e2e/*`, `docs/04_Lineamientos_UI.md` y este archivo.
 
 - **Título de la página (21/11/2026).** El h1, el título de la pestaña, la miga de la ficha, el enlace del pie y el de la pantalla 404 (Not Found) dicen «Browse» / «Explorar», igual que la navbar y la pestaña del celular. La clave `nav.main.search` queda sin uso en pantalla. Archivos: `frontend/app/search/page.tsx`, `SearchView.tsx`, `TitleView.tsx`, `Footer.tsx`, `ErrorScreens.tsx` y sus tests.
+
+### 14/12/2026 — Sin rectángulo blanco alrededor del botón de Google
+
+En Log in (y en el alta con Google) el botón «Sign in with Google» aparecía dentro de un rectángulo blanco sobre el fondo oscuro. La causa no estaba en el botón: la raíz de la app declara `color-scheme: dark` (solo tema oscuro, 18/10/2026) y el iframe que dibuja Google Identity Services es claro. Cuando el esquema del iframe no coincide con el de la página que lo contiene, el navegador le pinta un fondo opaco (blanco) en lugar de dejarlo transparente, y ese fondo asoma en el margen del iframe alrededor del botón.
+
+El contenedor del botón pasa a llevar `scheme-light` (Tailwind: `color-scheme: light`). El iframe lo hereda, los esquemas coinciden y el margen queda transparente. Afecta solo a ese contenedor: el resto de la página sigue en oscuro. Verificado en Chrome con capturas antes y después del cambio.
+
+Archivos: `frontend/components/GoogleButton.tsx`, `frontend/tests/i18n-google.test.tsx` y este archivo.
 
 ---
 
@@ -1635,3 +1726,21 @@ En el detalle de una lista, «Show more suggestions» dejaba de pedir la página
 - **Textos.** Claves nuevas `lists.suggestions.noMore`, `lists.suggestions.refreshesLeft`, `lists.suggestions.allSeen` y `lists.suggestions.refreshed`; se reutiliza `lists.suggestions.showMore`.
 
 Archivos: `backend/listas/{views,tests_sugerencias}.py`, `frontend/components/features/lists/ListSuggestions.tsx`, `frontend/tests/list-suggestions.test.tsx`, `frontend/e2e/listas-sugerencias.spec.ts`, `traducciones/{claves,claves-extra}.csv` y catálogos generados, `openspec/specs/{list-detail-ui,similar-titles}/spec.md`, `docs/05_Plan_de_Desarrollo.md` y este archivo.
+
+### 14/12/2026 — RNF #4, #9 y #10 medidos con la base poblada
+
+Se midió la latencia de la API con el volumen de `seed_masivo`: 10 504 producciones (10 400 con embedding), 498 cuentas, 19 991 calificaciones, 15 993 reseñas y 33 635 ítems de listas. La cuenta usada, `masivo0015`, tiene 300 calificaciones (el máximo del seed).
+
+**Cómo.** Un script con `httpx` corrió dentro del contenedor del backend contra la API (sin el navegador), en el entorno de desarrollo: `DEBUG=True`, el servidor de desarrollo de Daphne y WSL2. Hizo 207 pedidos en 9 grupos: búsqueda por texto (25 consultas que nadie había buscado en la sesión), sugerencias de la lupa, Explore con filtros de género, año y década, Inicio, ficha (detalle, créditos, «Dónde ver» y reseñas de la comunidad de 20 títulos al azar), «More like» (búsqueda vectorial sobre los 10 400 vectores), listas y su detalle con filtros, Mis reseñas con búsqueda y filtros, y perfil. Corrió una pasada en frío (caché de TMDB vacía para esos pedidos), una repetida y una carga de 10 usuarios simultáneos con 300 pedidos mezclados. Para medir latencia y no los límites, la corrida usó un servidor temporal con los topes por minuto subidos: desde una sola IP, 207 pedidos seguidos chocan con el límite de 60 por minuto del catálogo y con el de 300 llamadas a TMDB por IP, y esas respuestas 429 (Too Many Requests), que tardan milisegundos, falseaban los tiempos de una primera corrida. Ninguna respuesta de la medición final fue un error.
+
+| Corrida                               | p50    | p90    | Máximo   | Menos de 2 s |
+| ------------------------------------- | ------ | ------ | -------- | ------------ |
+| En frío (207 pedidos)                 | 78 ms  | 414 ms | 2 295 ms | 206 de 207   |
+| Repetida (207 pedidos)                | 32 ms  | 69 ms  | 146 ms   | todos        |
+| 10 usuarios simultáneos (300 pedidos) | 212 ms | 330 ms | 900 ms   | todos        |
+
+Lo más lento es la búsqueda por texto en frío (p50 731 ms, p90 1 597 ms, máximo 2 295 ms), porque combina varias llamadas a TMDB; repetida baja a un p90 de 100 ms. La ficha en frío tiene un p90 de 398 ms; «More like», de 274 ms; Mis reseñas y las listas, que solo usan la base, de 88 y 80 ms.
+
+**Veredicto.** RNF #4 (90 % de las navegaciones y búsquedas en menos de 2 s): se cumple; en frío, el 99,5 % de los pedidos tardó menos de 2 s. RNF #9 (búsquedas sobre grandes volúmenes en menos de 3 s): se cumple; el peor caso fue de 2,3 s. RNF #10 (respuesta en menos de 2 s en condiciones normales): se cumple, también con 10 usuarios simultáneos. **Límites de la medición:** mide la API y no el render del navegador; el entorno es de desarrollo, más lento que uno de producción; todos los pedidos salen de una máquina; la latencia de TMDB depende de la red de ese momento. La búsqueda semántica del chatbot no se midió acá: su tiempo entra en el del turno (RNF #6, ver Chatbot).
+
+Archivos: este archivo y `docs/05_Plan_de_Desarrollo.md` (el script quedó fuera del repositorio).

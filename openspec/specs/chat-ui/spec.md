@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The floating chat of the frontend (B-04, CU-013, CU-014; doc 04 §3.1 and canvas section 10): a FAB on every screen that opens a drawer on desktop and a bottom sheet on mobile, where the user talks to the assistant and sees up to three title cards per answer. There is no `/chat` page (28/10/2026).
+The floating chat of the frontend (B-04, CU-013, CU-014; canvas section 9): a FAB on every screen that opens a drawer on desktop and a bottom sheet on mobile, where the user talks to the assistant and sees up to three title cards per answer. There is no `/chat` page (28/10/2026).
 
 ## Requirements
 

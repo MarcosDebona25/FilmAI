@@ -54,6 +54,6 @@ Los textos visibles no se escriben en el código. La copia aprobada vive en `../
 
 - **Rutas visibles**: se declaran en `lib/routes.ts`; no se escriben a mano en los enlaces. Los enlaces de los correos y los del frontend se modifican juntos.
 - **Estructura**: `app/` (rutas, App Router), `components/` (`ui/` es shadcn; `features/` y `access/` son de dominio), `lib/` (lógica sin UI: API, validaciones, formatos), `messages/` (generado), `i18n/` (configuración de `next-intl`), `public/` (estáticos).
-- **Interfaz**: la app es solo oscura; los lineamientos están en `../docs/04_Lineamientos_UI.md`. Los controles táctiles miden 44 px o más.
+- **Interfaz**: la app es solo oscura; el diseño de cada pantalla está en el canvas de Claude Design, con su índice en `../docs/04_Lineamientos_UI.md`. Los controles táctiles miden 44 px o más.
 - **Código**: TypeScript estricto, Prettier como único estilo y alias `@/` para importar desde la raíz de `frontend/`.
 - **Decisiones**: todo cambio relevante se anota en `../docs/decisiones.md`, y las skills y reglas para agentes están en `../AGENTS.md`.

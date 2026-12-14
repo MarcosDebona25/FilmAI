@@ -543,6 +543,31 @@ describe("Watching: bloqueo mientras se guarda", () => {
     await screen.findByText("Linterna 2 moved to Watched");
     expect(screen.queryByText("Saving…")).toBeNull();
     expect(screen.getByRole("button", { name: "Undo" })).toBeEnabled();
+    // Sonner borra el aviso cerrado en el frame siguiente: el de Undo no puede
+    // heredar ese borrado y desaparecer al aparecer (falla del CI, 14/12/2026).
+    await act(async () => void vi.advanceTimersByTime(1000));
+    expect(screen.getByRole("button", { name: "Undo" })).toBeEnabled();
+  });
+
+  it("tras un Undo, el aviso de un guardado lento no se va al aparecer", async () => {
+    // Sonner no reutiliza bien el id de un aviso cerrado: el nuevo heredaba el
+    // borrado del viejo y desaparecía (14/12/2026). Con timers reales: el borrado
+    // de Sonner va por `requestAnimationFrame`.
+    await abrir();
+    elegir(2, "Mark as finished");
+    await screen.findByText("Linterna 2 moved to Watched");
+    fireEvent.click(screen.getByRole("button", { name: "Undo" }));
+    await waitFor(() => expect(screen.queryByText("Linterna 2 moved to Watched")).toBeNull());
+
+    const liberar = guardadoLento();
+    elegir(1, "Mark as finished");
+    expect(await screen.findByText("Saving…")).toBeInTheDocument();
+    await act(async () => liberar());
+    await screen.findByText("Linterna 1 moved to Watched");
+
+    await act(() => new Promise((listo) => setTimeout(listo, 700)));
+    expect(screen.getByText("Linterna 1 moved to Watched")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Undo" })).toBeEnabled();
   });
 
   it("si el servidor responde antes de 200 ms, «Saving…» no aparece", async () => {

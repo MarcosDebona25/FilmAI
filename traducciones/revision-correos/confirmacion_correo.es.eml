@@ -14,19 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Hola Ana Pérez,
 
-Pediste confirmar esta dirección de correo electrónico en tu cuenta de FilmAI. Confirmala para seguir usando tu cuenta.
+Pediste confirmar esta dirección de correo electrónico en tu cuenta de FilmAI. Confírmala para seguir usando tu cuenta.
 
-Confirmá tu correo abriendo este enlace:
+Confirma tu correo abriendo este enlace:
 
 http://localhost:3000/confirm-email/revision/
 
 Este enlace es válido durante 24 horas.
 
-Si no pediste esta confirmación, ignorá este mensaje: no se hará ningún cambio.
+Si no pediste esta confirmación, ignora este mensaje: no se hará ningún cambio.
 
 El equipo de FilmAI
 
-Recibís este correo porque se usó esta dirección en una cuenta de FilmAI.
+Recibes este correo porque se usó esta dirección en una cuenta de FilmAI.
 © 2026 FilmAI. Datos e imágenes de películas y series provistos por TMDB.
 --===============4991394512969987700==
 Content-Type: text/html; charset="utf-8"
@@ -40,7 +40,7 @@ Content-Transfer-Encoding: 8bit
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
     <meta name="supported-color-schemes" content="dark" />
-    <title>Confirmá tu correo</title>
+    <title>Confirma tu correo</title>
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&amp;family=Hanken+Grotesk:wght@400;600&amp;display=swap"
@@ -92,8 +92,7 @@ Content-Transfer-Encoding: 8bit
                     <td
                       style="
                         padding-left: 10px;
-                        font-family: 'Big Shoulders Display', 'Arial Narrow',
-                          Arial, sans-serif;
+                        font-family: 'Big Shoulders Display', Arial, Helvetica, sans-serif;
                         font-size: 30px;
                         font-weight: 800;
                         line-height: 1;
@@ -110,8 +109,7 @@ Content-Transfer-Encoding: 8bit
               <td
                 style="
                   padding: 24px 40px 0 40px;
-                  font-family: 'Big Shoulders Display', 'Arial Narrow', Arial,
-                    sans-serif;
+                  font-family: 'Big Shoulders Display', Arial, Helvetica, sans-serif;
                   font-size: 40px;
                   font-weight: 800;
                   line-height: 1.05;
@@ -119,7 +117,7 @@ Content-Transfer-Encoding: 8bit
                 "
               >
                 <h1 style="margin: 0; font: inherit; color: inherit">
-                  Confirmá tu correo
+                  Confirma tu correo
                 </h1>
               </td>
             </tr>
@@ -134,7 +132,7 @@ Content-Transfer-Encoding: 8bit
               >
                 Hola Ana Pérez,
                 <br /><br />
-                Pediste confirmar esta dirección de correo electrónico en tu cuenta de FilmAI. Confirmala para seguir usando tu cuenta.
+                Pediste confirmar esta dirección de correo electrónico en tu cuenta de FilmAI. Confírmala para seguir usando tu cuenta.
               </td>
             </tr>
             <tr>
@@ -156,7 +154,7 @@ Content-Transfer-Encoding: 8bit
                   color: #84849a;
                 "
               >
-                Si el botón no funciona, copiá y pegá este enlace en tu navegador:<br />
+                Si el botón no funciona, copia y pega este enlace en tu navegador:<br />
                 <a
                   href="http://localhost:3000/confirm-email/revision/"
                   style="color: #f5c518; word-break: break-all"
@@ -183,7 +181,7 @@ Content-Transfer-Encoding: 8bit
                         color: #a6a6b8;
                       "
                     >
-                      Este enlace es válido durante 24 horas. Si no pediste esta confirmación, ignorá este mensaje: no se hará ningún cambio.
+                      Este enlace es válido durante 24 horas. Si no pediste esta confirmación, ignora este mensaje: no se hará ningún cambio.
                     </td>
                   </tr>
                 </table>
@@ -218,7 +216,7 @@ Content-Transfer-Encoding: 8bit
                   color: #84849a;
                 "
               >
-                Recibís este correo porque se usó esta dirección en una cuenta de FilmAI.
+                Recibes este correo porque se usó esta dirección en una cuenta de FilmAI.
                 <br />
                 © 2026 FilmAI. Datos e imágenes de películas y series provistos por TMDB.
               </td>
