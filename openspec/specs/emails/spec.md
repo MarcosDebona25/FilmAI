@@ -348,12 +348,21 @@ verification in Gmail/Outlook/another real email client.
 The shared `correos/base.html` follows the four email artboards of the design
 canvas: dark card (no top accent bar since 06/11/2026, issue #175), ticket mark
 (the navbar's `TicketMark`, served as `/correos/ticket.png` from `FRONTEND_URL`
-since 21/11/2026, because mail clients do not render inline SVG)
+since 21/11/2026, because mail clients do not render inline SVG; since
+14/12/2026 `CORREOS_URL_LOGO` can point to a public copy, because Gmail cannot
+fetch images from `localhost` in development)
 and `FilmAI` wordmark, 40px
-display title, primary yellow button (secondary outlined button for
-password-updated), copyable link row and a divider before the warning and
+display title, primary yellow button in all four cases (password-updated used
+an outlined button until 14/12/2026), copyable link row and a divider before the warning and
 signature. The reason and rights lines sit below the card. Colors are the
 design tokens (`#0d0d14`, `#15151f`, `#262636`, `#a6a6b8`, `#84849a`,
 `#f5c518`); the previous orange and the `color_secundario` context value are
 removed. Copy, subjects and plain text are unchanged. HTML stays table-based with
 inline styles and system-font fallbacks for mail clients that ignore web fonts.
+
+### Neutral Spanish copy (14/12/2026)
+
+Spanish emails MUST use neutral Spanish with `tú` («Confirma tu cuenta»,
+«puedes», «Recibes este correo»), not voseo: the user found «Confirmá» and
+«Restablecé» too regional for an email. Subjects, plain text, HTML and the
+shared `base_es.html` copy follow it. English copy is unchanged.

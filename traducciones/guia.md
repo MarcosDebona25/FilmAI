@@ -92,7 +92,7 @@ Se siembran las filas `ok` (435) y `fragmento` (35). Quedan fuera `muestra` (70,
 | Restablecimiento     | Reset password    | Restablecer contraseña | Recuperación mediante enlace           |
 | Reenvío de enlace    | Resend link       | Reenviar enlace        | Acción de las pantallas de correo      |
 
-Pendientes, Viendo y Vistas son un solo estado por producción (Watchlist, Watching, Watched). La app es solo oscura desde el 18/10/2026: no hay glosario de tema, aunque las claves `enums.theme.*` sigan en los catálogos. Genre y Gender usan claves distintas aunque coincidan en español. Rating y Review nunca son intercambiables. El español usa voseo («elegí», «guardá», «podés»). No se traducen nombres de usuario, de personas, de listas personalizadas ni reseñas de la comunidad; los títulos de las producciones los da TMDB por idioma.
+Pendientes, Viendo y Vistas son un solo estado por producción (Watchlist, Watching, Watched). La app es solo oscura desde el 18/10/2026: no hay glosario de tema, aunque las claves `enums.theme.*` sigan en los catálogos. Genre y Gender usan claves distintas aunque coincidan en español. Rating y Review nunca son intercambiables. El español de la interfaz usa voseo («elegí», «guardá», «podés»); el de los correos usa tú («elige», «puedes»), desde el 14/12/2026. No se traducen nombres de usuario, de personas, de listas personalizadas ni reseñas de la comunidad; los títulos de las producciones los da TMDB por idioma.
 
 ## Al implementar una pantalla nueva
 

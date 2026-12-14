@@ -439,6 +439,11 @@ LOGGING = {
 
 FRONTEND_URL = config("FRONTEND_URL", default="http://localhost:3000")
 
+# Logo de los correos: vacía, sale de `FRONTEND_URL/correos/ticket.png`. En
+# desarrollo `localhost` no se ve desde Gmail; ahí se usa una URL pública de la
+# misma imagen (ver `.env.example`).
+CORREOS_URL_LOGO = config("CORREOS_URL_LOGO", default="")
+
 # Redis en producción comparte caché y rate limits entre workers.
 # Redis exige contraseña (`requirepass` en docker-compose.yml). Si solo se define
 # `REDIS_PASSWORD`, las tres URLs se arman solas; cada una se puede sobrescribir.

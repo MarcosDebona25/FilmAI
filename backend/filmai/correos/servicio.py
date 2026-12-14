@@ -35,6 +35,19 @@ def vigencia_en_horas(caso):
     return None
 
 
+def url_logo():
+    """URL pública del ticket del logo (`frontend/public/correos/ticket.png`).
+
+    En producción sale del propio frontend. En desarrollo `FRONTEND_URL` es
+    `localhost`, que Gmail no puede descargar: `CORREOS_URL_LOGO` permite
+    apuntar a una copia pública de la misma imagen (14/12/2026).
+    """
+    return (
+        settings.CORREOS_URL_LOGO
+        or f"{settings.FRONTEND_URL.rstrip('/')}/correos/ticket.png"
+    )
+
+
 def enviar_correo(caso, destinatario, contexto, idioma):
     """Renderiza una variante completa y la encola para que la envíe el worker.
 
@@ -46,8 +59,7 @@ def enviar_correo(caso, destinatario, contexto, idioma):
         **contexto,
         "idioma": idioma,
         "anio": timezone.now().year,
-        # Base de la imagen del logo (`/correos/ticket.png`, en `frontend/public/`).
-        "url_app": settings.FRONTEND_URL.rstrip("/"),
+        "url_logo": url_logo(),
         # La notificación no lleva token: enlaza al inicio de sesión real.
         "enlace_correo": f"{settings.FRONTEND_URL}/login/"
         if caso == "contrasena_actualizada"

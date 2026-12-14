@@ -1302,6 +1302,18 @@ En la prueba de Brevo (22/11/2026) los títulos de los correos se veían angosto
 
 Archivos: `backend/templates/correos/base.html`, `backend/filmai/tests_golden/correos/`, `traducciones/revision-correos/`
 
+### 14/12/2026 — Correos en español neutro, botón relleno en todos y logo con URL configurable
+
+Tres ajustes tras revisar los ocho correos de prueba en Gmail.
+
+- **Español neutro.** «Confirmá tu correo» o «Restablecé tu contraseña» sonaban demasiado rioplatenses para un correo. Los cuatro casos en español (asunto, texto plano, HTML y `base_es.html`) pasan a tú: «Confirma», «Restablece», «puedes», «ignora», «Recibes este correo», «copia y pega», «tendrás que». La interfaz sigue en voseo (decisión de multiidioma) hasta que se decida lo contrario; las citas a botones de la app («¿Olvidaste tu contraseña?») no cambian.
+- **«Recuperar mi cuenta» relleno.** El correo de contraseña actualizada usaba un botón de contorno gris, que se perdía sobre la tarjeta oscura. Ahora usa el botón principal amarillo, como los otros tres correos. No hay otro botón que compita: es la única acción del correo.
+- **`CORREOS_URL_LOGO`.** El logo sale de `FRONTEND_URL/correos/ticket.png`. En desarrollo esa URL es `localhost` y Gmail no puede bajarla, así que el ticket no aparecía. La variable nueva permite apuntar a una copia pública. En desarrollo se usa la de `main` en `raw.githubusercontent.com`; en producción queda vacía y la imagen sale del dominio de la app. No se usa GitHub en producción porque depende de que el repositorio sea público, porque los filtros de spam desconfían de imágenes servidas desde otro dominio y porque raw no es una CDN.
+
+Se regeneraron las referencias de `tests_golden/correos/` y las vistas previas de `traducciones/revision-correos/`, y se actualizaron las filas `emails.*` de `traducciones/claves.csv`. Hay tests nuevos para el logo, con y sin `CORREOS_URL_LOGO`, y el del diseño exige el botón relleno en los cuatro casos.
+
+Archivos: `backend/templates/correos/`, `backend/filmai/correos/servicio.py`, `backend/filmai/settings.py`, `.env.example`, `backend/filmai/test_servicio_correos.py`, `backend/filmai/tests_golden/correos/`, `traducciones/revision-correos/`, `traducciones/claves.csv`, `traducciones/guia.md`, `openspec/specs/emails/spec.md` y este archivo.
+
 ---
 
 ## Interfaz
@@ -1459,6 +1471,14 @@ Decidido por Marcos. Desde el 14/11/2026 en escritorio `/search` solo se alcanza
 Archivos: `frontend/components/Navbar.tsx`, `MobileTabs.tsx`, `NavbarSearch.tsx`, `campo-busqueda.ts`, `features/SearchView.tsx`, `frontend/messages/*/common.json` y `common.d.json.ts`, `traducciones/claves-extra.csv`, `frontend/tests/errors-and-account-menu.test.tsx`, `search-view.test.tsx`, `frontend/e2e/*`, `docs/04_Lineamientos_UI.md` y este archivo.
 
 - **Título de la página (21/11/2026).** El h1, el título de la pestaña, la miga de la ficha, el enlace del pie y el de la pantalla 404 (Not Found) dicen «Browse» / «Explorar», igual que la navbar y la pestaña del celular. La clave `nav.main.search` queda sin uso en pantalla. Archivos: `frontend/app/search/page.tsx`, `SearchView.tsx`, `TitleView.tsx`, `Footer.tsx`, `ErrorScreens.tsx` y sus tests.
+
+### 14/12/2026 — Sin rectángulo blanco alrededor del botón de Google
+
+En Log in (y en el alta con Google) el botón «Sign in with Google» aparecía dentro de un rectángulo blanco sobre el fondo oscuro. La causa no estaba en el botón: la raíz de la app declara `color-scheme: dark` (solo tema oscuro, 18/10/2026) y el iframe que dibuja Google Identity Services es claro. Cuando el esquema del iframe no coincide con el de la página que lo contiene, el navegador le pinta un fondo opaco (blanco) en lugar de dejarlo transparente, y ese fondo asoma en el margen del iframe alrededor del botón.
+
+El contenedor del botón pasa a llevar `scheme-light` (Tailwind: `color-scheme: light`). El iframe lo hereda, los esquemas coinciden y el margen queda transparente. Afecta solo a ese contenedor: el resto de la página sigue en oscuro. Verificado en Chrome con capturas antes y después del cambio.
+
+Archivos: `frontend/components/GoogleButton.tsx`, `frontend/tests/i18n-google.test.tsx` y este archivo.
 
 ---
 
