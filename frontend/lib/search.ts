@@ -227,7 +227,7 @@ export function etiquetaNota(t: TraductorNota, nota: Nota | null, corta = false)
     : t("search.filters.ratingShort", { value: nota });
 }
 
-/** La miga «Search» de la ficha vuelve a la última búsqueda de esta pestaña (doc 04 §5b). */
+/** La miga «Search» de la ficha vuelve a la última búsqueda de esta pestaña (spec `search-ui`). */
 export const { guardar: guardarUltimaBusqueda, leer: ultimaBusqueda } = crearUltimaVista(
   "filmai:ultima-busqueda",
   routes.search

@@ -79,7 +79,7 @@ type Generos = { genres: { id: number; name: string }[] };
  * acota lo que dispara una URL con `page` alto: cada página es un pedido.
  */
 const MAX_PAGINAS = 25;
-/** Espera después de la última tecla antes de buscar (doc 04 §5b). */
+/** Espera después de la última tecla antes de buscar (spec `search-ui`). */
 const ESPERA_MS = 350;
 /** Géneros con el mismo id en películas y series: sobreviven a cambiar el tipo. */
 const GENEROS_COMUNES = new Set([16, 18, 35, 37, 80, 99, 9648, 10751]);

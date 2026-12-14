@@ -116,6 +116,16 @@ Se contrastó la documentación con `develop` (tras el #244) y se corrigió lo q
 
 Archivos: `docs/decisiones.md`, `docs/05_Plan_de_Desarrollo.md`, `AGENTS.md`, `.pr_agent.toml`, `.env.example`, `README.md`, `docs/02_Especificación de Requerimientos.md`, `docs/03_Modelos de Datos y de Diseño.md`, `docs/04_Lineamientos_UI.md`, `openspec/specs/`, `traducciones/guia.md`, `openspec/changes/brevo-respaldo/` (borrado).
 
+### 14/12/2026 — Doc 04 como índice del canvas y docs 01 a 03 sin referencias al código
+
+Decisiones de Marcos al revisar el estado del repositorio antes del informe final (18/12/2026):
+
+- **Doc 04.** `docs/04_Lineamientos_UI.md` (141 KB) había quedado atrás del código: el inventario no tenía Términos, el restablecimiento de contraseña, el alta con Google ni Watching, y seguía hablando del enlace «Buscar», que hoy es «Explore». Lo mismo estaba escrito en tres lugares: el 04, las specs `*-ui` de `openspec/` y el canvas. Pasa a ser un índice: el canvas de Claude Design es la fuente de verdad de la interfaz, y el 04 une cada pantalla con su ruta, su caso de uso, su sección del canvas y su spec. Conserva la arquitectura de información, las reglas transversales, el selector de idioma (sección 4.1, que cita el doc 02) y los requisitos generales de accesibilidad. Antes de recortarlo se verificó que cada regla citada desde el código (búsqueda con espera, miga de Buscar, reglas de contraseña, fila vacía del Inicio, botón del chat, «Recomendado para ti») ya estuviera en su spec. Las referencias a secciones viejas del 04 en comentarios, specs y docs pasaron a apuntar a la spec; las líneas `Archivos:` de este registro no se tocaron, porque son históricas. La versión completa sigue en git (commit `79702574`). Descartados: borrarlo (el canvas no está en el repositorio y se perdían reglas que solo estaban escritas ahí) y mantenerlo al día (triple mantenimiento).
+- **Docs 01, 02 y 03.** Son documentos de planificación: no referencian código, archivos, endpoints, migraciones, issues ni PRs; el detalle de implementación va a este registro y a `openspec/specs/`. Queda en `AGENTS.md` (sección 2). Su contenido actual lo revisa Marcos en una pasada dedicada; sus fechas de presentación (2025) no cambian, y el informe final combinado lleva la del 18/12/2026.
+- **Cierre antes del informe, sin despliegue.** No se despliega antes del 18/12/2026: primero se repasan todos los flujos y se termina el desarrollo pendiente. Del pendiente 7 se hacen la instalación limpia y la prueba del chat con el teclado de un celular real; los correos en un cliente real se revisan al cerrar el repaso; NVDA queda fuera por ahora. De la prueba de Brevo falta el reenvío y el restablecimiento. Los controles de Settings sin efecto (perfil público y notificaciones) se quedan, con su aviso, como mejora futura.
+
+Archivos: `docs/04_Lineamientos_UI.md`, `AGENTS.md`, `docs/05_Plan_de_Desarrollo.md`, `README.md`, `frontend/README.md`, `openspec/specs/{home-ui,chat-ui,recommendations-api}/spec.md`, comentarios de `frontend/` y `backend/catalogo/`.
+
 ---
 
 ## Infraestructura
@@ -1641,3 +1651,21 @@ En el detalle de una lista, «Show more suggestions» dejaba de pedir la página
 - **Textos.** Claves nuevas `lists.suggestions.noMore`, `lists.suggestions.refreshesLeft`, `lists.suggestions.allSeen` y `lists.suggestions.refreshed`; se reutiliza `lists.suggestions.showMore`.
 
 Archivos: `backend/listas/{views,tests_sugerencias}.py`, `frontend/components/features/lists/ListSuggestions.tsx`, `frontend/tests/list-suggestions.test.tsx`, `frontend/e2e/listas-sugerencias.spec.ts`, `traducciones/{claves,claves-extra}.csv` y catálogos generados, `openspec/specs/{list-detail-ui,similar-titles}/spec.md`, `docs/05_Plan_de_Desarrollo.md` y este archivo.
+
+### 14/12/2026 — RNF #4, #9 y #10 medidos con la base poblada
+
+Se midió la latencia de la API con el volumen de `seed_masivo`: 10 504 producciones (10 400 con embedding), 498 cuentas, 19 991 calificaciones, 15 993 reseñas y 33 635 ítems de listas. La cuenta usada, `masivo0015`, tiene 300 calificaciones (el máximo del seed).
+
+**Cómo.** Un script con `httpx` corrió dentro del contenedor del backend contra la API (sin el navegador), en el entorno de desarrollo: `DEBUG=True`, el servidor de desarrollo de Daphne y WSL2. Hizo 207 pedidos en 9 grupos: búsqueda por texto (25 consultas que nadie había buscado en la sesión), sugerencias de la lupa, Explore con filtros de género, año y década, Inicio, ficha (detalle, créditos, «Dónde ver» y reseñas de la comunidad de 20 títulos al azar), «More like» (búsqueda vectorial sobre los 10 400 vectores), listas y su detalle con filtros, Mis reseñas con búsqueda y filtros, y perfil. Corrió una pasada en frío (caché de TMDB vacía para esos pedidos), una repetida y una carga de 10 usuarios simultáneos con 300 pedidos mezclados. Para medir latencia y no los límites, la corrida usó un servidor temporal con los topes por minuto subidos: desde una sola IP, 207 pedidos seguidos chocan con el límite de 60 por minuto del catálogo y con el de 300 llamadas a TMDB por IP, y esas respuestas 429 (Too Many Requests), que tardan milisegundos, falseaban los tiempos de una primera corrida. Ninguna respuesta de la medición final fue un error.
+
+| Corrida                               | p50    | p90    | Máximo   | Menos de 2 s |
+| ------------------------------------- | ------ | ------ | -------- | ------------ |
+| En frío (207 pedidos)                 | 78 ms  | 414 ms | 2 295 ms | 206 de 207   |
+| Repetida (207 pedidos)                | 32 ms  | 69 ms  | 146 ms   | todos        |
+| 10 usuarios simultáneos (300 pedidos) | 212 ms | 330 ms | 900 ms   | todos        |
+
+Lo más lento es la búsqueda por texto en frío (p50 731 ms, p90 1 597 ms, máximo 2 295 ms), porque combina varias llamadas a TMDB; repetida baja a un p90 de 100 ms. La ficha en frío tiene un p90 de 398 ms; «More like», de 274 ms; Mis reseñas y las listas, que solo usan la base, de 88 y 80 ms.
+
+**Veredicto.** RNF #4 (90 % de las navegaciones y búsquedas en menos de 2 s): se cumple; en frío, el 99,5 % de los pedidos tardó menos de 2 s. RNF #9 (búsquedas sobre grandes volúmenes en menos de 3 s): se cumple; el peor caso fue de 2,3 s. RNF #10 (respuesta en menos de 2 s en condiciones normales): se cumple, también con 10 usuarios simultáneos. **Límites de la medición:** mide la API y no el render del navegador; el entorno es de desarrollo, más lento que uno de producción; todos los pedidos salen de una máquina; la latencia de TMDB depende de la red de ese momento. La búsqueda semántica del chatbot no se midió acá: su tiempo entra en el del turno (RNF #6, ver Chatbot).
+
+Archivos: este archivo y `docs/05_Plan_de_Desarrollo.md` (el script quedó fuera del repositorio).

@@ -454,7 +454,7 @@ Referencia de verificación: [WebAIM WCAG 2 Checklist](https://webaim.org/standa
 | [`01_Presentación Idea-Proyecto`](docs/01_Presentaci%C3%B3n%20Idea-Proyecto.docx.md)          | Propuesta inicial, problemática y objetivos               |
 | [`02_Especificación de Requerimientos`](docs/02_Especificaci%C3%B3n%20de%20Requerimientos.md) | Requerimientos funcionales, no funcionales y casos de uso |
 | [`03_Modelos de Datos y de Diseño`](docs/03_Modelos%20de%20Datos%20y%20de%20Dise%C3%B1o.md)   | Diagrama de clases y modelo relacional                    |
-| [`04_Lineamientos UI`](docs/04_Lineamientos_UI.md)                                            | Diseño de interfaces, componentes y accesibilidad         |
+| [`04_Lineamientos UI`](docs/04_Lineamientos_UI.md)                                            | Índice de pantallas: canvas de Claude Design y specs      |
 | [`05_Plan de Desarrollo`](docs/05_Plan_de_Desarrollo.md)                                      | Tareas, criterios y estado de los módulos                 |
 | [`06_TMDB API Referencia`](docs/06_TMDB_API_Referencia.md)                                    | Referencia técnica de la API de TMDB                      |
 

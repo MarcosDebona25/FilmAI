@@ -29,7 +29,7 @@ export function mensajeDeError(error: unknown) {
 }
 
 /**
- * Calificar o editar (doc 04 §5d, canvas). No llama a la API: avisa con
+ * Calificar o editar (spec `title-page-ui`, canvas). No llama a la API: avisa con
  * `onSubmit` y la ficha decide qué pedir y qué toast mostrar. Si `onSubmit`
  * falla, el error queda a la vista y el diálogo sigue abierto.
  *
