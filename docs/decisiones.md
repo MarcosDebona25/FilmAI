@@ -126,6 +126,18 @@ Decisiones de Marcos al revisar el estado del repositorio antes del informe fina
 
 Archivos: `docs/04_Lineamientos_UI.md`, `AGENTS.md`, `docs/05_Plan_de_Desarrollo.md`, `README.md`, `frontend/README.md`, `openspec/specs/{home-ui,chat-ui,recommendations-api}/spec.md`, comentarios de `frontend/` y `backend/catalogo/`.
 
+### 14/12/2026 — Docs 01, 02 y 03 al día con lo implementado
+
+Pasada pedida por Marcos para que los documentos de planificación coincidan con el código, en su formato original y orientados al diseño de la aplicación, sin referencias al código.
+
+- **Doc 01.** Los objetivos nombran las cuatro listas predeterminadas (Favoritos, Pendientes, Viendo y Vistas) más las personalizadas, la exploración del catálogo y un objetivo nuevo: recomendaciones fuera del chatbot (fila de la página de inicio y sugerencias en las listas). «Predicciones de compatibilidad» pasa a «estimar si un título encaja con sus gustos»: el chatbot responde «¿me va a gustar X?», pero no hay un puntaje de compatibilidad. Se quitan las fechas de 2026.
+- **Doc 02.** Cada ficha vuelve a ser una sola tabla, como en la plantilla original (ID, Nombre, …, Flujo Principal / Flujo Alternativo, Flujos de excepción, Observaciones). Las fichas se reescribieron con el comportamiento actual: registro en tres pasos y alta con Google (CU-001 y CU-003), estados del enlace de confirmación (CU-002), Inicio con sus filas y Explorar con filtros y orden (CU-008), sugerencias en las listas (CU-009), lupa con sugerencias y búsqueda por persona (CU-010), menú de Viendo y «Deshacer» (CU-011 y CU-012), «Mis reseñas» y reseñas de la comunidad (CU-015) y el restablecimiento completo (CU-020). Los anexos «Gestión de reseñas propias desde perfil», «Multiidioma» y «Perfil: país y plataformas» se integraron a los requerimientos y a las fichas. Se suma la sección 6, «Mejoras futuras» (perfil público, notificaciones, chats múltiples, aviso al Administrador y catálogo local como respaldo). La numeración RNF #1 a #17 no cambia; el RNF #5 y el #17 se redactaron sin términos técnicos.
+- **Doc 03.** Se corrigió la tabla Tiene, que tiene su propia clave primaria y una restricción de unicidad sobre (lista, producción), no una clave compuesta. Se describen las restricciones que faltaban: la calificación entre 1 y 10, un chat por usuario, la clave de las listas y el embedding listo con vector. También se agregaron las relaciones de Producción Audiovisual con sus traducciones y su embedding. El archivo de diagramas suma `fechaCreacion` en el embedding y pasa `avatarId` a SMALLINT. El diagrama de casos de uso suma a Google como actor de CU-001 y CU-003, asocia CU-007 directamente al usuario (se llega desde Preferencias, no desde el perfil) y nombra el actor de CU-021 como «tarea programada».
+
+Antes de quitar cada detalle de implementación (endpoints, migraciones, nombres de tareas, códigos de error), se verificó que estuviera en este registro o en `openspec/specs/`. Los que no figuraban en ninguno de los dos se conservaron en las fichas, redactados como reglas del sistema: 60 segundos entre reenvíos, 5 solicitudes de recuperación por día y 1000 caracteres por reseña. Las fechas de presentación (2025) no cambian.
+
+Archivos: `docs/01_Presentación Idea-Proyecto.docx.md`, `docs/02_Especificación de Requerimientos.md`, `docs/03_Modelos de Datos y de Diseño.md`, `docs/03_DiagramaCU.md`, `docs/03_DiagramaClases_DiagramaTablas.json` y este archivo.
+
 ---
 
 ## Infraestructura
