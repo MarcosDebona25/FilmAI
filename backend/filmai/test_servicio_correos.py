@@ -9,7 +9,13 @@ from django.test import SimpleTestCase, override_settings
 from filmai.correos.servicio import CASOS, enviar_correo
 
 
-@override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
+# `CORREOS_URL_LOGO` vacío: el `.env` local puede traer una URL pública del logo y
+# estos tests esperan el que sirve `FRONTEND_URL`, como en el CI. Los que prueban
+# la URL propia la fijan ellos mismos.
+@override_settings(
+    EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend",
+    CORREOS_URL_LOGO="",
+)
 class ServicioCorreosTests(SimpleTestCase):
     def setUp(self):
         mail.outbox.clear()

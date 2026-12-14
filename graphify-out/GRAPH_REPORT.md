@@ -1,7 +1,7 @@
-# Graph Report - resenas-delimitadas  (2026-12-14)
+# Graph Report - correos-sin-env  (2026-12-14)
 
 ## Corpus Check
-- 842 files · ~859,423 words
+- 842 files · ~859,547 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `11553f37`
+- Built from commit: `8a162cba`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -1736,9 +1736,9 @@ Nodes (4): Requirement: Recommendation searches skip weak titles and talk shows,
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `AppConfig` connect `AppConfig` to `next-intl`, `@playwright/test`?**
-  _High betweenness centrality (0.200) - this node is a cross-community bridge._
+  _High betweenness centrality (0.195) - this node is a cross-community bridge._
 - **Why does `AppLocale` connect `next-intl` to `date-field.test.tsx`, `format.ts`, `ListDetailView.tsx`, `AppConfig`, `api.ts`, `config.ts`, `vitest`, `@playwright/test`?**
-  _High betweenness centrality (0.171) - this node is a cross-community bridge._
+  _High betweenness centrality (0.166) - this node is a cross-community bridge._
 - **Why does `UsuarioFactory` connect `UsuarioFactory` to `TestCase`, `ClaveDeConfirmacionEnLogsTests`, `CalificacionYReglaDeVistasTests`, `PerfilPaisTests`, `ProduccionAudiovisual`, `ComandoGoldenTests`, `chatbot/views.py`, `recortar`, `refrescar_vencidos`, `django_conf`, `listas/views.py`, `_Base`, `RestriccionesClaveTests`, `test_seguridad_pendientes.py`, `CasosConHistorialTests`, `TitulosPorIdiomaTests`, `TipoProduccion`, `ErroresGoogleTests`, `.rafaga`, `._resena`, `LoginDeLaAppTests`, `GoogleOAuthTests`, `pedir`, `Usuario`, `tests_sse.py`, `.correr`, `liberar_pendientes_vencidas`, `LoginDualTests`, `ListasEndpointsTests`, `IngresoDocumentacionTests`, `QueriesNoCrecenConLasFilasTests`, `usuarios/seed_masivo.py`, `BaseTools`, `ProvidersViewTests`, `ErroresContrasenaTests`, `RutasSinBarraTests`, `.poblar`, `listas/tests_sugerencias.py`, `TMDBClient`, `MisResenasFiltrosTests`, `._calificar`, `tests_orquestador.py`, `RenovacionBorraCookiesTests`, `.url`, `LimiteLoginAdminTests`, `PerfilTests`, `ArmarPerfilTests`, `IdiomaDelDestinatarioTests`, `._calificacion_existente`, `ResenaModeradaTests`, `MisListasTests`, `AdminStaffParcialTests`, `Resultado`, `RelojJWTTests`, `Texto`, `CodigosValidacionListasTests`, `HistorialTests`, `EndpointEstadoTests`, `CorreosContratoTests`, `PrepararChatTests`, `tests_tools.py`, `ContrasenaTests`, `UsuarioPerfilSerializer`, `CorreoNoEncoladoTests`, `RecuperarContrasenaTests`, `ContratoErroresAPITests`, `PerfilTests`, `ResenaAdminTests`, `.setUp`, `VistasSacaDePendientesTests`?**
   _High betweenness centrality (0.131) - this node is a cross-community bridge._
 - **Are the 126 inferred relationships involving `UsuarioFactory` (e.g. with `CalificacionFactory` and `ResenaAdminTests`) actually correct?**
