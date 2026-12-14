@@ -1,77 +1,77 @@
 # Graph Report - FilmAI  (2026-12-14)
 
 ## Corpus Check
-- 842 files · ~856,710 words
+- 842 files · ~857,195 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 10277 nodes · 24794 edges · 401 communities (284 shown, 93 thin omitted)
+- 10277 nodes · 24797 edges · 427 communities (287 shown, 116 thin omitted)
 - Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 1652 edges (avg confidence: 0.92)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `eca5d9a7`
+- Built from commit: `492c14ba`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - live-browser.js
 - resumeSession
-- MyReviewsView.tsx
+- Command
 - el
 - setLiveState
 - initPageChat
 - UsuarioFactory
 - format.ts
-- traducciones.py
-- marcadores.py
+- similares.py
+- MyReviewsView.tsx
 - ListDetailView.tsx
 - TMDBClientCache
-- next-intl
+- react
 - initGlobalBar
 - materializar
-- similares.py
+- materialization.py
 - Resultado
 - Requirements
 - recortar
 - reviews.py
 - patch
-- BajaCuentaTests
+- ListaFactory
 - New visual work (new-work flow)
-- ._service
+- listas/views.py
 - Usuario
 - $impeccable harden
 - impeccable/SKILL.md
 - validate-findings.cjs
 - ValidadoresContrasenaTests
 - Requirements
-- vector_a
+- .produccion
 - $impeccable doctor
 - resolveLiveInjectionAnchor
 - handleManualEditActivity
-- agregar_codigo_exito
+- api.ts
 - $impeccable live (interactive variant mode)
 - .correr
-- email_backends.py
+- ErrorDeProveedor
 - Catalog of 33 AI writing patterns (content, language, style, communication, filler)
 - plataformas
 - components.json
 - craft-floor.md
-- .correr
+- ActividadTests
 - SeedCatalogoTests
 - .tipo
 - Requirements
 - critique.md
 - ListasEndpointsTests
 - IngresoDocumentacionTests
-- explore.py
+- usuarios/views.py
 - vitest
 - ._calificar
 - SearchView.tsx
 - compilerOptions
 - createLiveBrowserSessionState
 - Requirements
-- google-auth.ts
+- ejecutar
 - API characterization capability
 - ErroresContrasenaTests
 - nombres.py
@@ -80,20 +80,20 @@
 - TMDBClient
 - createLiveBrowserDomHelpers
 - TitleActions.tsx
-- catalogo/tests.py
+- explore.py
 - CatalogoConRespaldo
 - Requirements
 - RenovacionBorraCookiesTests
 - Internationalization core capability
-- .url
+- vector_a
 - validate-coverage-ledger.cjs
 - Requirements
-- react
+- cn
 - .ok
 - tool
 - ArmarPerfilTests
 - Terms and Conditions
-- TMDB API v3 (referencia de endpoints)
+- 18/08/2026 — Arquitectura de retrieval del chatbot: tool calling + pgvector + BGE-M3
 - 13/09/2026 — Corrección de sintaxis en las rutas del catálogo
 - dependencies
 - Requirements
@@ -101,19 +101,19 @@
 - ._calificacion_existente
 - materializar_listado_en_segundo_plano
 - Términos y Condiciones
-- ContratoErroresAPITests
+- ._service
 - ref_next_intl_server
 - AdminStaffParcialTests
-- usuarios/views.py
-- GenerarVectorTests
+- usuarios/throttles.py
+- TestCase
 - simularCatalogo
 - Requirements
 - .ok
 - @playwright/test
 - CodigosValidacionListasTests
-- HomeView.tsx
+- SettingsPage
 - HistorialTests
-- VectorDelNombreTests
+- ._resena
 - CorreosContratoTests
 - live-browser-ignores.js
 - ancho-responsive.spec.ts
@@ -122,8 +122,8 @@
 - CorreoNoEncoladoTests
 - package.json
 - chat-calidad.spec.ts
-- settings.py
-- servicio_localizado
+- signals.py
+- Módulo 2 — Catálogo y Búsqueda (Gonza)
 - item_tmdb
 - Requirements
 - impeccable critique-storage (latest / close)
@@ -158,13 +158,13 @@
 - Honor prefers-reduced-motion
 - URL reflects state (deep-linkable filters/tabs/pagination)
 - ComandoGoldenTests
-- pelicula
+- .buscar
 - ErroresDeResendTests
 - refrescar_vencidos
 - anonimizar
 - _Brevo
 - Pantallas de autenticación (Login, Registro, Confirmación)
-- presupuesto.py
+- plazo_de_red
 - .rafaga
 - 04/09/2026 — Corrección de arranque DRF y chequeo end-to-end
 - 10/09/2026 — Grafo de conocimiento con graphify y directiva de actualización periódica
@@ -174,8 +174,8 @@
 - CatalogoThrottleTests
 - .titulos
 - ItemsDeListaTests
-- json
-- backfill_embeddings
+- django_core_cache
+- crear
 - LoginDualTests
 - cliente
 - FilmAI (idea-proyecto)
@@ -193,25 +193,25 @@
 - validate-coverage-ledger.test.cjs
 - FiltroDeMarcadoresTests
 - devDependencies
-- django_db
-- RegistroIdiomaTests
-- crear
-- ejecutar
+- django_db_models_deletion
+- settings.py
+- authentication.py
+- tests_tools.py
 - cargar_golden
-- MedicionDelTurnoTests
+- fragmento
 - navbar-fondo.test.tsx
 - errores/__init__.py
 - Dependencias Python del backend (requirements.txt)
 - PerfilTests
 - CodigosParametrosCatalogoTests
-- documentation.py
+- idioma_efectivo
 - vitest.config.mts
-- vector_semilla
+- eje
 - Validation, Structured Output, Verification, and Reporting
 - OrdenTodoTests
 - armar_sistema
 - ValidacionDeArgumentosTests
-- usuarios/admin.py
+- MedicionDelTurnoTests
 - openapi.py
 - MisListasTests
 - Cerrar un tramo
@@ -223,14 +223,14 @@
 - chatbot/tests_plazo.py
 - _mensaje
 - test_seguridad_clave_en_logs.py
-- test_seguridad_redis.py
+- CreditosEnRedisTests
 - tests_sin_poster.py
 - Desktop, Mobile, and Local IPC Hunting
 - onAnnotDown
-- EndpointEstadoTests
+- poner_estado
 - Requirements
-- IdentidadListaTests
-- B-02: LLM Service (tool calling)
+- Command
+- RespuestaCortadaTests
 - 0009_lista_viendo.py
 - CreditosTests
 - README de FilmAI
@@ -238,7 +238,7 @@
 - Product
 - TMDBFalso
 - scheduleAcceptCleanup
-- ContratoTests
+- 0005_lista_clave.py
 - api-simulada.ts
 - ConfiguracionRespaldoTests
 - enviar_correo
@@ -252,16 +252,16 @@
 - Layout base (Shell): navbar Inicio/Buscar/Listas + avatar
 - ExploreBase
 - Mis reseñas (ReviewCard)
-- SeedSoloResenasTests
+- CalificacionFactory
 - ClaveDeConfirmacionEnLogsTests
 - ResenaAdmin
 - Modal Calificar / Reseña (star widget 10 estrellas)
-- usuarios/serializers.py
-- recorte.py
+- MovieDetailView
+- AEstrenarTests
 - ContrasenaTests
 - ConfirmarCorreoTests
-- test_devolver_cupo.py
-- AEstrenarTests
+- DevolverCupoTests
+- ParamValidationTest
 - pagina
 - Pantallas de error (404, 500/timeout)
 - Perfil con edición inline
@@ -270,14 +270,14 @@
 - CatalogoFalso
 - modern-screenshot.umd.js
 - Memory Safety, Binary, and Kernel Hunting
-- RedisCacheConSerializadorTests
+- PromptDeMarcadoresTests
 - Preferencias (tema, privacidad, notificaciones, baja)
-- RestriccionesClaveTests
-- ProduccionEmbeddingModelTests
+- construir_texto_canonico
+- json
 - Sección Listas (vista general, detalle, modales)
-- ProduccionAudiovisualFactory
-- EntrypointSuperusuarioTests
-- Módulo 2 — Catálogo y Búsqueda (Gonza)
+- RedisCacheConSerializadorTests
+- RestriccionesClaveTests
+- AD-01': Configurar Django Admin
 - ResendBackend
 - Vulnerability Hunting
 - CasosConHistorialTests
@@ -287,28 +287,28 @@
 - access-screens.test.tsx
 - OrdenEnMemoriaTests
 - ErroresPerfilTests
-- contar_llamadas
+- CalificarIdInexistenteTests
 - GoogleOAuthTests
 - scripts
 - UsuarioAdmin
 - pedir
 - tests_sse.py
 - revision-correos/README.md
-- test_seguridad_infra.py
+- EntrypointSuperusuarioTests
 - Requirement: Placement
-- api.ts
+- ApiError
 - Requirements
 - cuota_nocturna
 - Command
-- A-06: Google OAuth
-- ComposeRedisTests
-- Command
-- _planificar
+- Módulo 1 — Autenticación (Marcos)
+- contar_llamadas
+- ProvidersViewTests
+- EntrypointSuperusuarioTests
 - BuscarPorPersonaTests
 - PrepararTests
 - LimitesDeLosEsquemasTests
 - Requirements
-- Módulo 0 — Fundación
+- Módulo 7 — Polish y Calidad (Gonza)
 - commit-msg
 - importar_settings
 - MisResenasFiltrosTests
@@ -325,23 +325,23 @@
 - eslint.config.mjs
 - LimiteLoginAdminTests
 - anio
-- ResenaCursorPagination
+- CursorConTotal
 - ref_node_fs
 - ComandoChatearTests
-- mezclar_con_pesos
-- CountrySelect
+- materializar_mostradas
+- ComposeRedisTests
 - Cómo se conecta el chatbot
 - Módulo 4 — Perfil y Preferencias (Gonza)
 - IdiomaDelDestinatarioTests
 - HTTP-Protocol and Authentication Hunting
 - preflightJsonText
-- ProveedorLLM
+- ProduccionAudiovisualFactory
 - Usar multiidioma en FilmAI
 - Job backend: Ruff + tests Django
 - .contexto
 - es_relevante
 - RedisFalso
-- AD-01': Configurar Django Admin
+- catalogo/migrations/0001_initial.py
 - RelojJWTTests
 - VentanaTests
 - QueriesNoCrecenConLasFilasTests
@@ -350,43 +350,69 @@
 - Regla 6: .agents/skills/ es la única fuente de skills
 - _Medicion
 - Requirements
-- .vecinas
+- TopeDeSemillasDeVistasTests
+- chatbot/views.py
+- _BaseRecomendado
+- .send_mail
 - Visualize: direction comps & asset production (impeccable reference)
 - CU-001: Crear cuenta de usuario
 - ErroresTests
 - Supply Chain and Release Hunting
 - 22/08/2026 — Refresh token fuera de localStorage
 - CorteEnBuscarTests
-- listas/views.py
+- ErrorValidacion
 - alta-google.spec.ts
-- pruebas.py
-- tests_tools.py
+- EjecutorConSobre
+- Command
+- CountrySelect
 - MigracionIdiomaTests
 - acceso.spec.ts
 - test_nombres_reservados.py
+- _recortar_recomendados
 - Security Audit
-- .is_active
+- RutasSinBarraTests
 - Responder
+- ServicioFalso
+- ContratoEnumsTests
 - tests_golden/README.md
+- _gustos
 - VerificarTests
+- Command
 - TopeDeCacheTests
-- ProvidersViewTests
-- chatbot/views.py
+- .is_active
+- AvataresView
+- 0007_unaccent.py
+- 0004_calificadas_en_vistas.py
 - Requirement: Suggestions band
 - TextoTests
+- 0007_lista_orden.py
 - RegistroPaisTests
 - TopesDeCorreoFijadosTests
-- TitulosPorIdiomaTests
+- 0002_remove_usuario_is_active.py
+- 0006_normalizar_nombres.py
 - next.config.ts
-- scroll-al-navegar.test.tsx
+- 0010_usuario_pais.py
+- 0005_produccionaudiovisual_fecha_enriquecimiento.py
+- .moderada
+- chatbot/migrations/0001_initial.py
+- 0003_chat_unico_por_usuario_mvp.py
+- 0004_mensaje_texto_ayuda.py
 - orquestador.py
 - field-border-contrast.test.ts
 - TransporteDeRedisTests
-- CalificarIdInexistenteTests
+- 0005_mensaje_tarjetas.py
+- listas/migrations/0001_initial.py
 - Command
-- filmai/urls.py
+- Command
+- obtener_avatar
 - ProduccionAudiovisual
+- 0003_alter_usuario_nombre_usuario.py
+- 0004_alter_usuario_avatar_id_alter_usuario_correo_and_more.py
+- usuarios/serializers.py
 - ATTACK-CLASSES.md
+- 0007_usuario_idioma.py
+- 0008_fecha_aceptacion_terminos.py
+- 0009_remove_usuario_tema.py
 - catalogo/views.py
 - UsuarioManager
 - esquemas.py
@@ -402,20 +428,20 @@
 6. `react` - 99 edges
 7. `ProduccionAudiovisualFactory` - 97 edges
 8. `Tiene` - 93 edges
-9. `next-intl` - 86 edges
-10. `vitest` - 86 edges
+9. `cn()` - 86 edges
+10. `next-intl` - 86 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Pagination passthrough` --references--> `TMDBClientCache`  [INFERRED]
   openspec/specs/tmdb-endpoints/spec.md → backend/catalogo/cache.py
-- `TMDBClient` --implements--> `Configuration`  [INFERRED]
-  backend/catalogo/client.py → openspec/specs/tmdb-client/spec.md
-- `TMDBClient` --implements--> `Search`  [INFERRED]
-  backend/catalogo/client.py → openspec/specs/tmdb-client/spec.md
-- `TMDBClient` --implements--> `Thin Client`  [INFERRED]
-  backend/catalogo/client.py → openspec/specs/tmdb-client/spec.md
 - `TMDB API (catálogo, búsqueda, tendencias)` --references--> `TMDBClient`  [INFERRED]
   README.md → backend/catalogo/client.py
+- `ProduccionEmbedding` --implements--> `Database-level invariants`  [INFERRED]
+  backend/catalogo/models.py → openspec/specs/embedding-infrastructure/spec.md
+- `tmdb_a_dominio()` --implements--> `TMDB field mapping table`  [INFERRED]
+  backend/catalogo/services/adapter.py → openspec/specs/catalog-materialization/spec.md
+- `Ejemplo de diagrama: celery-beat → Redis DB 1 → celery-worker → TMDB (HTTP) / Postgres (SQL)` --conceptually_related_to--> `sync_catalogo_diaria()`  [INFERRED]
+  .agents/skills/explicar-al-implementar/SKILL.md → backend/catalogo/tasks.py
 
 ## Import Cycles
 - None detected.
@@ -436,7 +462,7 @@
 - **Flujo materialización → embedding pending → worker → ready/failed** — backend_catalogo_services_materialization_materializar, backend_catalogo_services_materialization_encolar_embedding, backend_catalogo_tasks_generar_embedding, backend_catalogo_services_embeddings_generar_vector, backend_catalogo_models_produccionembedding, backend_catalogo_models_estadoembedding, docs_decisiones_embeddings_asincronos_con_celery_e_idempotencia, docs_decisiones_c_04a_adelanta_la_infraestructura_minima_de_embeddings, docs_decisiones_c_04a_completa_materializar_y_politica_de_fallo, docs_05_plan_de_desarrollo_c_04a [INFERRED 0.95]
 - **Sync diaria C-04b: refresco por /changes, descubrimiento y backfill** — backend_catalogo_tasks_sync_catalogo_diaria, backend_catalogo_tasks_ids_cambiados, backend_catalogo_client_tmdbclient_get_changes, backend_catalogo_tasks_backfill_embeddings, backend_catalogo_services_materialization_materializar, backend_catalogo_services_materialization_necesita_enriquecimiento, docs_decisiones_c_04b_la_sync_escribe_por_materializar_y_frescura_explicita, docs_decisiones_la_frescura_la_responde_tmdb_no_una_ventana_de_tiempo, docs_decisiones_la_sync_refresca_antes_de_descubrir, docs_decisiones_zona_horaria_de_celery_y_backfill_cierra_c_04b, docs_05_plan_de_desarrollo_c_04b, docs_02_especificaci_n_de_requerimientos_cu_021 [INFERRED 0.95]
 
-## Communities (401 total, 93 thin omitted)
+## Communities (427 total, 116 thin omitted)
 
 ### Community 0 - "live-browser.js"
 Cohesion: 0.03
@@ -446,9 +472,9 @@ Nodes (123): addManualContextText(), applyGlobalBarLabelState(), applyPlaceholde
 Cohesion: 0.06
 Nodes (87): applyParamDefaults(), applyParamValue(), applyPlaceholderDimensions(), applySavedSessionMeta(), clampVariantIndex(), clearHandled(), closedClipPath(), closeTunePopover() (+79 more)
 
-### Community 2 - "MyReviewsView.tsx"
-Cohesion: 0.07
-Nodes (50): SegmentedPills(), SheetFooter(), SheetHeader(), FiltersSheet(), AccionResena, Datos, MyReviewsView(), borrarTexto() (+42 more)
+### Community 2 - "Command"
+Cohesion: 0.09
+Nodes (19): Combinacion, _combinaciones(), Command, _decadas(), BaseCommand, NamedTuple, Recorre `discover` en round-robin: página 1 de todas, después la 2... Es un…, Una celda del muestreo: un género de un tipo en una década. (+11 more)
 
 ### Community 3 - "el"
 Cohesion: 0.07
@@ -463,44 +489,44 @@ Cohesion: 0.08
 Nodes (53): armPageChatForTyping(), attachSteerFocusDebug(), attachSteerFocusGuard(), buildSteerProcessingDots(), buildSteerQueueHint(), clearSteerAwaitTimer(), clearSteerFocusRecoverTimer(), collapsePageChat() (+45 more)
 
 ### Community 6 - "UsuarioFactory"
-Cohesion: 0.01
-Nodes (83): TestCase, ResenaAdminTests, UsuarioAdminTests, CodigosResenasTests, _campos_con_error(), CatalogoIdFueraDeRangoTests, LecturasIdFueraDeRangoTests, TestCase (+75 more)
+Cohesion: 0.02
+Nodes (69): TestCase, ResenaAdminTests, UsuarioAdminTests, _campos_con_error(), CatalogoIdFueraDeRangoTests, LecturasIdFueraDeRangoTests, TestCase, Las lecturas validan el mismo rango: 400 con el campo, no un 404 mudo. (+61 more)
 
 ### Community 7 - "format.ts"
-Cohesion: 0.04
-Nodes (82): cambiarContrasena(), guardar(), decodificarParametro(), EnlaceInvalido, Estado, RestablecerContrasenaPage(), onSubmit(), validarEnBlur() (+74 more)
-
-### Community 8 - "traducciones.py"
 Cohesion: 0.05
-Nodes (34): Command, BaseCommand, Completa `generos_ids` y las traducciones de las producciones ya guardadas., Capa de servicios del catálogo. Lógica de dominio que no pertenece ni a las…, guardar_traducciones(), idiomas_traducidos(), Idiomas de aplicación que se guardan aparte del canónico (inglés)., Guarda título, sinopsis y póster en cada idioma no canónico. Un fallo acá no… (+26 more)
+Nodes (76): PerfilPage(), cambiarCampo(), cambiarContrasena(), campoDeLectura(), campoEditable(), enviarEnlace(), guardar(), salir() (+68 more)
 
-### Community 9 - "marcadores.py"
+### Community 8 - "similares.py"
+Cohesion: 0.02
+Nodes (125): get_redis(), crear_http_client(), Arma el `httpx.Client` hacia TMDB, con conexiones que duran 60 s ociosas. Un…, EstadoEmbedding, ProduccionEmbedding, Ciclo de vida del embedding (decisión 08/09/2026). `pending` → `processing` →…, Representación semántica de una producción para búsqueda por similitud. Se crea…, que_queda() (+117 more)
+
+### Community 9 - "MyReviewsView.tsx"
 Cohesion: 0.07
-Nodes (28): _cola_incompleta(), _coleccion_de(), _colecciones_de(), _es_parte_de_otro_titulo(), FiltroDeMarcadores, _nombres(), _normalizar(), _normalizar_con_mapa() (+20 more)
+Nodes (50): SegmentedPills(), SheetFooter(), SheetHeader(), FiltersSheet(), AccionResena, Datos, MyReviewsView(), borrarTexto() (+42 more)
 
 ### Community 10 - "ListDetailView.tsx"
 Cohesion: 0.04
-Nodes (97): PerfilPage(), cambiarCampo(), campoDeLectura(), campoEditable(), enviarEnlace(), salir(), SettingsPage(), cambiar() (+89 more)
+Nodes (88): Accion, AVISO_AGREGADA, Calificando, Datos, ListDetailView(), cambiar(), elegirDelMenu(), eliminar() (+80 more)
 
 ### Community 11 - "TMDBClientCache"
 Cohesion: 0.03
-Nodes (38): _clave_respaldo(), ¿La copia guardada todavía vale como respuesta normal? Solo importa en los…, La última respuesta guardada, si TMDB no está disponible; si no, None., ¿Ya pasaron 5 minutos desde el último aviso de respaldo de este endpoint?, TMDBClientCache, SimpleTestCase, Las seis rutas públicas seleccionan idioma con pesos y regiones., Dos clientes HTTP ven su idioma sin repetir llamadas al proveedor. (+30 more)
+Nodes (28): _clave_respaldo(), ¿La copia guardada todavía vale como respuesta normal? Solo importa en los…, La última respuesta guardada, si TMDB no está disponible; si no, None., ¿Ya pasaron 5 minutos desde el último aviso de respaldo de este endpoint?, TMDBClientCache, SimpleTestCase, Las seis rutas públicas seleccionan idioma con pesos y regiones., Dos clientes HTTP ven su idioma sin repetir llamadas al proveedor. (+20 more)
 
-### Community 12 - "next-intl"
+### Community 12 - "react"
 Cohesion: 0.03
-Nodes (124): Campo, CAMPOS, Paso, PRIMER_CAMPO, ConfirmarCorreoPage(), Estado, ExpiredLink(), onResend() (+116 more)
+Nodes (122): Campo, CAMPOS, Paso, PRIMER_CAMPO, ConfirmarCorreoPage(), Estado, ExpiredLink(), onResend() (+114 more)
 
 ### Community 13 - "initGlobalBar"
 Cohesion: 0.09
 Nodes (39): agentHasWorkInFlight(), agentStatusText(), barPaletteForTheme(), brandMarkSvg(), buildDesignHeader(), buildParamsPanel(), cursorForInsertAxis(), designPanelCss() (+31 more)
 
 ### Community 14 - "materializar"
-Cohesion: 0.05
-Nodes (29): _descartar_cascaron(), materializar(), Garantiza que la producción exista en la base con su embedding encolado. Recibe…, Borra la fila vacía de un id que TMDB no conoce (auditoría F7). Sin esto,…, MaterializarIdInexistenteTests, Qué deja `materializar()` en la base cuando TMDB no tiene el id., MaterializacionConTraduccionesTests, MaterializacionBase (+21 more)
+Cohesion: 0.04
+Nodes (34): _descartar_cascaron(), materializar(), Garantiza que la producción exista en la base con su embedding encolado. Recibe…, Borra la fila vacía de un id que TMDB no conoce (auditoría F7). Sin esto,…, materializar_produccion(), shared_task, Materializa en el worker lo que se abrió en una ficha (C-04a, 14/10/2026). La…, MaterializarIdInexistenteTests (+26 more)
 
-### Community 15 - "similares.py"
-Cohesion: 0.03
-Nodes (93): Migration, EstadoEmbedding, ProduccionEmbedding, ProduccionTraduccion, Textos de una producción en un idioma distinto del canónico (inglés).…, Ciclo de vida del embedding (decisión 08/09/2026). `pending` → `processing` →…, Representación semántica de una producción para búsqueda por similitud. Se crea…, Dentro del bloque, el pedido puede hacer como mucho `maximo` llamadas más. Es… (+85 more)
+### Community 15 - "materialization.py"
+Cohesion: 0.04
+Nodes (58): Command, BaseCommand, Completa `generos_ids` y las traducciones de las producciones ya guardadas., Seed inicial del catálogo (C-04c): `python manage.py seed_catalogo`. La sync…, ProduccionTraduccion, Textos de una producción en un idioma distinto del canónico (inglés).…, dominio_a_tmdb(), Traducción entre el vocabulario de TMDB y el del dominio (C-04a). TMDB dice… (+50 more)
 
 ### Community 16 - "Resultado"
 Cohesion: 0.10
@@ -516,27 +542,27 @@ Nodes (17): La corrida de la noche. Devuelve cuántos mensajes y chats reescribi
 
 ### Community 19 - "reviews.py"
 Cohesion: 0.06
-Nodes (47): CalificacionDuplicada, APIException, Un usuario califica una misma producción una sola vez (CU-015). Existe el…, El texto de una reseña moderada no se edita ni se borra (F10, auditoría). Un…, ResenaModerada, _calificacion_propia(), CalificacionDetailView, CalificacionesView (+39 more)
+Nodes (46): CalificacionDuplicada, APIException, Un usuario califica una misma producción una sola vez (CU-015). Existe el…, El texto de una reseña moderada no se edita ni se borra (F10, auditoría). Un…, ResenaModerada, _calificacion_propia(), CalificacionDetailView, CalificacionesView (+38 more)
 
 ### Community 20 - "patch"
 Cohesion: 0.04
-Nodes (24): generar_embedding(), Genera el vector semántico de una producción ya materializada. Nunca lanza: si…, BackfillIntegracionTests, ClavesFrescasTests, EndpointIntegrationTest, GenerarEmbeddingTaskTests, ParamValidationTest, override_settings (+16 more)
+Nodes (29): backfill_embeddings(), generar_embedding(), Recupera el trabajo de embeddings que quedó sin completar (C-04b).…, Genera el vector semántico de una producción ya materializada. Nunca lanza: si…, BackfillEmbeddingsTests, BackfillIntegracionTests, ClavesFrescasTests, EndpointIntegrationTest (+21 more)
 
-### Community 21 - "BajaCuentaTests"
-Cohesion: 0.07
-Nodes (18): BajaCuentaTests, EstadoCuentaTests, PreferenciasTests, TestCase, El navegador necesita CSRF para cambiar preferencias., Solo activa permite cualquiera de los cinco caminos de autenticación., Cambiar el correo en Google no crea otro usuario ni sobrescribe el perfil., Un enlace de activación todavía válido no puede revertir una baja. (+10 more)
+### Community 21 - "ListaFactory"
+Cohesion: 0.05
+Nodes (24): EscriturasQueMaterializanTests, Calificar y agregar a una lista materializan en el mismo pedido (26/10/2026).…, BaseSimilares, TestCase, Crea producciones con su vector. Por defecto pasan el piso de calidad (D-5)., ListaFactory, Meta, _Base (+16 more)
 
 ### Community 22 - "New visual work (new-work flow)"
 Cohesion: 0.10
 Nodes (46): android.md (Android platform reference), craft-floor.md (Refuse list and craft floors), Build wins over direction contract, Impeccable Documenter (inline degraded role), Not-canonized defects line, Disposition vocabulary (recapture/rebuild/fix/ship), Check 0: Evidence (capture validity), Fidelity element matrix (TYPE / MATERIAL / GROUND rows) (+38 more)
 
-### Community 23 - "._service"
-Cohesion: 0.12
-Nodes (19): con_poster(), Una copia del listado de TMDB sin los títulos sin póster. No toca `total_pages`…, materializar_en_segundo_plano(), Variante de las vistas de detalle: quien abre la ficha no espera a TMDB. Si la…, _error_param(), ExploreView, _float_param(), _id_tmdb() (+11 more)
+### Community 23 - "listas/views.py"
+Cohesion: 0.03
+Nodes (81): `"movie"` → `TipoProduccion.PELICULA`, `"tv"` → `TipoProduccion.SERIE`. Lanza…, tmdb_a_dominio(), Mapa entre idioma efectivo de aplicación y variante del proveedor., Pares `(id_tmdb, tipo de TMDB)` de lo que el usuario ya conoce: «Vistas» y…, vistos(), La tarjeta de un título del catálogo, con la forma de un ítem de lista., _tarjeta_local(), campos_en_ingles() (+73 more)
 
 ### Community 24 - "Usuario"
-Cohesion: 0.05
-Nodes (37): AbstractBaseUser, Paquete del proyecto Django. Importar la app de Celery acá hace que quede…, Meta, Cliente de la plataforma y, según sus flags, administrador del panel., Usuario, liberar_pendientes_vencidas(), pendientes_vencidas(), Vencimiento de las cuentas pendientes de confirmación (F4 de la auditoría). Una… (+29 more)
+Cohesion: 0.04
+Nodes (49): AbstractBaseUser, Paquete del proyecto Django. Importar la app de Celery acá hace que quede…, Command, BaseCommand, Meta, Cliente de la plataforma y, según sus flags, administrador del panel., Usuario, liberar_pendientes_vencidas() (+41 more)
 
 ### Community 25 - "$impeccable harden"
 Cohesion: 0.09
@@ -558,7 +584,7 @@ Nodes (15): Tests unitarios para las políticas de contraseña de FilmAI. Verifi
 Cohesion: 0.06
 Nodes (30): Purpose, Requirement: Caches stay under 6 months, Requirement: Catalog rows are refreshed before 6 months, Requirement: Chat cards keep TMDB content for at most 6 months, Requirement: Credits section with the exact notice, Requirement: Only the approved names, Requirement: Recorded basis for AI use, Requirement: Respectful API use (+22 more)
 
-### Community 30 - "vector_a"
+### Community 30 - ".produccion"
 Cohesion: 0.13
 Nodes (11): candidatos(), Los `limite` títulos más cercanos a `vector`, del más cercano al más lejano.…, ArmarPoolTests, CandidatosTests, Los vecinos más cercanos al vector semilla, con las semillas afuera., `cantidad` producciones, cada una un poco más lejos que la anterior., La trampa de HNSW con `WHERE`. El índice mira `ef_search` candidatos y recién…, De las semillas al pool: locales cercanos, relleno de TMDB y locales lejanos. (+3 more)
 
@@ -574,9 +600,9 @@ Nodes (19): buildSvelteExpressionTextMap(), buildSveltePropValuesFromLiveElement
 Cohesion: 0.16
 Nodes (26): clearStoredManualApplyState(), fetchPendingCount(), handleManualEditActivity(), hasTextRows(), hidePendingApplyDock(), manualApplyLoadingText(), manualApplyStateKey(), manualEditEventForCurrentPage() (+18 more)
 
-### Community 34 - "agregar_codigo_exito"
-Cohesion: 0.07
-Nodes (20): agregar_codigo_exito(), Emite el código de éxito y preserva datos de máquina sin textos heredados., Solicitud de restablecimiento sin revelar si un correo está registrado., RecuperarContrasenaSerializer, TestCase, RutasSinBarraTests, con_codigo_exito(), ConfirmarCorreoView (+12 more)
+### Community 34 - "api.ts"
+Cohesion: 0.05
+Nodes (59): CompletarGooglePage(), campoInvalido(), irA(), mostrar(), onBack(), onGoogle(), onSubmit(), validarCampo() (+51 more)
 
 ### Community 35 - "$impeccable live (interactive variant mode)"
 Cohesion: 0.10
@@ -584,9 +610,9 @@ Nodes (37): Canonical JSON result (done/partial/error), Entry Atomicity, Impecca
 
 ### Community 36 - ".correr"
 Cohesion: 0.05
-Nodes (23): Las tarjetas de la respuesta, sin dos películas de la misma saga. Recibe los…, una_parte_por_saga(), BaseMarcadores, consultados(), MarcadoresEnElTurnoTests, Los marcadores `[[n]]`: cómo el modelo elige qué títulos llevan tarjeta. El…, Las sagas conectadas al orquestador: tarjetas, log y texto., El filtro conectado al orquestador: lo que sale por SSE y lo que se guarda. (+15 more)
+Nodes (20): BaseMarcadores, consultados(), MarcadoresEnElTurnoTests, Las sagas conectadas al orquestador: tarjetas, log y texto., El filtro conectado al orquestador: lo que sale por SSE y lo que se guarda., Los marcadores reemplazan a la tool `mostrar_tarjetas` y a la red de #189., Una tarjeta como queda en `Mensaje.tarjetas`., «¿Y las tarjetas?»: las del último mensaje del asistente son candidatas. (+12 more)
 
-### Community 37 - "email_backends.py"
+### Community 37 - "ErrorDeProveedor"
 Cohesion: 0.06
 Nodes (28): _BackendPorProveedores, _destinatarios(), EnvioFallido, ErrorDeProveedor, _es_transitorio(), _extraer_html(), Exception, Backends de email de Django: Resend, Brevo y Resend con Brevo de respaldo.… (+20 more)
 
@@ -606,9 +632,9 @@ Nodes (21): aliases, components, hooks, lib, ui, utils, iconLibrary, menuAccent 
 Cohesion: 0.11
 Nodes (22): Avoid animating width/height/top/left/margins; use FLIP, transforms or grid; bound blur/filter/shadow; will-change only during known animation, Choose animated properties by what the transition communicates (continuity, focus/depth, reveal, material, state), Motion thesis: focal moment, continuity, feedback, budget, Every web animation needs a prefers-reduced-motion path with an intentional alternative, Timing bands 100–150 / 150–300 / 300–500 / 500–800 ms; exit faster than entrance; cubic-bezier(0.16, 1, 0.3, 1), Visitor mode for motion: Persuade/Experience may let motion carry the voice; Operate/Read keep transitions fast, Audit Health Score: 5 dimensions × 0–4 = /20 (A11y, Performance, Theming, Responsive, Implementation Integrity) with rating bands, A11y check: prefers-reduced-motion needs an intentional alternative; flag a global 0.01ms kill (+14 more)
 
-### Community 42 - ".correr"
-Cohesion: 0.06
-Nodes (23): CantidadTests, crear_catalogo(), IdempotenciaYDeterminismoTests, TestCase, Sin corpus, las reseñas salen del archivo de plantillas por género., Sin corpus ni plantillas por género, sale de las de seed_real., Con corpus completo, el texto es uno de los de esa entrada., Una entrada del corpus sin textos no se usa: se cae a las plantillas. (+15 more)
+### Community 42 - "ActividadTests"
+Cohesion: 0.04
+Nodes (30): ActividadTests, CantidadTests, crear_catalogo(), IdempotenciaYDeterminismoTests, TestCase, Calificada ⇒ Vistas; Favoritos solo ≥ 9; un solo estado por título., Notas enteras de 1 a 10 y al menos 3 calificaciones por cuenta activa., Algunas cuentas tienen exactamente 2 listas personalizadas con títulos. (+22 more)
 
 ### Community 43 - "SeedCatalogoTests"
 Cohesion: 0.18
@@ -630,21 +656,21 @@ Nodes (37): Implementation Integrity verdict (start here): coherent product-spec
 Cohesion: 0.08
 Nodes (18): ListasEndpointsTests, patch, Los nombres naturales se guardan consistentes para la unicidad., Evita dos cards que para el usuario representan la misma lista., El límite se aplica tras normalizar y tampoco se admiten guiones., La API sostiene la regla incluso si un cliente evita el menú UI., Renombrar no altera los ítems ni entrega contadores engañosos., CU-012 exige borrar permanentemente la lista y sus relaciones. (+10 more)
 
-### Community 49 - "explore.py"
-Cohesion: 0.08
-Nodes (43): PersonaNoEncontrada, `explore/?persona=` con un id que TMDB no conoce (p. ej. una persona borrada).…, con_contexto(), `funcion` envuelta para correr en un hilo con el contexto del pedido. Los hilos…, _alternar(), anio_actual(), _clave_orden(), con_corte() (+35 more)
+### Community 49 - "usuarios/views.py"
+Cohesion: 0.07
+Nodes (36): allauth_account_internal_flows_email_verification, allauth_socialaccount_providers_oauth2_client, agregar_codigo_exito(), Emite el código de éxito y preserva datos de máquina sin textos heredados., LenientJWTCookieAuthentication, Variante que no revienta si la cookie JWT es inválida o está vencida.…, Solicitud de restablecimiento sin revelar si un correo está registrado., RecuperarContrasenaSerializer (+28 more)
 
 ### Community 50 - "vitest"
 Cohesion: 0.02
-Nodes (112): useNavigationGuard(), PaginaSugerencias, frontend_messages_en_common, frontend_messages_es_common, avatars, barra(), catalogoAvatares, confirmacion() (+104 more)
+Nodes (133): NavigationGuard(), PaginaSugerencias, limpiarCacheSugerencias(), limpiarCacheCatalogo(), frontend_messages_en_common, frontend_messages_es_common, avatars, barra() (+125 more)
 
 ### Community 51 - "._calificar"
 Cohesion: 0.16
 Nodes (6): Qué se le pide a TMDB a partir de lo que el usuario calificó., Qué vuelve: forma de cada item, exclusiones, mezcla y tope., Los nombres de los géneros usados, para el subtítulo de la fila., RecomendadoConsultaATMDBTests, RecomendadoGenerosTests, RecomendadoResultadosTests
 
 ### Community 52 - "SearchView.tsx"
-Cohesion: 0.04
-Nodes (96): CAMPO_BUSQUEDA, MediaCardSkeleton(), Generos, GENEROS_COMUNES, mensaje(), Pagina, PersonaFiltrada, SearchView() (+88 more)
+Cohesion: 0.05
+Nodes (84): CAMPO_BUSQUEDA, Generos, GENEROS_COMUNES, mensaje(), Pagina, PersonaFiltrada, SearchView(), alApretar() (+76 more)
 
 ### Community 53 - "compilerOptions"
 Cohesion: 0.10
@@ -658,9 +684,9 @@ Nodes (15): createLiveBrowserSessionState(), clearHandled(), clearScrollY(), cle
 Cohesion: 0.08
 Nodes (24): Error contract capability, General and domain codes, Implementation progress, Implementation status (OT-34, 08/10/2026), Purpose and evidence, Requirement: Catalog as the sole production source, Requirement: Code-bearing successful responses, Requirement: Debug is conditional (+16 more)
 
-### Community 56 - "google-auth.ts"
-Cohesion: 0.13
-Nodes (25): CompletarGooglePage(), campoInvalido(), irA(), mostrar(), onBack(), onGoogle(), onSubmit(), validarCampo() (+17 more)
+### Community 56 - "ejecutar"
+Cohesion: 0.15
+Nodes (10): FormaDeLosResultadosTests, pelicula(), serie(), VistasTests, _campo_de(), ejecutar(), _primer_error(), El error de `jsonschema` más útil de los argumentos, o `None` si están bien. (+2 more)
 
 ### Community 57 - "API characterization capability"
 Cohesion: 0.22
@@ -684,19 +710,19 @@ Nodes (22): Purpose, Requirement: Actions, Requirement: More like this title, Re
 
 ### Community 62 - "TMDBClient"
 Cohesion: 0.03
-Nodes (90): De la respuesta de créditos de TMDB, solo lo que lee el proyecto. TMDB devuelve…, ¿El fallo es de TMDB y no de lo que se pidió? Un 404 o un 400 dicen algo cierto…, _recortar_creditos(), _tmdb_no_disponible(), _con_known_for_limpio(), crear_http_client(), Duerme antes de un reintento. Devuelve `False` si no hay tiempo para eso.…, Busca producciones por filtros. Todo es opcional menos el tipo. `anio` filtra… (+82 more)
+Nodes (97): De la respuesta de créditos de TMDB, solo lo que lee el proyecto. TMDB devuelve…, ¿El fallo es de TMDB y no de lo que se pidió? Un 404 o un 400 dicen algo cierto…, _recortar_creditos(), _tmdb_no_disponible(), _con_known_for_limpio(), Duerme antes de un reintento. Devuelve `False` si no hay tiempo para eso.…, Busca producciones por filtros. Todo es opcional menos el tipo. `anio` filtra…, Búsqueda por nombre. TMDB no filtra acá por género ni por nota. El año va con… (+89 more)
 
 ### Community 63 - "createLiveBrowserDomHelpers"
 Cohesion: 0.17
 Nodes (10): createLiveBrowserDomHelpers(), cssId(), liveUiRoot(), makeFrozenAnchor(), own(), pickable(), rectIsUsableAnchor(), uiAppend() (+2 more)
 
 ### Community 65 - "TitleActions.tsx"
-Cohesion: 0.05
-Nodes (65): AppToaster(), SOBRE_LA_BARRA, useEstadoViendo(), avisarCalificada(), avisarCalificadaYMovida(), avisarError(), deshacer(), mostrarConUndo() (+57 more)
+Cohesion: 0.07
+Nodes (55): useEstadoViendo(), avisarCalificada(), avisarCalificadaYMovida(), avisarError(), deshacer(), mostrarConUndo(), mover(), AccionViendo (+47 more)
 
-### Community 66 - "catalogo/tests.py"
-Cohesion: 0.02
-Nodes (106): get_redis(), Combinacion, _combinaciones(), Command, _decadas(), BaseCommand, NamedTuple, Seed inicial del catálogo (C-04c): `python manage.py seed_catalogo`. La sync… (+98 more)
+### Community 66 - "explore.py"
+Cohesion: 0.08
+Nodes (43): PersonaNoEncontrada, `explore/?persona=` con un id que TMDB no conoce (p. ej. una persona borrada).…, con_contexto(), `funcion` envuelta para correr en un hilo con el contexto del pedido. Los hilos…, _alternar(), anio_actual(), _clave_orden(), con_corte() (+35 more)
 
 ### Community 67 - "CatalogoConRespaldo"
 Cohesion: 0.05
@@ -714,7 +740,7 @@ Nodes (7): TestCase, Renueva como el navegador: la `refresh` va en la cookie., E
 Cohesion: 0.08
 Nodes (23): Approved scope, Implementation progress, Implemented frontend behavior (OT-71–83), Internationalization core capability, OT-70: request infrastructure, Requirement: Complete messages and parity, Requirement: Frontend locale and synchronization, Requirement: Locale-aware formatting and labels (+15 more)
 
-### Community 71 - ".url"
+### Community 71 - "vector_a"
 Cohesion: 0.11
 Nodes (8): eje(), Vector unitario sobre una sola dimensión: `eje(0)` y `eje(1)` son…, AccesoTests, ContenidoTests, NombreTests, ParametroPaginaTests, «Vistas» como lista con sugerencias: sus títulos son las semillas., SugerenciasDeVistasTests
 
@@ -726,9 +752,9 @@ Nodes (41): ATTEMPT_FIELDS, ATTEMPT_STATUSES, canonicalCoverageId(), collectUnit
 Cohesion: 0.08
 Nodes (23): Auth UI, Purpose, Requirement: Accessibility and tests, Requirement: Check your email and resend, Requirement: Field validation while typing, Requirement: Google sign-up is steps 2 and 3, Requirement: Server errors return to the step of the field, Requirement: Submitting the registration (+15 more)
 
-### Community 74 - "react"
+### Community 74 - "cn"
 Cohesion: 0.04
-Nodes (88): Loading(), Loading(), TAMANIO_TITULO, AccionLista, ListActionsMenu(), alTeclear(), cerrar(), ICONOS (+80 more)
+Nodes (95): HomePage(), Loading(), Loading(), HomeHero(), TAMANIO_TITULO, Generos, HomeView(), Lista (+87 more)
 
 ### Community 75 - ".ok"
 Cohesion: 0.09
@@ -736,13 +762,17 @@ Nodes (8): IdiomaTests, Responde las capturas reales de `search/multi` y anota c
 
 ### Community 76 - "tool"
 Cohesion: 0.06
-Nodes (15): BaseOrquestador, FallosTests, FechaDeHoyTests, HistorialDeLaSesionTests, LoQueRecibeElModeloTests, PresupuestoDeTmdbTests, TestCase, El modelo solo ve la charla de la sesión actual, y sin negritas en lo suyo. Una… (+7 more)
+Nodes (17): LlamadaTool, El modelo pidió una tool. `argumentos` es texto JSON, tal como llegó., BaseOrquestador, FallosTests, FechaDeHoyTests, HistorialDeLaSesionTests, LoQueRecibeElModeloTests, PresupuestoDeTmdbTests (+9 more)
+
+### Community 77 - "ArmarPerfilTests"
+Cohesion: 0.20
+Nodes (4): armar_perfil(), Texto plano con lo que le gustó, lo que no, lo que está viendo, lo último visto…, ArmarPerfilTests, TestCase
 
 ### Community 78 - "Terms and Conditions"
 Cohesion: 0.14
 Nodes (13): 10. Limitation of liability, 11. Changes to these terms, 12. Governing law and contact, 1. Acceptance of the terms, 2. What FilmAI offers, 3. Your account, 4. Ratings and reviews, 5. Rules of use (+5 more)
 
-### Community 79 - "TMDB API v3 (referencia de endpoints)"
+### Community 79 - "18/08/2026 — Arquitectura de retrieval del chatbot: tool calling + pgvector + BGE-M3"
 Cohesion: 0.16
 Nodes (14): Endpoints /movie/changes y /tv/changes, Endpoints de créditos (/movie|tv/{id}/credits), Endpoints de discover, Endpoints de keywords (/movie|tv/{id}/keywords), Endpoints de Movies (detalle, now_playing, similar), Endpoints de search, Endpoints de trending, Endpoints de TV (detalle, similar) (+6 more)
 
@@ -770,19 +800,19 @@ Nodes (8): materializar_listado_en_segundo_plano(), Encola la materialización d
 Cohesion: 0.14
 Nodes (13): 10. Limitación de responsabilidad, 11. Cambios en estos términos, 12. Ley aplicable y contacto, 1. Aceptación de los términos, 2. Qué ofrece FilmAI, 3. Tu cuenta, 4. Calificaciones y reseñas, 5. Reglas de uso (+5 more)
 
-### Community 87 - "ContratoErroresAPITests"
-Cohesion: 0.15
-Nodes (6): cambiar(), ContratoErroresAPITests, override_settings, TestCase, Congela HTTP y JSON; no depende de tokens, fechas ni servicios externos., OT-41 conserva el duplicado personalizado, separado del reservado.
+### Community 87 - "._service"
+Cohesion: 0.13
+Nodes (17): materializar_en_segundo_plano(), Variante de las vistas de detalle: quien abre la ficha no espera a TMDB. Si la…, _error_param(), ExploreView, _float_param(), _id_tmdb(), _int_param(), _materializar_listado_sin_interrumpir() (+9 more)
 
 ### Community 89 - "AdminStaffParcialTests"
 Cohesion: 0.08
 Nodes (12): AdminBorradoTests, AdminStaffParcialTests, AdminSuperusuarioTests, TestCase, El queryset lo excluye: Django responde como si no existiera (redirección al…, Otro staff sí aparece en el queryset: la negativa es 403 (Forbidden)., Con `view_usuario` abre la ficha en modo lectura; guardar da 403 (Forbidden)., Un staff con `delete_usuario` no puede borrar a quien no puede editar. (+4 more)
 
-### Community 90 - "usuarios/views.py"
-Cohesion: 0.08
-Nodes (37): allauth_account_internal_flows_email_verification, allauth_socialaccount_providers_oauth2_client, _correo(), _cuerpo(), EmailRateThrottle, EmailThrottleStatusMixin, GoogleIPThrottle, LoginCuentaThrottle (+29 more)
+### Community 90 - "usuarios/throttles.py"
+Cohesion: 0.07
+Nodes (34): _PorIP, APIView, `devolver_cupo`: quita del historial de cada throttle el último intento., _Vista, _correo(), _cuerpo(), EmailRateThrottle, EmailThrottleStatusMixin (+26 more)
 
-### Community 91 - "GenerarVectorTests"
+### Community 91 - "TestCase"
 Cohesion: 0.12
 Nodes (7): GenerarVectorTests, KeepAliveTests, ModeloCargadoTests, override_settings, SimpleTestCase, RegistroDeLaMedicionTests, respuesta_ollama()
 
@@ -802,15 +832,15 @@ Nodes (4): OrdenTests, Sin texto: `discover`, que admite todos los filtros., El 
 Cohesion: 0.11
 Nodes (14): initialProfile, prepararCuenta(), etiquetaMenu, viewports, backend(), Item, Lista, resumen() (+6 more)
 
-### Community 97 - "HomeView.tsx"
-Cohesion: 0.09
-Nodes (28): HomePage(), HomeHero(), Generos, HomeView(), Lista, mensaje(), Recomendado, ContentType (+20 more)
+### Community 97 - "SettingsPage"
+Cohesion: 0.67
+Nodes (4): SettingsPage(), cambiar(), desactivarCuenta(), fila()
 
 ### Community 98 - "HistorialTests"
 Cohesion: 0.18
 Nodes (4): HistorialTests, APITestCase, Un mensaje con la hora fijada a mano. `auto_now_add` pisa cualquier…, La razón del cursor: con offset, la página 2 repetiría «m5».
 
-### Community 99 - "VectorDelNombreTests"
+### Community 99 - "._resena"
 Cohesion: 0.13
 Nodes (8): nombre_dice_algo(), `True` si el nombre cuenta de qué trata la lista (D-2). Se sacan los números y…, NombreDiceAlgoTests, override_settings, SimpleTestCase, D-2: una regla fija, que se puede probar sin Ollama., D-9: el nombre nunca hace esperar a quien mira su lista., VectorDelNombreTests
 
@@ -839,20 +869,20 @@ Cohesion: 0.06
 Nodes (26): enviar_correo_tarea(), shared_task, Envía un correo ya renderizado con el `EMAIL_BACKEND` configurado., CorreoNoEncoladoTests, ErroresRegistroTests, override_settings, TestCase, A diferencia del perfil, el duplicado detectado en registro sigue siendo 400. (+18 more)
 
 ### Community 106 - "package.json"
-Cohesion: 0.06
-Nodes (34): ListCard(), useNombreLista(), CLASE_GRILLA_LISTAS, ListsGridSkeleton(), SortableListsGrid(), DISTANCIA_MANIJA_PX, ESPERA_ARRASTRE_MS, ManijaSensor (+26 more)
+Cohesion: 0.05
+Nodes (41): AccionLista, ListActionsMenu(), alTeclear(), cerrar(), ICONOS, ListCard(), Poster(), useNombreLista() (+33 more)
 
 ### Community 107 - "chat-calidad.spec.ts"
 Cohesion: 0.15
 Nodes (13): abrirYPreguntar(), ANCHOS, Axe, axeSource, campoDe(), Infraccion, botonFlotante(), frame() (+5 more)
 
-### Community 108 - "settings.py"
-Cohesion: 0.10
-Nodes (12): Validación de la configuración de email al arranque. En producción la ausencia…, Levanta ``ImproperlyConfigured`` si la config de email es inválida. Solo aplica…, validar_configuracion_email(), Django settings for filmai project. Generated by 'django-admin startproject'…, CeleryAppTests, ConfiguracionEmailTests, SimpleTestCase, Wiring de Celery con Django (C-04a). Se verifica configuración, no ejecución:… (+4 more)
+### Community 108 - "signals.py"
+Cohesion: 0.13
+Nodes (12): CatalogoConfig, ChatbotConfig, ListasConfig, UsuariosConfig, crear_recursos_por_defecto(), Señales de la app `usuarios`. Al crear un `Usuario` (por cualquier vía:…, Crea listas predeterminadas y chat por defecto para usuarios nuevos., django_apps (+4 more)
 
-### Community 109 - "servicio_localizado"
-Cohesion: 0.12
-Nodes (14): generos_de_todo(), Lista de géneros de «Todo»: los de películas y los de series sin par., Servicio del idioma pedido; fuera del inglés, con respaldo campo por campo.…, servicio_localizado(), idioma_tmdb(), _alternar(), Película, serie, película…; cuando una se acaba, sigue la otra., Arma la respuesta de `GET /api/catalogo/recommended/`. `tipo` es `all`, `movie`… (+6 more)
+### Community 109 - "Módulo 2 — Catálogo y Búsqueda (Gonza)"
+Cohesion: 0.18
+Nodes (18): CU-008: Visualizar Catálogo, CU-010: Buscar Películas/Series por Nombre, CU-015: Gestionar Reseña y Calificación (ABM), CU-017: Moderar reseñas, Pantalla Home (Recomendado, Tendencias, Novedades), Home solo descubrimiento + Buscar como panel overlay, Panel Buscar (overlay con filtros y grid), Recomendado para ti: camino algorítmico vía TMDB /discover (+10 more)
 
 ### Community 110 - "item_tmdb"
 Cohesion: 0.16
@@ -866,7 +896,7 @@ Nodes (18): admin-api-docs Specification, Current limitation (OT-02), Purpose, R
 Cohesion: 0.22
 Nodes (9): Core discipline (include in every agent prompt for this domain), Data Isolation and Lifecycle Hunting, Deletion, revocation, and lifecycle attack classes (subagent_type: `general`), Derived-data and disclosure attack classes (subagent_type: `general`), Export, backup, restore, and migration attack classes (subagent_type: `general`), Tenant and object-isolation attack classes (subagent_type: `general`), Universal moves (apply across the above), Validation rules (apply before reporting ANY finding here) (+1 more)
 
-### Community 146 - "pelicula"
+### Community 146 - ".buscar"
 Cohesion: 0.23
 Nodes (3): BuscarSemanticoTests, Cada título lleva un `ref`: el número que el modelo escribe como `[[ref]]`., RefsTests
 
@@ -875,8 +905,8 @@ Cohesion: 0.15
 Nodes (7): ProveedorResend, Envía un mensaje con `resend.Emails.send` (API REST de Resend)., _error_resend(), ErroresDeBrevoTests, ErroresDeResendTests, Qué errores de Brevo justifican probar con otro proveedor ("transitorios")., Se usan las clases del SDK instalado (resend 2.53.2), ver design.md.
 
 ### Community 149 - "refrescar_vencidos"
-Cohesion: 0.13
-Nodes (11): Refresco nocturno de lo que TMDB exige renovar antes de 6 meses (#180). Los…, refrescar_vencidos(), crear(), ElegirYContarTests, TestCase, Tareas 2.5, 2.5b y 2.6: dos 404 en noches distintas y, según el uso, se borra o…, Tarea 2.9: el refresco pasa por el cliente de siempre, que espera lo que TMDB…, Producción con contenido; `antiguedad_dias=None` = nunca enriquecida. (+3 more)
+Cohesion: 0.10
+Nodes (15): Refresco nocturno de lo que TMDB exige renovar antes de 6 meses (#180). Los…, refrescar_vencidos(), Sustituye `get_catalog_service`: un servicio falso por variante de TMDB., ServiciosPorIdioma, crear(), ElegirYContarTests, TestCase, Tareas 2.5, 2.5b y 2.6: dos 404 en noches distintas y, según el uso, se borra o… (+7 more)
 
 ### Community 153 - "anonimizar"
 Cohesion: 0.08
@@ -886,9 +916,9 @@ Nodes (18): anonimizar(), _candidatos(), _frase(), _letra_plana(), _palabra(), _
 Cohesion: 0.17
 Nodes (9): Resend primero; Brevo para el mensaje que Resend no pudo tomar., RespaldoBackend, _Brevo, patch, Resend primero; Brevo solo si Resend levantó un error transitorio., Transporte falso de Brevo que recuerda cada petición recibida., RespaldoBackendTests, Request (+1 more)
 
-### Community 156 - "presupuesto.py"
-Cohesion: 0.08
-Nodes (31): _ahora(), LimiteTMDB, para_tmdb(), plazo_de_red(), _PlazoDeRed, que_queda(), El plazo de red: cuánto tiempo le queda a quien está esperando una respuesta.…, El reloj. Aparte para poder fijarlo en los tests. (+23 more)
+### Community 156 - "plazo_de_red"
+Cohesion: 0.10
+Nodes (18): _ahora(), LimiteTMDB, para_tmdb(), plazo_de_red(), _PlazoDeRed, El plazo de red: cuánto tiempo le queda a quien está esperando una respuesta.…, El reloj. Aparte para poder fijarlo en los tests., Cómo tiene que llamar a TMDB el cliente mientras hay un plazo abierto. (+10 more)
 
 ### Community 157 - ".rafaga"
 Cohesion: 0.08
@@ -906,17 +936,17 @@ Nodes (4): CatalogoThrottleTests, PaginaMaximaTests, TestCase, Con NUM_PROXIES=1
 Cohesion: 0.11
 Nodes (4): FiltrosEnMemoriaTests, PersonaBase, ResultadoTests, RolTests
 
-### Community 169 - "json"
+### Community 169 - "django_core_cache"
 Cohesion: 0.03
-Nodes (67): argparse, Caché del navegador y compresión de las respuestas públicas del catálogo., ASGI config for filmai project. It exposes the ASGI callable as a module-level…, contrato_errores(), Contrato público de códigos: lo que el frontend necesita, sin textos internos., Derivado del catálogo; el mensaje interno en español nunca se publica., serializar_contrato(), Command (+59 more)
+Nodes (74): allauth_account_adapter, allauth_account_admin, allauth_account_forms, allauth_account_utils, allauth_socialaccount_adapter, allauth_socialaccount_admin, allauth_socialaccount_models, F3 de la auditoría: el límite del catálogo se eludía con `X-Forwarded-For`. Sin… (+66 more)
 
-### Community 170 - "backfill_embeddings"
-Cohesion: 0.04
-Nodes (68): calcular_source_hash(), construir_texto_canonico(), _lista_normalizada(), Ordena alfabéticamente y descarta vacíos. TMDB no garantiza un orden estable…, Arma el texto que representa a la producción para la búsqueda semántica. Recibe…, Huella del texto embebido (SHA-256 hexadecimal, 64 caracteres). Se guarda junto…, _encolar_embedding(), _enriquecer() (+60 more)
+### Community 170 - "crear"
+Cohesion: 0.18
+Nodes (10): a_refrescar(), contar_plazos(), Las `cuota` filas a refrescar esta noche: sin fecha primero, luego las más…, `(total, por_dia)` con dos consultas, sin importar cuántas filas haya. Un…, ALRefrescarTests, ContarPlazosTests, crear(), FilasPasadasDe180Tests (+2 more)
 
 ### Community 171 - "LoginDualTests"
-Cohesion: 0.10
-Nodes (11): LoginDualTests, El login por correo debe ser insensible a mayúsculas., El login por nombre de usuario debe ser insensible a mayúsculas., Login con correo incorrecto debe fallar., Login con nombre de usuario incorrecto debe fallar., Login con contraseña incorrecta debe fallar., Login con cuenta inactiva (por correo) debe ser rechazado con 403., Login con cuenta inactiva (por username) debe ser rechazado con 403. (+3 more)
+Cohesion: 0.04
+Nodes (29): es_avatar_valido(), Indica si ``avatar_id`` pertenece al registro y es un entero., Lanza ``ValidationError`` si el avatar no es válido., validar_avatar_id(), AvatarValidacionTests, LoginDualTests, TestCase, El login por correo debe ser insensible a mayúsculas. (+21 more)
 
 ### Community 172 - "cliente"
 Cohesion: 0.22
@@ -947,50 +977,50 @@ Nodes (16): LIMITS, archivedAttempt(), assert, errorsFor(), fs, {
 }, localCheck(), os (+8 more)
 
 ### Community 189 - "FiltroDeMarcadoresTests"
-Cohesion: 0.11
-Nodes (6): contexto_con(), FiltroDeMarcadoresTests, Red del 14/11/2026: el modelo buscó y recomendó en texto plano, sin `[[n]]`., Alimenta los trozos y devuelve lo que salió tras cada uno, más el cierre., RedSinMarcadoresTests, pelicula_de_mentira()
+Cohesion: 0.07
+Nodes (15): _cola_incompleta(), FiltroDeMarcadores, Cuántas `**negritas**` escribió el modelo por su cuenta., Recibe un trozo y devuelve el texto que ya se puede mostrar., El texto retenido, cuando ya no va a llegar más. Un `[[3` sin cerrar se…, Qué se escribe en lugar de un marcador completo (se usa en `re.sub`)., La tarjeta del título, si no está ya y no se pasó del tope., Dónde empieza el final del texto que podría ser un marcador a medias. Devuelve… (+7 more)
 
 ### Community 190 - "devDependencies"
 Cohesion: 0.10
 Nodes (20): devDependencies, eslint, eslint-config-next, eslint-config-prettier, @eslint/eslintrc, husky, jsdom, @playwright/test (+12 more)
 
-### Community 191 - "django_db"
-Cohesion: 0.02
-Nodes (65): Migration, Migration, Migration, Migration, Migration, Migration, Migration, Migration (+57 more)
+### Community 191 - "django_db_models_deletion"
+Cohesion: 0.13
+Nodes (9): Migration, Migration, Migration, Migration, Migration, Migration, django_db_models_deletion, pgvector_django_indexes (+1 more)
 
-### Community 192 - "RegistroIdiomaTests"
-Cohesion: 0.11
-Nodes (10): PreferenciasIdiomaTests, override_settings, TestCase, La frontera OAuth se aísla; el adaptador y guardado social son reales., Iniciar sesión no convierte el idioma del dispositivo en preferencia de cuenta., Elegir ES/EN no cambia las demás preferencias omitidas., Nulo es estado previo de cuenta; el selector solo puede guardar idiomas…, El cambio de idioma tiene su operación de preferencias, no edición de perfil. (+2 more)
+### Community 192 - "settings.py"
+Cohesion: 0.10
+Nodes (12): Validación de la configuración de email al arranque. En producción la ausencia…, Levanta ``ImproperlyConfigured`` si la config de email es inválida. Solo aplica…, validar_configuracion_email(), Django settings for filmai project. Generated by 'django-admin startproject'…, CeleryAppTests, ConfiguracionEmailTests, SimpleTestCase, Wiring de Celery con Django (C-04a). Se verifica configuración, no ejecución:… (+4 more)
 
-### Community 193 - "crear"
-Cohesion: 0.18
-Nodes (10): a_refrescar(), contar_plazos(), Las `cuota` filas a refrescar esta noche: sin fecha primero, luego las más…, `(total, por_dia)` con dos consultas, sin importar cuántas filas haya. Un…, ALRefrescarTests, ContarPlazosTests, crear(), FilasPasadasDe180Tests (+2 more)
-
-### Community 194 - "ejecutar"
+### Community 193 - "authentication.py"
 Cohesion: 0.15
-Nodes (10): FormaDeLosResultadosTests, pelicula(), serie(), VistasTests, _campo_de(), ejecutar(), _primer_error(), El error de `jsonschema` más útil de los argumentos, o `None` si están bien. (+2 more)
+Nodes (11): _anulada_hace_poco(), Validación de sesiones JWT, incluida su renovación por cookie., ¿La rotación anuló esta `refresh` dentro de `VENTANA_ROTACION`?, RefreshSesionSerializer, RefreshSesionView, CookieTokenRefreshSerializer, dj_rest_auth_jwt_auth, rest_framework_authentication (+3 more)
+
+### Community 194 - "tests_tools.py"
+Cohesion: 0.15
+Nodes (7): BaseTools, DetalleTests, EsquemasTests, LogsSinTextoDelUsuarioTests, TestCase, Las herramientas del chatbot: qué ve el modelo y qué se le impide. El catálogo…, Los logs se guardan: no pueden llevar lo que escribió el usuario ni el modelo.…
 
 ### Community 195 - "cargar_golden"
 Cohesion: 0.16
 Nodes (8): cargar_golden(), Las preguntas del archivo, validadas. Un archivo mal armado es un…, Revisa el `historial` de una pregunta. Un error es un `CommandError` claro., _validar_historial(), CargarGoldenTests, ConArchivos, SimpleTestCase, Escribe `contenido` en un .yaml temporal, que se borra al terminar el test.
 
-### Community 196 - "MedicionDelTurnoTests"
-Cohesion: 0.08
-Nodes (19): ProveedorOpenAICompatible, Cualquier API con el formato de OpenAI: hoy, DeepSeek., Lo que costó una llamada, tal como lo informa el proveedor. `entrada` y…, Uso, MedicionDelTurnoTests, La línea `Turno:` suma tokens, caché, cortes por largo y segundos de cada…, como_stream(), FormatoDelPromptTests (+11 more)
+### Community 196 - "fragmento"
+Cohesion: 0.09
+Nodes (18): ProveedorOpenAICompatible, Cualquier API con el formato de OpenAI: hoy, DeepSeek., El reloj de las llamadas. Aparte para poder fijarlo en los tests., _reloj(), como_stream(), CrearProveedorTests, fragmento(), fragmento_de_uso() (+10 more)
 
 ### Community 199 - "Dependencias Python del backend (requirements.txt)"
 Cohesion: 0.12
 Nodes (17): bcrypt (hash de contraseñas), celery >=5.3,<5.5, django-cors-headers, dj-rest-auth >=7.0,<8.0, Django >=5.0,<5.2, Dependencias Python del backend (requirements.txt), djangorestframework >=3.15,<3.16, drf-spectacular (OpenAPI schema) (+9 more)
 
 ### Community 200 - "PerfilTests"
-Cohesion: 0.06
-Nodes (19): PerfilTests, TestCase, `next start` sirve «avatar%20(26).png» pero no «avatar%20%2826%29.png»., La lista de campos permitidos impide escalada y escritura entre módulos., Errores de CU-001 y avatar invalidan toda la petición., La unicidad ignora mayúsculas, pero permite conservar el username propio., La BD, no solo el serializer, rechaza variantes del mismo nombre., Una colisión posterior a la validación devuelve 409 y revierte cambios. (+11 more)
+Cohesion: 0.08
+Nodes (13): PerfilTests, TestCase, `next start` sirve «avatar%20(26).png» pero no «avatar%20%2826%29.png»., La lista de campos permitidos impide escalada y escritura entre módulos., Errores de CU-001 y avatar invalidan toda la petición., La unicidad ignora mayúsculas, pero permite conservar el username propio., La BD, no solo el serializer, rechaza variantes del mismo nombre., Una colisión posterior a la validación devuelve 409 y revierte cambios. (+5 more)
 
-### Community 203 - "documentation.py"
+### Community 203 - "idioma_efectivo"
 Cohesion: 0.11
 Nodes (23): _buscar_usuario(), _clave_intentos(), _contar_intento(), _destino_seguro(), documentacion_para_staff(), ingresar_a_documentacion(), _ip(), Acceso y respuesta de ayuda para la documentación de la API. (+15 more)
 
-### Community 205 - "vector_semilla"
+### Community 205 - "eje"
 Cohesion: 0.27
 Nodes (4): El vector que representa a las semillas, o `None` si ninguna tiene vector. Las…, vector_semilla(), El vector que representa a una lista: el promedio de los de sus títulos., VectorSemillaTests
 
@@ -1003,12 +1033,12 @@ Cohesion: 0.19
 Nodes (3): OrdenTodoTests, «Todo» sin texto con un orden: los primeros 100 de cada tipo, juntos., Las páginas 1 a `total_pages`, una detrás de otra.
 
 ### Community 208 - "armar_sistema"
-Cohesion: 0.06
-Nodes (10): armar_sistema(), _fecha_de_hoy(), «Hoy es 13 de noviembre de 2026.» o «Today is November 13, 2026.», El mensaje `system` del turno. `idioma` es el de la respuesta: el del mensaje…, Los `{titulo, anio}` de `ya_recomendados` para el prompt. Las entradas…, titulos_recordados(), PromptDeMarcadoresTests, SimpleTestCase (+2 more)
+Cohesion: 0.09
+Nodes (6): armar_sistema(), _fecha_de_hoy(), «Hoy es 13 de noviembre de 2026.» o «Today is November 13, 2026.», El mensaje `system` del turno. `idioma` es el de la respuesta: el del mensaje…, FormatoDelPromptTests, ReglasDelPromptTests
 
-### Community 210 - "usuarios/admin.py"
-Cohesion: 0.13
-Nodes (11): allauth_account_admin, allauth_socialaccount_admin, La resolución es por operación; no cambia el locale global de Django., La misma clase de admin, visible y editable solo por superusuarios., _solo_para_superusuarios(), F5 de la auditoría: un staff con solo `change_usuario` podía escalar…, Una renovación sin arreglo borra las cookies de sesión (issue #253)., django_contrib_auth_admin (+3 more)
+### Community 210 - "MedicionDelTurnoTests"
+Cohesion: 0.28
+Nodes (4): Lo que costó una llamada, tal como lo informa el proveedor. `entrada` y…, Uso, MedicionDelTurnoTests, La línea `Turno:` suma tokens, caché, cortes por largo y segundos de cada…
 
 ### Community 211 - "openapi.py"
 Cohesion: 0.50
@@ -1024,7 +1054,7 @@ Nodes (26): Regla 3: ante ambigüedad, preguntar al usuario, Regla 1: registrar 
 
 ### Community 215 - "sync_catalogo_diaria"
 Cohesion: 0.05
-Nodes (51): _buscar_produccion(), _obtener_o_crear(), Único lugar donde vive la consulta por la clave natural (id_tmdb, tipo)., `(fila, creada)`: la fila de la producción, creándola vacía si no existe. Dos…, _ids_cambiados(), shared_task, IDs que TMDB reporta como modificados en las últimas 24 h., Sync nocturna del catálogo (C-04b): refresco + descubrimiento. Dos pasadas con… (+43 more)
+Nodes (55): _buscar_produccion(), _obtener_o_crear(), Único lugar donde vive la consulta por la clave natural (id_tmdb, tipo)., `(fila, creada)`: la fila de la producción, creándola vacía si no existe. Dos…, _ids_cambiados(), IDs que TMDB reporta como modificados en las últimas 24 h., Sync nocturna del catálogo (C-04b): refresco + descubrimiento. Dos pasadas con…, sync_catalogo_diaria() (+47 more)
 
 ### Community 217 - "Requirements"
 Cohesion: 0.14
@@ -1041,7 +1071,7 @@ Nodes (21): agents_skills_security_audit_report_schema, assert, confirmed(), err
 
 ### Community 219 - "chatbot/tests_plazo.py"
 Cohesion: 0.04
-Nodes (30): asyncio, Corte, Plazo, El plazo del turno: cuánto tiempo queda para responder y cómo cortar a tiempo.…, El tiempo total de un turno y cuánto queda. `reloj` es una función que devuelve…, Segundos desde que empezó el turno., Segundos que quedan, guardando `reserva` para después. Nunca menos de 0., Un `Corte` que vence cuando al plazo le quede solo la `reserva`. (+22 more)
+Nodes (29): Corte, Plazo, El plazo del turno: cuánto tiempo queda para responder y cómo cortar a tiempo.…, El tiempo total de un turno y cuánto queda. `reloj` es una función que devuelve…, Segundos desde que empezó el turno., Segundos que quedan, guardando `reserva` para después. Nunca menos de 0., Un `Corte` que vence cuando al plazo le quede solo la `reserva`., Un límite de tiempo para una o varias esperas (`await`). corte = Corte(5) #… (+21 more)
 
 ### Community 220 - "_mensaje"
 Cohesion: 0.11
@@ -1051,13 +1081,13 @@ Nodes (15): BrevoBackend, ProveedorBrevo, Envía un mensaje con la API transacci
 Cohesion: 0.15
 Nodes (7): Reemplaza el valor de `api_key=` en `texto` (y la clave suelta, si se la pasa)., _redactar_clave(), ClaveDeTMDBEnLogsTests, SimpleTestCase, Como un worker de Celery con `-l info`, que sube el logger raíz a INFO., RedactarClaveTests, RegistroEnLista
 
-### Community 222 - "test_seguridad_redis.py"
+### Community 222 - "CreditosEnRedisTests"
 Cohesion: 0.18
 Nodes (5): JSONRedisSerializer, Serializador JSON para la caché de Django respaldada por Redis. `RedisCache`…, JSONRedisSerializerTests, F1 de la auditoría: Redis sin contraseña y caché que deserializa pickle.…, django_core_cache_backends_redis
 
 ### Community 223 - "tests_sin_poster.py"
-Cohesion: 0.13
-Nodes (11): Si el título tiene póster: lo único que lo deja salir en el descubrimiento.…, tiene_poster(), _de_un_tipo(), Base, DescubrimientoTests, FuncionTests, pagina(), SimpleTestCase (+3 more)
+Cohesion: 0.12
+Nodes (13): con_poster(), Si el título tiene póster: lo único que lo deja salir en el descubrimiento.…, Una copia del listado de TMDB sin los títulos sin póster. No toca `total_pages`…, tiene_poster(), _de_un_tipo(), Base, DescubrimientoTests, FuncionTests (+5 more)
 
 ### Community 224 - "Desktop, Mobile, and Local IPC Hunting"
 Cohesion: 0.18
@@ -1067,7 +1097,7 @@ Nodes (10): Application-state and device-lifecycle attack classes (subagent_type
 Cohesion: 0.20
 Nodes (17): beginEditPin(), buildAnnotationsForCapture(), buildPinElement(), cancelEditingPin(), clampPlaceholderSize(), finalizeEditingPin(), initAnnotOverlay(), localCoords() (+9 more)
 
-### Community 226 - "EndpointEstadoTests"
+### Community 226 - "poner_estado"
 Cohesion: 0.05
 Nodes (19): poner_estado(), Pone la producción en el estado pedido y la saca de las otras dos listas.…, CaminosViejosTests, EndpointEstadoTests, PonerEstadoTests, patch, `PUT /api/lists/status/`: el cambio de estado atómico (y el Undo)., Agregar un ítem, calificar y quitar usan la misma regla de exclusividad. (+11 more)
 
@@ -1075,11 +1105,11 @@ Nodes (19): poner_estado(), Pone la producción en el estado pedido y la saca de
 Cohesion: 0.12
 Nodes (15): Purpose, Requirement: Accounts are created in bulk and idempotently, Requirement: Activity is coherent and long-tailed, Requirement: Deterministic and atomic, Requirement: Light chat history, Requirement: Reset keeps staff and catalog, Requirement: Reviews come from the corpus with template fallback, Requirement: The corpus is a versioned, deterministic file (+7 more)
 
-### Community 228 - "IdentidadListaTests"
-Cohesion: 0.07
-Nodes (19): CatalogoConfig, ChatbotConfig, ListasConfig, IdentidadListaTests, TestCase, UsuariosConfig, Command, BaseCommand (+11 more)
+### Community 228 - "Command"
+Cohesion: 0.15
+Nodes (6): IdentidadListaTests, TestCase, Command, BaseCommand, Crea las 3 listas predeterminadas y algunas personalizadas por usuario., Reparte títulos distintos entre las listas de estado. Un título tiene un solo…
 
-### Community 230 - "B-02: LLM Service (tool calling)"
+### Community 230 - "RespuestaCortadaTests"
 Cohesion: 0.24
 Nodes (13): CU-013: Interactuar con el chatbot, CU-014: Cancelar recomendación en curso, RNF #3: anonimizar datos sensibles antes de enviarlos al LLM, RNF #6: chatbot responde <5 s simples / <15 s con agregación, Chatbot como FAB flotante con panel drawer, B-01: Modelo de Chat y Mensaje, B-02: LLM Service (tool calling), B-03: Endpoints del chatbot (+5 more)
 
@@ -1110,10 +1140,6 @@ Nodes (8): El de `tests_explore`, más el detalle y los créditos de las 3 perso
 ### Community 239 - "scheduleAcceptCleanup"
 Cohesion: 0.31
 Nodes (11): acceptedDomAlreadyClean(), clearHandledWrapperReloadStamp(), deferredRecoverySuperseded(), ensureAcceptedDomClean(), findAcceptedRuntimeWrappers(), handledWrapperReloadKey(), reloadAfterMissingAcceptedDom(), restoreAcceptedDomFromSnapshot() (+3 more)
-
-### Community 240 - "ContratoTests"
-Cohesion: 0.18
-Nodes (6): Una tarjeta de producción, igual en el evento `tarjetas` y en el historial., Tarjeta, ContratoTests, SimpleTestCase, recolectar(), TypedDict
 
 ### Community 241 - "api-simulada.ts"
 Cohesion: 0.11
@@ -1147,9 +1173,9 @@ Nodes (3): CacheNavegadorCatalogoTests, patch, TestCase
 Cohesion: 0.14
 Nodes (6): DecadasTests, ExploreBase, GenerosTodoTests, SimpleTestCase, Antes de 1990, el año se elige por década (pedido del usuario, 14/10/2026)., ValidacionTests
 
-### Community 257 - "SeedSoloResenasTests"
-Cohesion: 0.07
-Nodes (17): AvatarValidacionTests, _calificadas_fuera_de_vistas(), _crear_superusuario(), TestCase, Tests para la validación de avatar_id. Verifica que solo se acepten avatar_id…, Un avatar_id válido debe ser aceptado., avatar_id negativo debe ser rechazado., `manage.py seed` no borra por accidente un catálogo poblado (C-04c). El comando… (+9 more)
+### Community 257 - "CalificacionFactory"
+Cohesion: 0.04
+Nodes (33): CalificacionFactory, Meta, ResenaFactory, CodigosResenasTests, lapida(), LapidaEnListasYResenasTests, LapidaFueraDeLasBusquedasTests, LapidaNoSeAceptaDeNuevoTests (+25 more)
 
 ### Community 258 - "ClaveDeConfirmacionEnLogsTests"
 Cohesion: 0.36
@@ -1159,13 +1185,9 @@ Nodes (3): ClaveDeConfirmacionEnLogsTests, TestCase, Se puede seguir diagnostica
 Cohesion: 0.16
 Nodes (7): action, ProduccionEmbeddingAdmin, register, Configuración del admin de Django para el catálogo y las reseñas., ResenaAdmin, display, django_contrib
 
-### Community 261 - "usuarios/serializers.py"
-Cohesion: 0.02
-Nodes (122): allauth_account, allauth_account_adapter, allauth_account_forms, allauth_account_utils, allauth_socialaccount_adapter, allauth_socialaccount_helpers, allauth_socialaccount_models, allauth_socialaccount_providers_google_views (+114 more)
-
-### Community 262 - "recorte.py"
-Cohesion: 0.24
-Nodes (11): _candidatos(), _es_vieja(), Recorte nocturno de las tarjetas del chat y su rehidratación (#180, PR 3). Los…, Recorta las tarjetas de los mensajes anteriores a `limite`. Devuelve cuántos., Una entrada sin fecha, o con una que no se entiende, se trata como vieja., Los pk de los chats con algo para recortar. Sin candado: solo detecta., Les quita `titulo` y `anio` a las entradas viejas de `ya_recomendados`., _recortada() (+3 more)
+### Community 261 - "MovieDetailView"
+Cohesion: 0.36
+Nodes (11): MovieDetailView, TVDetailView, 12/09/2026 — C-03: endpoints de catálogo públicos con AllowAny explícito, 14/09/2026 — Rutas de detalle sin conversor int: 400 en vez de 404 ante id_tmdb no entero, Failure isolation, Detail views materialize as a side effect, Endpoint surface, Pagination passthrough (+3 more)
 
 ### Community 263 - "ContrasenaTests"
 Cohesion: 0.10
@@ -1175,9 +1197,9 @@ Nodes (13): ContrasenaTests, Conocer los campos del formulario no basta para cam
 Cohesion: 0.29
 Nodes (3): ConfirmarCorreoTests, Registro guarda un solo espacio interno y quita los sobrantes., Flujo CU-002 completo sobre el backend real (emails en outbox local). El…
 
-### Community 265 - "test_devolver_cupo.py"
-Cohesion: 0.18
-Nodes (11): DevolverCupoTests, _PorIP, APIView, SimpleTestCase, `devolver_cupo`: quita del historial de cada throttle el último intento., Cuántas marcas tiene cada throttle (lo que DRF compara con la tasa)., Lo que hace DRF antes de la vista: `allow_request` anota el intento., Sin correo en el cuerpo el throttle por cuenta no anota nada: solo el de IP. (+3 more)
+### Community 265 - "DevolverCupoTests"
+Cohesion: 0.30
+Nodes (7): DevolverCupoTests, SimpleTestCase, Cuántas marcas tiene cada throttle (lo que DRF compara con la tasa)., Lo que hace DRF antes de la vista: `allow_request` anota el intento., Sin correo en el cuerpo el throttle por cuenta no anota nada: solo el de IP., devolver_cupo(), Borra el último intento que cada throttle de la vista anotó para este pedido.…
 
 ### Community 267 - "pagina"
 Cohesion: 0.26
@@ -1199,21 +1221,21 @@ Nodes (55): ae(), be(), bt(), Ce(), s(), Ct(), de(), dt() (+47 more)
 Cohesion: 0.18
 Nodes (10): Binary loading and runtime attack classes (subagent_type: `general`), Bounds, integer, and representation attack classes (subagent_type: `general`), Core discipline (include in every agent prompt for this domain), FFI and ABI attack classes (subagent_type: `general`), Kernel and privileged-interface attack classes (subagent_type: `general`), Lifetime, type, and concurrency attack classes (subagent_type: `general`), Memory Safety, Binary, and Kernel Hunting, Universal moves (apply across the above) (+2 more)
 
-### Community 275 - "RedisCacheConSerializadorTests"
+### Community 277 - "construir_texto_canonico"
+Cohesion: 0.04
+Nodes (64): construir_texto_canonico(), _lista_normalizada(), Ordena alfabéticamente y descarta vacíos. TMDB no garantiza un orden estable…, Arma el texto que representa a la producción para la búsqueda semántica. Recibe…, _encolar_embedding(), _enriquecer(), _necesita_enriquecimiento(), Decide si hay que traer el detalle de TMDB para esta fila. Reemplaza el… (+56 more)
+
+### Community 278 - "json"
+Cohesion: 0.03
+Nodes (53): argparse, Caché del navegador y compresión de las respuestas públicas del catálogo., contrato_errores(), Contrato público de códigos: lo que el frontend necesita, sin textos internos., Derivado del catálogo; el mensaje interno en español nunca se publica., serializar_contrato(), Command, BaseCommand (+45 more)
+
+### Community 280 - "RedisCacheConSerializadorTests"
 Cohesion: 0.20
 Nodes (4): CacheSinPickleTests, SimpleTestCase, Prueba el contrato real: `RedisCache` + el serializador de `settings`., RedisCacheConSerializadorTests
 
-### Community 280 - "ProduccionAudiovisualFactory"
-Cohesion: 0.03
-Nodes (40): ProduccionAudiovisualFactory, Crea una producción audiovisual simulando un registro de TMDB. Los campos de…, lapida(), LapidaEnListasYResenasTests, LapidaFueraDeLasBusquedasTests, LapidaNoSeAceptaDeNuevoTests, TestCase, Si TMDB ya no tiene el título, nadie puede calificarlo ni guardarlo.… (+32 more)
-
-### Community 281 - "EntrypointSuperusuarioTests"
-Cohesion: 0.22
-Nodes (4): EntrypointSuperusuarioTests, Una comilla en la contraseña rompería el script o inyectaría código., Con `<<'PY'` el shell no expande nada; sin comillas sí lo haría., `shell -c "..."` deja el texto en `ps`; el heredoc entra por stdin.
-
-### Community 282 - "Módulo 2 — Catálogo y Búsqueda (Gonza)"
-Cohesion: 0.18
-Nodes (18): CU-008: Visualizar Catálogo, CU-010: Buscar Películas/Series por Nombre, CU-015: Gestionar Reseña y Calificación (ABM), CU-017: Moderar reseñas, Pantalla Home (Recomendado, Tendencias, Novedades), Home solo descubrimiento + Buscar como panel overlay, Panel Buscar (overlay con filtros y grid), Recomendado para ti: camino algorítmico vía TMDB /discover (+10 more)
+### Community 282 - "AD-01': Configurar Django Admin"
+Cohesion: 1.00
+Nodes (3): AD-01': Configurar Django Admin, Módulo 6 — Admin nativo de Django (Marcos), 22/08/2026 — Registro de Usuario en Django Admin
 
 ### Community 283 - "ResendBackend"
 Cohesion: 0.38
@@ -1240,16 +1262,16 @@ Cohesion: 0.15
 Nodes (6): buscar_semantico(), Devuelve hasta 10 producciones parecidas a `consulta`, las mejores primero.…, BuscarSemanticoTests, Vector a `angulo` radianes de la consulta: más ángulo, más lejos., Los vectores se arman a mano: acá se prueba el ranking, no el modelo., vector_a()
 
 ### Community 289 - "access-screens.test.tsx"
-Cohesion: 0.17
-Nodes (18): LoginPage(), abrir(), barra(), catalogoAvatares, consulta, continuar(), crearCuenta(), cuerpoDelAlta() (+10 more)
+Cohesion: 0.11
+Nodes (28): LoginPage(), pasoDe(), primerCampoDe(), RegisterPage(), campoInvalido(), irA(), mostrar(), onGoogle() (+20 more)
 
 ### Community 291 - "ErroresPerfilTests"
 Cohesion: 0.14
 Nodes (8): ErroresPerfilTests, override_settings, TestCase, La conversión Django→DRF conserva código, límite y cuerpo anterior., Un máximo del campo y el formato del username no pierden sus límites., Los IDs traducibles salen del registro activo y conservan el texto previo., El conflicto de unicidad mantiene 409 y no se convierte en validación 400., Idioma inválido enumera claves soportadas; null conserva su propio código.
 
-### Community 292 - "contar_llamadas"
-Cohesion: 0.05
-Nodes (25): Contador, contar_llamadas(), Llamadas de un pedido. Buscar las hace desde varios hilos: va con lock., Abre el contador del pedido; `ident` es la IP a la que se le cobra., Cuenta una llamada del pedido actual; pasado algún tope, la corta., registrar_llamada(), EscriturasQueMaterializanTests, LimitePorIPTests (+17 more)
+### Community 292 - "CalificarIdInexistenteTests"
+Cohesion: 0.31
+Nodes (4): CrearCalificacionSerializer, `POST /api/reviews/`: qué producción, qué nota y, si hay, qué texto., CalificarIdInexistenteTests, `POST /api/reviews/` con ids que no sirven.
 
 ### Community 293 - "GoogleOAuthTests"
 Cohesion: 0.18
@@ -1269,9 +1291,9 @@ Nodes (5): pedir(), Hace un pedido a la aplicación ASGI y devuelve lo que ella 
 
 ### Community 297 - "tests_sse.py"
 Cohesion: 0.04
-Nodes (49): _clave_candado(), Lo que limita al chat: una respuesta a la vez por chat y N mensajes por hora.…, Toma el candado «una respuesta en curso» y devuelve su token; `None` si ya está…, Suelta el candado solo si todavía es de este pedido. Si el pedido tardó tanto…, Cuenta un mensaje en la hora actual. Devuelve `(dentro_del_tope,…, soltar_candado(), sumar_mensaje(), tomar_candado() (+41 more)
+Nodes (46): asyncio, Una tarjeta de producción, igual en el evento `tarjetas` y en el historial., Tarjeta, _clave_candado(), Lo que limita al chat: una respuesta a la vez por chat y N mensajes por hora.…, Toma el candado «una respuesta en curso» y devuelve su token; `None` si ya está…, Suelta el candado solo si todavía es de este pedido. Si el pedido tardó tanto…, Cuenta un mensaje en la hora actual. Devuelve `(dentro_del_tope,… (+38 more)
 
-### Community 299 - "test_seguridad_infra.py"
+### Community 299 - "EntrypointSuperusuarioTests"
 Cohesion: 0.17
 Nodes (7): ComposePostgresTests, HasheoDeContrasenasTests, SimpleTestCase, S3 y S4 de la auditoría: Postgres en todas las interfaces y `entrypoint.sh`.…, RNF #2. Corren en otro proceso: acá adentro aplica el hasher de los tests., DBeaver desde el host necesita el 5432 de Postgres en loopback., subprocess
 
@@ -1279,9 +1301,9 @@ Nodes (7): ComposePostgresTests, HasheoDeContrasenasTests, SimpleTestCase, S3 y 
 Cohesion: 0.12
 Nodes (16): navbar-search Specification, Purpose, Requirement: Accessible combobox, Requirement: Placement, Requirement: Shortcut, Requirement: Suggestions, Requirements, Scenario: Blur with and without text (+8 more)
 
-### Community 301 - "api.ts"
+### Community 301 - "ApiError"
 Cohesion: 0.04
-Nodes (78): contracts_error_codes, AvisoChat, ChatContext, ChatContextValue, ChatProvider(), HISTORIAL_INICIAL, HistorialChat, textoPlano() (+70 more)
+Nodes (64): contracts_error_codes, AvisoChat, ChatContext, ChatContextValue, ChatProvider(), HISTORIAL_INICIAL, HistorialChat, textoPlano() (+56 more)
 
 ### Community 302 - "Requirements"
 Cohesion: 0.08
@@ -1295,21 +1317,21 @@ Nodes (7): cuota_nocturna(), detalle_cuota(), Cuántas filas refrescar esta noch
 Cohesion: 0.14
 Nodes (9): Command, _Espia, BaseCommand, Envuelve al proveedor para mostrar qué tools pide el modelo y con qué…, Corre un turno. Solo con `--guardar` lo guarda, como lo hace la vista. Por…, Recorre el set dorado y cierra con una tabla: RNF #6 y `verifica`., Crea los mensajes previos de un caso, en orden, como si ya hubieran pasado., Imprime cada evento apenas llega. Devuelve el `Resultado` y el momento del… (+1 more)
 
-### Community 305 - "A-06: Google OAuth"
+### Community 305 - "Módulo 1 — Autenticación (Marcos)"
 Cohesion: 0.10
 Nodes (33): CU-002: Confirmar cuenta por correo electrónico, CU-003: Iniciar sesión, CU-004: Cerrar sesión, CU-020: Recuperar contraseña, A-01: Registro tradicional, A-02: Confirmación de cuenta, A-03: Login con credenciales, A-04: Pantalla de Login (UI) (+25 more)
 
-### Community 306 - "ComposeRedisTests"
+### Community 306 - "contar_llamadas"
+Cohesion: 0.04
+Nodes (32): Contador, contar_llamadas(), Llamadas de un pedido. Buscar las hace desde varios hilos: va con lock., Abre el contador del pedido; `ident` es la IP a la que se le cobra., Dentro del bloque, el pedido puede hacer como mucho `maximo` llamadas más. Es…, tope_de_llamadas(), Candidato, NamedTuple (+24 more)
+
+### Community 307 - "ProvidersViewTests"
+Cohesion: 0.36
+Nodes (3): ProvidersViewTests, TestCase, Con sesión y el país del perfil (decisión del 27/10/2026, issue #124).
+
+### Community 308 - "EntrypointSuperusuarioTests"
 Cohesion: 0.22
-Nodes (3): ComposeRedisTests, Lee el compose real (montado como BASE_DIR.parent, igual que `contracts`)., Sin pasar por el entrypoint, `redis-server` correría como root.
-
-### Community 307 - "Command"
-Cohesion: 0.25
-Nodes (6): Command, BaseCommand, ranking_por_votos(), Recorta en el último espacio antes de `largo`, con «…» si cortó., `{(id_tmdb, tipo): puesto}` con los más votados de TMDB. Lee `discover`…, recortar()
-
-### Community 308 - "_planificar"
-Cohesion: 0.25
-Nodes (7): _azar(), cantidad_calificaciones(), _muestra(), _planificar(), `k` índices distintos sin reemplazo, ponderados (Efraimidis-Spirakis)., Cola larga: log-normal con esa media, entre 3 y `maximo`., Qué hace una cuenta: calificaciones, estados, favoritos y listas. Devuelve un…
+Nodes (4): EntrypointSuperusuarioTests, Una comilla en la contraseña rompería el script o inyectaría código., Con `<<'PY'` el shell no expande nada; sin comillas sí lo haría., `shell -c "..."` deja el texto en `ps`; el heredoc entra por stdin.
 
 ### Community 310 - "PrepararTests"
 Cohesion: 0.21
@@ -1319,7 +1341,7 @@ Nodes (7): PrepararTests, Escribe lotes de hasta --lote, en orden de inserción 
 Cohesion: 0.05
 Nodes (40): Approved scope and evidence, Implementation progress, Localized account emails capability, Neutral Spanish copy (14/12/2026), OT-75/90 follow-up, Requirement: A failed enqueue does not spend the throttle quota, Requirement: Account emails are sent by a Celery task, Requirement: Brevo fallback behind one email backend (+32 more)
 
-### Community 313 - "Módulo 0 — Fundación"
+### Community 313 - "Módulo 7 — Polish y Calidad (Gonza)"
 Cohesion: 0.14
 Nodes (16): F-01: Docker + docker-compose, F-05: Seeds de desarrollo, F-06: ESLint + Prettier + Django linting, Módulo 0 — Fundación, Módulo 7 — Polish y Calidad (Gonza), Q-01: Accesibilidad WCAG 2.1 AA, Q-03: Estados de carga y empty, Q-04: Responsive testing (+8 more)
 
@@ -1371,7 +1393,7 @@ Nodes (4): con_limite_de_intentos(), El mismo bloqueo por IP, para el login de D
 Cohesion: 0.29
 Nodes (6): Antes de abrir el stream, Cancelar, Contrato del stream del chat (`POST /api/chat/messages/`), El stream, Límites, Pedido
 
-### Community 330 - "ResenaCursorPagination"
+### Community 330 - "CursorConTotal"
 Cohesion: 0.14
 Nodes (9): Paginación de las reseñas (C-08)., Cursor de 20 para los dos scrolls infinitos: la ficha y «Mis reseñas». Cursor y…, ResenaCursorPagination, Un `Request` de DRF, que es lo que el paginador espera. `APIRequestFactory`…, CursorConTotal, CursorPagination, Cuenta el total acá, que es donde se ve el queryset completo. La alternativa…, Claves que la subclase agrega al final de la respuesta. (+1 more)
 
@@ -1379,13 +1401,13 @@ Nodes (9): Paginación de las reseñas (C-08)., Cursor de 20 para los dos scroll
 Cohesion: 0.13
 Nodes (13): Axe, axeSource, viewports, residues(), walk(), files(), flatten(), GRAFIAS (+5 more)
 
-### Community 333 - "mezclar_con_pesos"
+### Community 333 - "materializar_mostradas"
 Cohesion: 0.17
 Nodes (10): materializar_mostradas(), mezclar_con_pesos(), Mezcla al azar, pero dándole más chances de salir primero a lo más cercano.…, Encola la materialización de las tarjetas de TMDB que se mostraron. Como en…, MaterializarMostradasTests, MezclaConPesosTests, patch, SimpleTestCase (+2 more)
 
-### Community 334 - "CountrySelect"
-Cohesion: 0.48
-Nodes (7): CountrySelect(), abrir(), cerrar(), elegir(), teclaEnBuscador(), teclaEnCampo(), normalizar()
+### Community 334 - "ComposeRedisTests"
+Cohesion: 0.22
+Nodes (3): ComposeRedisTests, Lee el compose real (montado como BASE_DIR.parent, igual que `contracts`)., Sin pasar por el entrypoint, `redis-server` correría como root.
 
 ### Community 335 - "Cómo se conecta el chatbot"
 Cohesion: 0.29
@@ -1407,9 +1429,9 @@ Nodes (10): API-key and mTLS attack classes (subagent_type: `general`), Browser-
 Cohesion: 0.40
 Nodes (11): JsonStructureError, preflightJsonText(), beginContainer(), beginString(), beginValue(), closeContainer(), countValue(), currentContainer() (+3 more)
 
-### Community 340 - "ProveedorLLM"
-Cohesion: 0.50
-Nodes (3): ProveedorLLM, Protocol, Lo que cumple cualquier proveedor. `escribir` entrega el texto de a pedazos…
+### Community 340 - "ProduccionAudiovisualFactory"
+Cohesion: 0.04
+Nodes (27): ProduccionAudiovisualFactory, Crea una producción audiovisual simulando un registro de TMDB. Los campos de…, GenerosPorIdiomaTests, TestCase, Solo los campos sin traducción llevan marca; inglés nativo no es un respaldo., TitulosPorIdiomaTests, _BaseResenas, Usuario autenticado, una producción en la base y `materializar` mockeada. El… (+19 more)
 
 ### Community 341 - "Usar multiidioma en FilmAI"
 Cohesion: 0.17
@@ -1423,9 +1445,9 @@ Nodes (15): Job backend: Ruff + tests Django, python manage.py test --verbosity=
 Cohesion: 0.11
 Nodes (18): es_relevante(), normalizar(), Minúsculas, sin tildes y con los espacios colapsados: «CHIHIRÓ » → «chihiro».…, Si un título se muestra en una búsqueda con texto (o con persona). Pasa con 5…, _combinar(), _persona(), Sugerencias de la navbar (13/11/2026): títulos y personas con una sola llamada.…, Hasta 5 sugerencias para el texto `q`, en el orden de TMDB. (+10 more)
 
-### Community 346 - "AD-01': Configurar Django Admin"
-Cohesion: 1.00
-Nodes (3): AD-01': Configurar Django Admin, Módulo 6 — Admin nativo de Django (Marcos), 22/08/2026 — Registro de Usuario en Django Admin
+### Community 346 - "catalogo/migrations/0001_initial.py"
+Cohesion: 0.25
+Nodes (5): Migration, Migration, Migration, django_contrib_postgres_fields, django_core_validators
 
 ### Community 347 - "RelojJWTTests"
 Cohesion: 0.48
@@ -1455,9 +1477,21 @@ Nodes (4): _Medicion, Lo que costó el turno: una `Vuelta` por cada llamada al m
 Cohesion: 0.11
 Nodes (18): Definitive error contract, Errors and ownership, Items, List endpoints, List management, One status per production (16/11/2026), Purpose, Requirements (+10 more)
 
-### Community 355 - ".vecinas"
+### Community 355 - "TopeDeSemillasDeVistasTests"
 Cohesion: 0.16
 Nodes (8): FirmaTests, «Vistas» crece sin techo: solo los últimos títulos son semillas y firma., Agrega a Vistas con la fecha de agregado puesta hace `hace_dias` días., `cantidad` títulos vistos con vector, del más viejo al más reciente., La clave de caché lleva una firma: cambia con la lista, no con «Vistas»., `True` si el pedido se respondió con el pool guardado., Títulos a un ángulo cada vez mayor de `eje(0)`: todos muy cercanos., TopeDeSemillasDeVistasTests
+
+### Community 356 - "chatbot/views.py"
+Cohesion: 0.05
+Nodes (36): La tarjeta completa desde la fila local, o con `titulo: None` si no sirve., Completa en memoria las tarjetas recortadas de una página de mensajes. Hace…, rehidratar(), _tarjeta_rehidratada(), EntradaMensajeSerializer, MensajeSerializer, Meta, Cómo sale el chat por la API: el historial (PR 4). (+28 more)
+
+### Community 357 - "_BaseRecomendado"
+Cohesion: 0.25
+Nodes (6): _BaseRecomendado, TestCase, Recomendado depende de las calificaciones de alguien: sin sesión no hay., Usuario con sesión y TMDB reemplazado por `ServicioFalso`., RecomendadoAutenticacionTests, RecomendadoValidacionTests
+
+### Community 358 - ".send_mail"
+Cohesion: 0.25
+Nodes (4): Command, BaseCommand, Comando de desarrollo: verifica el envío de emails (Resend, Brevo o ambos).…, django_core_mail
 
 ### Community 359 - "Visualize: direction comps & asset production (impeccable reference)"
 Cohesion: 0.67
@@ -1475,21 +1509,25 @@ Nodes (8): CI and automation attack classes (subagent_type: `general`), Core dis
 Cohesion: 0.40
 Nodes (5): 26/08/2026 — CSRF para el access token en cookie httpOnly (JWT_AUTH_COOKIE_USE_CSRF), 26/08/2026 — Fix login Google vs registro + access token solo en cookie httpOnly, 25/08/2026 — Limpieza de storeTokens (quitar parámetro refresh), 22/08/2026 — Refresh token fuera de localStorage, 26/08/2026 — Revisión de PR: email duplicado en Google OAuth, CSRF del login, decodes de URL y sincronización de documentación
 
-### Community 365 - "listas/views.py"
-Cohesion: 0.03
-Nodes (73): Mapa entre idioma efectivo de aplicación y variante del proveedor., Pares `(id_tmdb, tipo de TMDB)` de lo que el usuario ya conoce: «Vistas» y…, vistos(), idioma_efectivo(), Idioma de aplicación sin activar la traducción global de Django., Prioriza la cuenta, las preferencias HTTP con peso y finalmente EN., IdiomaEfectivoTests, SimpleTestCase (+65 more)
+### Community 365 - "ErrorValidacion"
+Cohesion: 0.02
+Nodes (106): frame(), frame_error(), El formato de los eventos del stream (server-sent events). Cada evento es un…, Un evento listo para escribir en el stream., El evento `error`: el mismo sobre `{code, params, errors}` que los errores HTTP., ExcepcionAPI, APIException, Excepción de dominio que conserva códigos y parámetros sin analizar texto. (+98 more)
 
 ### Community 366 - "alta-google.spec.ts"
 Cohesion: 0.21
 Nodes (7): abrir(), barra(), continuar(), Copia, irAlPaso3(), llenarPaso2(), viewports
 
-### Community 367 - "pruebas.py"
+### Community 367 - "EjecutorConSobre"
 Cohesion: 0.17
 Nodes (8): EjecutorConSobre, Ejecutor de pruebas que exige el sobre en toda respuesta de error de la API.…, Vacía la caché antes de cada test. Los límites de tasa (login, registro,…, ResultadoConCacheLimpia, _validar(), DiscoverRunner, django_test_runner, unittest
 
-### Community 369 - "tests_tools.py"
-Cohesion: 0.15
-Nodes (7): BaseTools, DetalleTests, EsquemasTests, LogsSinTextoDelUsuarioTests, TestCase, Las herramientas del chatbot: qué ve el modelo y qué se le impide. El catálogo…, Los logs se guardan: no pueden llevar lo que escribió el usuario ni el modelo.…
+### Community 368 - "Command"
+Cohesion: 0.25
+Nodes (6): Command, BaseCommand, ranking_por_votos(), Recorta en el último espacio antes de `largo`, con «…» si cortó., `{(id_tmdb, tipo): puesto}` con los más votados de TMDB. Lee `discover`…, recortar()
+
+### Community 369 - "CountrySelect"
+Cohesion: 0.48
+Nodes (7): CountrySelect(), abrir(), cerrar(), elegir(), teclaEnBuscador(), teclaEnCampo(), normalizar()
 
 ### Community 370 - "MigracionIdiomaTests"
 Cohesion: 0.50
@@ -1499,17 +1537,21 @@ Nodes (3): MigracionIdiomaTests, TransactionTestCase, Agregar la columna no deci
 Cohesion: 0.10
 Nodes (12): AltaConGoogleTests, DisponibilidadTests, PerfilTests, SimpleTestCase, TestCase, Nombres de usuario reservados (issue #137, 28/10/2026). Nadie puede registrarse…, RegistroTests, ReglaTests (+4 more)
 
+### Community 373 - "_recortar_recomendados"
+Cohesion: 0.33
+Nodes (7): _candidatos(), _es_vieja(), Una entrada sin fecha, o con una que no se entiende, se trata como vieja., Los pk de los chats con algo para recortar. Sin candado: solo detecta., Les quita `titulo` y `anio` a las entradas viejas de `ya_recomendados`., _recortar_recomendados(), _sin_titulo_las_viejas()
+
 ### Community 374 - "Security Audit"
 Cohesion: 0.11
 Nodes (18): Anti-patterns, Core principles, Cost budget, Coverage and prior runs, Full audit planning, Full audit setup, Full audit workflow, Operating modes (+10 more)
 
-### Community 375 - ".is_active"
-Cohesion: 0.50
-Nodes (3): Logueable solo si la cuenta está en estado Activa., Permite que Django/allauth activen la cuenta (`is_active = True`), setter
-
 ### Community 376 - "Responder"
 Cohesion: 0.40
 Nodes (4): Evento, Protocol, Firma que cumplen `orquestador.responder` y `OrquestadorFalso.responder`. Se…, Responder
+
+### Community 380 - "_gustos"
+Cohesion: 0.50
+Nodes (4): _extracto(), _gustos(), Una reseña lista para el perfil: anonimizada, en una línea y recortada., Lo mejor calificado, con un extracto de la reseña si tiene.
 
 ### Community 381 - "VerificarTests"
 Cohesion: 0.36
@@ -1519,13 +1561,13 @@ Nodes (4): Los chequeos que fallaron, como textos (lista vacía: pasaron todos).
 Cohesion: 0.20
 Nodes (3): SimpleTestCase, Ninguna caché guarda contenido de TMDB más de 180 días (#180, tarea 2.8). Los…, TopeDeCacheTests
 
-### Community 386 - "ProvidersViewTests"
-Cohesion: 0.36
-Nodes (3): ProvidersViewTests, TestCase, Con sesión y el país del perfil (decisión del 27/10/2026, issue #124).
+### Community 386 - ".is_active"
+Cohesion: 0.50
+Nodes (3): Logueable solo si la cuenta está en estado Activa., Permite que Django/allauth activen la cuenta (`is_active = True`), setter
 
-### Community 387 - "chatbot/views.py"
-Cohesion: 0.02
-Nodes (138): EntradaMensajeSerializer, MensajeSerializer, Meta, Cómo sale el chat por la API: el historial (PR 4)., Lo que el panel manda: el texto de la pregunta (CU-013)., Una tarjeta guardada, igual que en el evento `tarjetas` (`eventos.Tarjeta`).…, TarjetaSerializer, historial_de() (+130 more)
+### Community 387 - "AvataresView"
+Cohesion: 0.50
+Nodes (3): AvataresView, APIView, Opciones disponibles para el selector, con IDs estables.
 
 ### Community 391 - "Requirement: Suggestions band"
 Cohesion: 0.15
@@ -1539,37 +1581,33 @@ Nodes (3): _puntaje(), Con texto: los primeros 100 por tipo, ordenados por votos
 Cohesion: 0.29
 Nodes (4): SimpleTestCase, D-3 de Brevo como respaldo (docs/decisiones.md): con Brevo la capacidad…, Un contador global lo agotaría cualquiera a propósito (D-3)., TopesDeCorreoFijadosTests
 
-### Community 397 - "TitulosPorIdiomaTests"
-Cohesion: 0.15
-Nodes (4): GenerosPorIdiomaTests, TestCase, Solo los campos sin traducción llevan marca; inglés nativo no es un respaldo., TitulosPorIdiomaTests
-
 ### Community 398 - "next.config.ts"
 Cohesion: 0.33
 Nodes (5): CABECERAS, nextConfig, SIN_REFERRER, withNextIntl, ref_next_intl_plugin
 
 ### Community 405 - "orquestador.py"
 Cohesion: 0.03
-Nodes (102): asgiref_sync, ErrorDelTurno, Estado, Exception, Contrato entre el orquestador del chatbot y la vista que lo transmite (PR 0).…, Algo está pasando (hoy, solo una búsqueda). El front traduce el código., Un pedazo de la respuesta. El front los concatena en el orden en que llegan., El turno no pudo terminar. La causa va al log; el usuario ve un solo mensaje. (+94 more)
+Nodes (131): asgiref_sync, ErrorDelTurno, Estado, Exception, Contrato entre el orquestador del chatbot y la vista que lo transmite (PR 0).…, Algo está pasando (hoy, solo una búsqueda). El front traduce el código., Un pedazo de la respuesta. El front los concatena en el orden en que llegan., El turno no pudo terminar. La causa va al log; el usuario ve un solo mensaje. (+123 more)
 
 ### Community 406 - "field-border-contrast.test.ts"
 Cohesion: 0.50
 Nodes (3): contraste(), css, luminancia()
 
-### Community 412 - "filmai/urls.py"
-Cohesion: 0.07
-Nodes (26): _anulada_hace_poco(), LenientJWTCookieAuthentication, Validación de sesiones JWT, incluida su renovación por cookie., Variante que no revienta si la cookie JWT es inválida o está vencida.…, ¿La rotación anuló esta `refresh` dentro de `VENTANA_ROTACION`?, RefreshSesionSerializer, RefreshSesionView, AvataresView (+18 more)
-
 ### Community 413 - "ProduccionAudiovisual"
 Cohesion: 0.02
-Nodes (200): allauth_account_models, CalificacionFactory, Meta, Factories de factory_boy para la app `catalogo`. Se usan únicamente para…, ResenaFactory, Calificacion, Meta, ProduccionAudiovisual (+192 more)
+Nodes (201): allauth_account_models, Factories de factory_boy para la app `catalogo`. Se usan únicamente para…, Calificacion, Meta, ProduccionAudiovisual, Modelos de la app `catalogo`. Implementa las entidades del dominio de…, Calificación numérica (1-10) que un usuario asigna a una producción (CU-015)., Tipo de producción audiovisual (doc 03: 'Pelicula' | 'Serie'). (+193 more)
+
+### Community 416 - "usuarios/serializers.py"
+Cohesion: 0.02
+Nodes (99): allauth_account, allauth_socialaccount_helpers, allauth_socialaccount_providers_google_views, cambiar(), ContratoErroresAPITests, override_settings, TestCase, Referencia del contrato previo a i18n; cada caso ejecuta código real.… (+91 more)
 
 ### Community 417 - "ATTACK-CLASSES.md"
 Cohesion: 0.14
 Nodes (7): Attack Classes, Attack classes — choose and split based on Phase 1, Architecture summary and companion selection, Deterministic coverage ledger, Phase 1: Map the source and plan coverage, Prior-run input, Reconnaissance
 
 ### Community 424 - "catalogo/views.py"
-Cohesion: 0.12
-Nodes (32): TopesTMDBMixin, CatalogoBaseView, CreditsView, DiscoverView, GenresView, KeywordsView, MovieDetailView, NowPlayingView (+24 more)
+Cohesion: 0.08
+Nodes (35): TopesTMDBMixin, generos_de_todo(), Lista de géneros de «Todo»: los de películas y los de series sin par., Servicio del idioma pedido; fuera del inglés, con respaldo campo por campo.…, servicio_localizado(), idioma_tmdb(), _alternar(), Película, serie, película…; cuando una se acaba, sigue la otra. (+27 more)
 
 ### Community 425 - "UsuarioManager"
 Cohesion: 0.47
@@ -1590,17 +1628,17 @@ Nodes (9): Broker and queue isolation attack classes (subagent_type: `general`),
 ## Knowledge Gaps
 - **1130 isolated node(s):** `fs`, `path`, `{ TextDecoder }`, `REQUIRED_FIELDS`, `REF_FIELDS` (+1125 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 3493 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **93 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **116 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `AppConfig` connect `IdentidadListaTests` to `format.ts`?**
+- **Why does `AppConfig` connect `signals.py` to `api.ts`?**
   _High betweenness centrality (0.209) - this node is a cross-community bridge._
-- **Why does `AppLocale` connect `format.ts` to `IdentidadListaTests`, `ListDetailView.tsx`, `next-intl`, `api.ts`, `vitest`, `@playwright/test`?**
+- **Why does `AppLocale` connect `api.ts` to `format.ts`, `ListDetailView.tsx`, `react`, `ApiError`, `signals.py`, `vitest`, `@playwright/test`?**
   _High betweenness centrality (0.189) - this node is a cross-community bridge._
-- **Why does `UsuarioFactory` connect `UsuarioFactory` to `SeedSoloResenasTests`, `ProvidersViewTests`, `chatbot/views.py`, `ClaveDeConfirmacionEnLogsTests`, `usuarios/serializers.py`, `ContrasenaTests`, `TitulosPorIdiomaTests`, `ComandoGoldenTests`, `Resultado`, `recortar`, `refrescar_vencidos`, `orquestador.py`, `RestriccionesClaveTests`, `ProduccionAudiovisualFactory`, `CalificarIdInexistenteTests`, `Usuario`, `BajaCuentaTests`, `CasosConHistorialTests`, `ProduccionAudiovisual`, `.rafaga`, `agregar_codigo_exito`, `ErroresPerfilTests`, `contar_llamadas`, `GoogleOAuthTests`, `pedir`, `tests_sse.py`, `json`, `.correr`, `LoginDualTests`, `ListasEndpointsTests`, `IngresoDocumentacionTests`, `ErroresContrasenaTests`, `.poblar`, `MisResenasFiltrosTests`, `TMDBClient`, `django_db`, `RegistroIdiomaTests`, `RenovacionBorraCookiesTests`, `.url`, `LimiteLoginAdminTests`, `PerfilTests`, `tool`, `ArmarPerfilTests`, `ComandoChatearTests`, `IdiomaDelDestinatarioTests`, `usuarios/admin.py`, `._calificacion_existente`, `MisListasTests`, `ContratoErroresAPITests`, `AdminStaffParcialTests`, `RelojJWTTests`, `QueriesNoCrecenConLasFilasTests`, `CodigosValidacionListasTests`, `HistorialTests`, `EndpointEstadoTests`, `CorreosContratoTests`, `IdentidadListaTests`, `RecuperarContrasenaTests`, `CorreoNoEncoladoTests`, `tests_tools.py`, `test_nombres_reservados.py`, `ErroresGoogleTests`?**
-  _High betweenness centrality (0.132) - this node is a cross-community bridge._
+- **Why does `UsuarioFactory` connect `UsuarioFactory` to `CalificacionFactory`, `ClaveDeConfirmacionEnLogsTests`, `ContrasenaTests`, `ComandoGoldenTests`, `Resultado`, `recortar`, `ListaFactory`, `refrescar_vencidos`, `orquestador.py`, `Usuario`, `RestriccionesClaveTests`, `json`, `CasosConHistorialTests`, `ProduccionAudiovisual`, `.rafaga`, `usuarios/serializers.py`, `ErroresPerfilTests`, `CalificarIdInexistenteTests`, `GoogleOAuthTests`, `pedir`, `tests_sse.py`, `django_core_cache`, `ActividadTests`, `LoginDualTests`, `ListasEndpointsTests`, `IngresoDocumentacionTests`, `ProvidersViewTests`, `ErroresContrasenaTests`, `.poblar`, `MisResenasFiltrosTests`, `TMDBClient`, `tests_tools.py`, `RenovacionBorraCookiesTests`, `vector_a`, `LimiteLoginAdminTests`, `PerfilTests`, `tool`, `ArmarPerfilTests`, `ComandoChatearTests`, `IdiomaDelDestinatarioTests`, `ProduccionAudiovisualFactory`, `._calificacion_existente`, `MisListasTests`, `AdminStaffParcialTests`, `RelojJWTTests`, `QueriesNoCrecenConLasFilasTests`, `CodigosValidacionListasTests`, `HistorialTests`, `poner_estado`, `CorreosContratoTests`, `_BaseRecomendado`, `Command`, `RecuperarContrasenaTests`, `CorreoNoEncoladoTests`, `ErrorValidacion`, `test_nombres_reservados.py`, `RutasSinBarraTests`, `ErroresGoogleTests`?**
+  _High betweenness centrality (0.133) - this node is a cross-community bridge._
 - **Are the 126 inferred relationships involving `UsuarioFactory` (e.g. with `CalificacionFactory` and `ResenaAdminTests`) actually correct?**
   _`UsuarioFactory` has 126 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 76 inferred relationships involving `ProduccionAudiovisual` (e.g. with `ProduccionAudiovisualFactory` and `ProduccionAudiovisual`) actually correct?**
