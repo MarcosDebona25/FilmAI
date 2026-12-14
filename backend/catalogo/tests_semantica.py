@@ -24,6 +24,7 @@ from catalogo.models import (
 )
 from catalogo.services.embeddings import (
     MODEL_VERSION,
+    PRESUPUESTO_CARGA,
     EmbeddingProviderError,
     generar_vector,
     modelo_cargado,
@@ -294,7 +295,8 @@ class BuscarSemanticoTests(TestCase):
 
         buscar_semantico("algo")
 
-        self.embeber.assert_called_once_with("algo", timeout=20, reintentos=0)
+        # La constante y no el número: el presupuesto bajó de 20 a 5 s (30/11/2026).
+        self.embeber.assert_called_once_with("algo", **PRESUPUESTO_CARGA)
 
     def test_registra_cuanto_espero(self):
         self.cargado.return_value = False
