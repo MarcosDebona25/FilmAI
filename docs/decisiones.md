@@ -138,6 +138,19 @@ Antes de quitar cada detalle de implementación (endpoints, migraciones, nombres
 
 Archivos: `docs/01_Presentación Idea-Proyecto.docx.md`, `docs/02_Especificación de Requerimientos.md`, `docs/03_Modelos de Datos y de Diseño.md`, `docs/03_DiagramaCU.md`, `docs/03_DiagramaClases_DiagramaTablas.json` y este archivo.
 
+### 15/12/2026 — Repaso de los casos de uso contra el código
+
+Segundo repaso de CU-001 a CU-021, admin incluido, leyendo el código. Se mantiene el criterio del 15/10: el documento describe lo que hace la app. En dos casos había que elegir entre cambiar la app o el documento y se eligió el documento:
+
+- **Cancelar el registro (CU-001).** No hay botón «Cancelar» ni confirmación: salir del formulario no guarda nada, así que no hay nada que confirmar.
+- **Quitar un título de una lista (CU-012).** La app pide confirmación antes de quitarlo. «Deshacer» queda solo en los cambios de estado y en Viendo, que no piden confirmación.
+
+El resto son precisiones: la reserva de una cuenta pendiente dura entre 24 y 48 horas, la pantalla del enlace de confirmación vencido y la del inválido es la misma, el tope de 1000 títulos es solo de las listas personalizadas, y los nombres de botones, secciones y mensajes son los de la app en español.
+
+Queda por probar en ejecución el alta y el borrado de usuarios desde el admin.
+
+Archivos: `docs/02_Especificación de Requerimientos.md`, `README.md`
+
 ---
 
 ## Infraestructura
@@ -309,6 +322,12 @@ Revisión de Gonza sobre el #225, aplicada sobre la rama de Marcos (sin cambios 
 - **No se cambia** «Continue with Google» en `/register` con una cuenta ya existente (va directo a `/complete-signup` sin probar antes el login; ya pasaba antes de este PR): queda como hallazgo y decisión de diseño aparte.
 
 Archivos: `traducciones/claves.csv`, `traducciones/claves-extra.csv`, `frontend/messages/{en,es}/common.json`, `frontend/components/access/signup-steps.tsx`, `frontend/app/(public)/register/page.tsx`, `frontend/app/complete-signup/page.tsx`, `frontend/tests/access-screens.test.tsx`, `frontend/tests/complete-signup.test.tsx`.
+
+### 15/12/2026 — El nombre de una pendiente vencida también se libera con Google y en el perfil
+
+El registro por correo libera las cuentas pendientes vencidas antes de comprobar si el nombre está tomado (F4, 20/10). El alta con Google lo hacía solo para el correo, y el cambio de nombre en el perfil, para ninguno. En esos dos formularios el chequeo en vivo decía «Disponible» y al guardar se rechazaba el nombre, hasta la limpieza de la madrugada. Ahora los tres llaman a `liberar_pendientes_vencidas(nombre_usuario=…)`. Una pendiente vigente sigue reservando su nombre. En el perfil solo corre si el nombre cambia.
+
+Archivos: `backend/usuarios/serializers.py`, `backend/usuarios/test_seguridad_pendientes.py`
 
 ---
 
