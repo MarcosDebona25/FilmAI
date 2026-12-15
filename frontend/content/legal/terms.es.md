@@ -21,7 +21,7 @@ Para crear una cuenta tenés que tener al menos 13 años y brindar información 
 
 Sos responsable de mantener la confidencialidad de tu contraseña y de toda la actividad que se realice desde tu cuenta. Si notás un uso no autorizado, avisanos lo antes posible.
 
-Podés dar de baja tu cuenta en cualquier momento desde Preferencias. La baja es definitiva y no se puede revertir.
+Podés dar de baja tu cuenta en cualquier momento desde Configuración. La baja es definitiva y no se puede revertir.
 
 ## 4. Calificaciones y reseñas
 

@@ -87,7 +87,7 @@ for (const locale of ["en", "es"] as const) {
     await expect(
       page.getByRole("heading", { name: nextMessages.nav.main.settings, exact: true })
     ).toBeVisible();
-    expect(account.getPreferencias().idioma).toBe(next);
+    expect(account.getConfiguracion().idioma).toBe(next);
     expect(
       (await page.context().cookies()).find((cookie) => cookie.name === "filmai_locale")?.value
     ).toBe(next);
@@ -197,7 +197,7 @@ test("fallo de guardado deja cuenta y cookie intactas", async ({ page }) => {
   await prepararCuenta(page, "es");
   await page.goto("/settings");
   await expect(page.getByRole("main").getByRole("radio", { name: "Español" })).toBeChecked();
-  await page.route("**/api/preferences/", (route) =>
+  await page.route("**/api/settings/", (route) =>
     route.request().method() === "PUT"
       ? route.fulfill({ status: 500, json: { code: "server_error", params: {}, errors: [] } })
       : route.fallback()

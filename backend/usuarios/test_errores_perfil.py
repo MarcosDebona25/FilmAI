@@ -1,4 +1,4 @@
-"""Pruebas HTTP separadas del sobre nuevo en perfil y preferencias."""
+"""Pruebas HTTP separadas del sobre nuevo en perfil y configuración."""
 
 from django.conf import settings
 from django.test import TestCase, override_settings
@@ -94,7 +94,7 @@ class ErroresPerfilTests(TestCase):
         self.assertEqual(response.data["errors"], [])
         self.assertEqual(response.data["code"], "username_already_used")
 
-    def test_preferencias_usa_claves_machine_y_rechaza_null_sin_params(self):
+    def test_configuracion_usa_claves_machine_y_rechaza_null_sin_params(self):
         """Idioma inválido enumera claves soportadas; null conserva su propio código."""
         for valor, codigo, parametros in (
             (
@@ -106,7 +106,7 @@ class ErroresPerfilTests(TestCase):
         ):
             with self.subTest(valor=valor):
                 response = self.client.put(
-                    "/api/preferences/", {"idioma": valor}, format="json"
+                    "/api/settings/", {"idioma": valor}, format="json"
                 )
                 self.assertEqual(response.status_code, 400)
                 self.assertEqual(

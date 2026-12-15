@@ -13,7 +13,7 @@ declare const messages: {
       "skipToContent": "Saltar al contenido",
       "profile": "Mi perfil",
       "ratingsReviews": "Calificaciones y reseñas",
-      "settings": "Preferencias",
+      "settings": "Configuración",
       "terms": "Términos y condiciones",
       "breadcrumbLabel": "Ruta",
       "brandLandingLabel": "FilmAI, volver a la portada",
@@ -344,7 +344,7 @@ declare const messages: {
       "copyright": "© {year} FilmAI. Todos los derechos reservados.",
       "descriptionMobile": "Descubrí, calificá y organizá películas y series, con recomendaciones de un asistente con IA.",
       "creditsLink": "Créditos",
-      "languageLink": "Idioma: {language}. Cambiá el idioma en Preferencias.",
+      "languageLink": "Idioma: {language}. Cambiá el idioma en Configuración.",
       "askFilmAI": "Preguntale a FilmAI"
     }
   },
@@ -708,7 +708,7 @@ declare const messages: {
       "interfaceLabel": "Idioma de la interfaz",
       "interfaceHelp": "Se aplica al instante y se guarda en tu cuenta. También lo usamos para los correos que te mandamos."
     },
-    "loading": "Cargando preferencias…",
+    "loading": "Cargando configuración…",
     "privacy": {
       "heading": "Privacidad",
       "futureNotice": "Estas preferencias se guardan, pero todavía no cambian la visibilidad de reseñas o listas ni activan correos.",

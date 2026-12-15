@@ -17,7 +17,7 @@ import { routes } from "@/lib/routes";
 const itemClass =
   "flex h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-[0.9375rem] font-medium text-foreground no-underline hover:bg-raised-2 focus-visible:bg-raised-2 focus-visible:outline-2 focus-visible:outline-ring";
 
-/** Menú de la cuenta (avatar → perfil, reseñas, preferencias, cerrar sesión). */
+/** Menú de la cuenta (avatar → perfil, reseñas, configuración, cerrar sesión). */
 export function AccountMenu() {
   const t = useTranslations("nav");
   const common = useTranslations("common.actions");

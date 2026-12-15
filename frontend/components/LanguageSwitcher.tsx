@@ -12,7 +12,7 @@ export function LanguageSwitcher({ account = false }: { account?: boolean }) {
   const locale = useLocale();
   const t = useTranslations("settings.language");
   const router = useRouter();
-  const { actualizarPreferencia } = useAccount();
+  const { actualizarConfiguracion } = useAccount();
   const name = useId();
   const inputs = useRef<Partial<Record<AppLocale, HTMLInputElement>>>({});
   const restoreFocus = useRef<AppLocale | null>(null);
@@ -32,7 +32,7 @@ export function LanguageSwitcher({ account = false }: { account?: boolean }) {
     setSaving(true);
     setError(false);
     try {
-      if (account) await actualizarPreferencia("idioma", next);
+      if (account) await actualizarConfiguracion("idioma", next);
       else {
         persistLocale(next);
         router.refresh();

@@ -57,11 +57,11 @@ Desarrollar una aplicación web integral que permita gestionar, calificar y expl
 - Los datos sensibles (email, nombre, apellido) se anonimizan antes de ser enviados al proveedor del LLM.
 - Soporte para cancelación de solicitudes en curso.
 
-### Perfil y preferencias
+### Perfil y configuración
 
 - Edición inline del perfil: nombre, apellido, nombre de usuario, avatar y contraseña.
 - Selección de avatar desde una galería ampliable de opciones predefinidas, sin subida de fotos propias.
-- Preferencias: idioma, privacidad del perfil y notificaciones (la app es solo oscura).
+- Configuración: idioma, privacidad del perfil y notificaciones (la app es solo oscura).
 - Baja de cuenta con eliminación lógica (soft delete).
 
 ---
@@ -342,7 +342,7 @@ idiomas conocidos y la misma contraseña:
 La migración de idioma no rellena las cuentas anteriores ni cambia
 `LANGUAGE_CODE`. Sin preferencia guardada, el backend usa `Accept-Language`
 (pesos y regiones), con inglés como respaldo. El registro normal y Google
-guarda el idioma activo; se cambia con `PUT /api/preferences/` enviando
+guarda el idioma activo; se cambia con `PUT /api/settings/` enviando
 `{"idioma": "en"}` o `{"idioma": "es"}`. Los datos de usuario y perfil lo
 exponen en lectura. `seed --solo-resenas` conserva los idiomas existentes.
 

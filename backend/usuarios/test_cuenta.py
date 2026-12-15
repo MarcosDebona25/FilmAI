@@ -1,4 +1,4 @@
-"""Preferencias, conservación de datos y acceso según el estado de cuenta."""
+"""Configuración, conservación de datos y acceso según el estado de cuenta."""
 
 from unittest.mock import patch
 
@@ -17,7 +17,7 @@ from .factories import UsuarioFactory
 from .models import EstadoCuenta, Usuario
 
 
-class PreferenciasTests(TestCase):
+class ConfiguracionTests(TestCase):
     def setUp(self):
         self.usuario = UsuarioFactory()
         self.refresh = RefreshToken.for_user(self.usuario)
@@ -34,7 +34,7 @@ class PreferenciasTests(TestCase):
             "notif_resenas": True,
             "notif_novedades": True,
         }
-        self.assertEqual(self.client.get("/api/preferences/").json(), esperado)
+        self.assertEqual(self.client.get("/api/settings/").json(), esperado)
         for campo, valor in (
             ("perfil_publico", False),
             ("notif_recomendaciones", False),
@@ -44,25 +44,25 @@ class PreferenciasTests(TestCase):
             with self.subTest(campo=campo):
                 esperado[campo] = valor
                 response = self.client.put(
-                    "/api/preferences/", {campo: valor}, content_type="application/json"
+                    "/api/settings/", {campo: valor}, content_type="application/json"
                 )
                 self.assertEqual(response.status_code, 200)
                 self.assertEqual(response.json(), esperado)
-                self.assertEqual(self.client.get("/api/preferences/").json(), esperado)
+                self.assertEqual(self.client.get("/api/settings/").json(), esperado)
         self.assertEqual(
             self.client.put(
-                "/api/preferences/", {}, content_type="application/json"
+                "/api/settings/", {}, content_type="application/json"
             ).json(),
             esperado,
         )
 
     def test_no_autenticado_no_lee_ni_escribe(self):
-        """Preferencias privadas: tanto leer como modificar exige JWT."""
+        """Configuración privada: tanto leer como modificar exige JWT."""
         cliente = Client()
-        self.assertEqual(cliente.get("/api/preferences/").status_code, 401)
+        self.assertEqual(cliente.get("/api/settings/").status_code, 401)
         self.assertEqual(
             cliente.put(
-                "/api/preferences/", {}, content_type="application/json"
+                "/api/settings/", {}, content_type="application/json"
             ).status_code,
             401,
         )
@@ -72,7 +72,7 @@ class PreferenciasTests(TestCase):
         otro = UsuarioFactory()
         antes = Usuario.objects.values().get(pk=self.usuario.pk)
         response = self.client.put(
-            "/api/preferences/",
+            "/api/settings/",
             {
                 "pk": otro.pk,
                 "usuario": otro.pk,
@@ -100,7 +100,7 @@ class PreferenciasTests(TestCase):
         ):
             with self.subTest(campo=campo):
                 response = self.client.put(
-                    "/api/preferences/",
+                    "/api/settings/",
                     {"notif_recomendaciones": False, campo: valor},
                     content_type="application/json",
                 )
@@ -112,12 +112,12 @@ class PreferenciasTests(TestCase):
                 self.assertTrue(self.usuario.notif_recomendaciones)
 
     def test_put_cookie_exige_csrf(self):
-        """El navegador necesita CSRF para cambiar preferencias."""
+        """El navegador necesita CSRF para cambiar la configuración."""
         cliente = Client(enforce_csrf_checks=True)
         cliente.cookies["access"] = str(self.refresh.access_token)
         self.assertEqual(
             cliente.put(
-                "/api/preferences/",
+                "/api/settings/",
                 {"perfil_publico": False},
                 content_type="application/json",
             ).status_code,
@@ -126,7 +126,7 @@ class PreferenciasTests(TestCase):
         cliente.get("/api/auth/csrf/")
         self.assertEqual(
             cliente.put(
-                "/api/preferences/",
+                "/api/settings/",
                 {"perfil_publico": False},
                 content_type="application/json",
                 HTTP_X_CSRFTOKEN=cliente.cookies["csrftoken"].value,
@@ -180,7 +180,7 @@ class EstadoCuentaTests(TestCase):
                 self.assertEqual(
                     response.status_code, 200 if activa else 403, response.content
                 )
-                for url in ("/api/profile/", "/api/preferences/", "/api/lists/"):
+                for url in ("/api/profile/", "/api/settings/", "/api/lists/"):
                     response = Client().get(
                         url, HTTP_AUTHORIZATION=f"Bearer {refresh.access_token}"
                     )

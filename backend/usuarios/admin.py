@@ -70,7 +70,7 @@ class UsuarioAdmin(BaseUserAdmin):
             },
         ),
         (
-            "Preferencias",
+            "Configuración",
             {
                 "fields": (
                     "perfil_publico",

@@ -13,11 +13,11 @@ vi.mock("@/lib/api", async (original) => ({
   apiFetch: vi.fn(),
 }));
 function Probe() {
-  const { perfil, preferencias } = useAccount();
+  const { perfil, configuracion } = useAccount();
   return (
     <>
       <output data-testid="account">
-        {perfil?.idioma ?? "null"}:{preferencias?.idioma ?? "null"}
+        {perfil?.idioma ?? "null"}:{configuracion?.idioma ?? "null"}
       </output>
       <LanguageSwitcher account />
     </>
@@ -32,7 +32,7 @@ function setup(
   vi.mocked(apiFetch).mockImplementation(async (path, options) => {
     if (options?.method === "PUT") return save();
     if (path === "/api/profile/") return { pk: 1, idioma };
-    if (path === "/api/preferences/") return { idioma };
+    if (path === "/api/settings/") return { idioma };
     return [];
   });
   render(
@@ -55,7 +55,7 @@ describe("sincronización de cuenta y selector", () => {
   });
   it("idioma nulo conserva la resolución vigente", async () => {
     setup(null);
-    await waitFor(() => expect(apiFetch).toHaveBeenCalledWith("/api/preferences/"));
+    await waitFor(() => expect(apiFetch).toHaveBeenCalledWith("/api/settings/"));
     expect(document.cookie).toContain(`${localeCookie}=es`);
     expect(router.refresh).not.toHaveBeenCalled();
   });
@@ -76,7 +76,7 @@ describe("sincronización de cuenta y selector", () => {
     await act(async () => complete({ idioma: "en" }));
     expect(document.cookie).toContain(`${localeCookie}=en`);
     expect(screen.getByTestId("account")).toHaveTextContent("en:en");
-    expect(apiFetch).toHaveBeenCalledWith("/api/preferences/", {
+    expect(apiFetch).toHaveBeenCalledWith("/api/settings/", {
       method: "PUT",
       body: { idioma: "en" },
     });

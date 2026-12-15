@@ -834,19 +834,9 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorEnvelope'
-  /api/catalogo/explore/:
+  /api/catalogo/discover/:
     get:
-      operationId: catalogo_explore_retrieve
-      description: |-
-        Buscar (C-06): texto opcional, tipo y filtros, en una sola respuesta.
-
-        `q` admite cualquier texto: se recorta y se mide después (decisión del
-        14/10/2026; títulos como «WALL·E» necesitan signos). Qué llamadas hace a
-        TMDB para cada combinación lo decide `services/explore.py`.
-
-        `persona` (id de TMDB) y `rol` (`director` o `actor`) filtran por lo que
-        hizo esa persona (13/11/2026); una persona que TMDB no conoce es un 404
-        (Not Found) con `person_not_found`.
+      operationId: catalogo_discover_retrieve
       tags:
       - catalogo
       security:
@@ -866,9 +856,19 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorEnvelope'
-  /api/catalogo/discover/:
+  /api/catalogo/explore/:
     get:
-      operationId: catalogo_discover_retrieve
+      operationId: catalogo_explore_retrieve
+      description: |-
+        Buscar (C-06): texto opcional, tipo y filtros, en una sola respuesta.
+
+        `q` admite cualquier texto: se recorta y se mide después (decisión del
+        14/10/2026; títulos como «WALL·E» necesitan signos). Qué llamadas hace a
+        TMDB para cada combinación lo decide `services/explore.py`.
+
+        `persona` (id de TMDB) y `rol` (`director` o `actor`) filtran por lo que
+        hizo esa persona (13/11/2026); una persona que TMDB no conoce es un 404
+        (Not Found) con `person_not_found`.
       tags:
       - catalogo
       security:
@@ -1831,70 +1831,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorEnvelope'
-  /api/preferences/:
-    get:
-      operationId: preferences_retrieve
-      tags:
-      - preferences
-      security:
-      - jwtHeaderAuth: []
-      - jwtCookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/PreferenciasLectura'
-          description: ''
-        4XX:
-          description: Error con el sobre de códigos estables.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorEnvelope'
-        5XX:
-          description: Error con el sobre de códigos estables.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorEnvelope'
-    put:
-      operationId: preferences_update
-      tags:
-      - preferences
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/Preferencias'
-          application/x-www-form-urlencoded:
-            schema:
-              $ref: '#/components/schemas/Preferencias'
-          multipart/form-data:
-            schema:
-              $ref: '#/components/schemas/Preferencias'
-      security:
-      - jwtHeaderAuth: []
-      - jwtCookieAuth: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/PreferenciasLectura'
-          description: ''
-        4XX:
-          description: Error con el sobre de códigos estables.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorEnvelope'
-        5XX:
-          description: Error con el sobre de códigos estables.
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorEnvelope'
   /api/profile/:
     get:
       operationId: profile_retrieve
@@ -2353,6 +2289,70 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorEnvelope'
+  /api/settings/:
+    get:
+      operationId: settings_retrieve
+      tags:
+      - settings
+      security:
+      - jwtHeaderAuth: []
+      - jwtCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConfiguracionLectura'
+          description: ''
+        4XX:
+          description: Error con el sobre de códigos estables.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error con el sobre de códigos estables.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+    put:
+      operationId: settings_update
+      tags:
+      - settings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Configuracion'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Configuracion'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Configuracion'
+      security:
+      - jwtHeaderAuth: []
+      - jwtCookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConfiguracionLectura'
+          description: ''
+        4XX:
+          description: Error con el sobre de códigos estables.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        5XX:
+          description: Error con el sobre de códigos estables.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
 components:
   schemas:
     AutorEnum:
@@ -2408,6 +2408,50 @@ components:
       - estado
       - id_tmdb
       - tipo
+    Configuracion:
+      type: object
+      description: Adjunta metadata después de que Serializer.is_valid reconstruye
+        errores.
+      properties:
+        idioma:
+          $ref: '#/components/schemas/Idioma704Enum'
+        perfil_publico:
+          type: boolean
+          title: Perfil público
+        notif_recomendaciones:
+          type: boolean
+          title: Notif. recomendaciones
+        notif_resenas:
+          type: boolean
+          title: Notif. reseñas
+        notif_novedades:
+          type: boolean
+          title: Notif. novedades
+    ConfiguracionLectura:
+      type: object
+      description: Las cuentas anteriores pueden leerse con idioma nulo, sin permitir
+        borrarlo.
+      properties:
+        idioma:
+          readOnly: true
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/Idioma704Enum'
+          - $ref: '#/components/schemas/NullEnum'
+        perfil_publico:
+          type: boolean
+          title: Perfil público
+        notif_recomendaciones:
+          type: boolean
+          title: Notif. recomendaciones
+        notif_resenas:
+          type: boolean
+          title: Notif. reseñas
+        notif_novedades:
+          type: boolean
+          title: Notif. novedades
+      required:
+      - idioma
     EntradaMensaje:
       type: object
       description: 'Lo que el panel manda: el texto de la pregunta (CU-013).'
@@ -2619,50 +2663,6 @@ components:
           oneOf:
           - $ref: '#/components/schemas/Idioma90bEnum'
           - $ref: '#/components/schemas/NullEnum'
-    Preferencias:
-      type: object
-      description: Adjunta metadata después de que Serializer.is_valid reconstruye
-        errores.
-      properties:
-        idioma:
-          $ref: '#/components/schemas/Idioma704Enum'
-        perfil_publico:
-          type: boolean
-          title: Perfil público
-        notif_recomendaciones:
-          type: boolean
-          title: Notif. recomendaciones
-        notif_resenas:
-          type: boolean
-          title: Notif. reseñas
-        notif_novedades:
-          type: boolean
-          title: Notif. novedades
-    PreferenciasLectura:
-      type: object
-      description: Las cuentas anteriores pueden leerse con idioma nulo, sin permitir
-        borrarlo.
-      properties:
-        idioma:
-          readOnly: true
-          nullable: true
-          oneOf:
-          - $ref: '#/components/schemas/Idioma704Enum'
-          - $ref: '#/components/schemas/NullEnum'
-        perfil_publico:
-          type: boolean
-          title: Perfil público
-        notif_recomendaciones:
-          type: boolean
-          title: Notif. recomendaciones
-        notif_resenas:
-          type: boolean
-          title: Notif. reseñas
-        notif_novedades:
-          type: boolean
-          title: Notif. novedades
-      required:
-      - idioma
     RefreshSesion:
       type: object
       properties:

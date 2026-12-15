@@ -7,23 +7,23 @@ test("la app es solo oscura: sin selector de tema", async ({ page }) => {
   await prepararCuenta(page);
   await page.goto("/settings");
 
-  await expect(page.getByRole("heading", { name: "Preferencias", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Configuración", level: 1 })).toBeVisible();
   await expect(page.getByRole("radio", { name: "Claro" })).toHaveCount(0);
   await expect(page.locator("html")).toHaveClass(/dark/);
 });
 
-test("un interruptor guarda la preferencia y lo anuncia", async ({ page }) => {
+test("un interruptor guarda el ajuste y lo anuncia", async ({ page }) => {
   const cuenta = await prepararCuenta(page);
   await page.goto("/settings");
   await expect(page.getByRole("note")).toContainText("todavía no cambian la visibilidad");
 
   const semanal = page.getByRole("switch", { name: "Recomendaciones semanales" });
-  const antes = cuenta.getPreferencias().notif_recomendaciones;
+  const antes = cuenta.getConfiguracion().notif_recomendaciones;
   await expect(semanal).toHaveAttribute("aria-checked", String(antes));
   await semanal.click();
 
   await expect(semanal).toHaveAttribute("aria-checked", String(!antes));
-  expect(cuenta.getPreferencias().notif_recomendaciones).toBe(!antes);
+  expect(cuenta.getConfiguracion().notif_recomendaciones).toBe(!antes);
   await expect(page.getByRole("switch", { name: "Perfil público" })).toBeVisible();
 });
 
