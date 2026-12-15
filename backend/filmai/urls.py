@@ -21,7 +21,7 @@ from filmai.documentation import (
     ingresar_a_documentacion,
 )
 from usuarios.authentication import RefreshSesionView
-from usuarios.cuenta import DesactivarCuentaView, PreferenciasView
+from usuarios.cuenta import ConfiguracionView, DesactivarCuentaView
 from usuarios.perfil import AvataresView, CambiarContrasenaView, PerfilView
 from usuarios.views import (
     THROTTLES_REENVIO,
@@ -95,7 +95,7 @@ urlpatterns = [
     ),
     path("api/profile/", PerfilView.as_view(), name="perfil"),
     path("api/avatars/", AvataresView.as_view(), name="avatares"),
-    path("api/preferences/", PreferenciasView.as_view(), name="preferencias"),
+    path("api/settings/", ConfiguracionView.as_view(), name="configuracion"),
     path(
         "api/account/deactivate/",
         DesactivarCuentaView.as_view(),

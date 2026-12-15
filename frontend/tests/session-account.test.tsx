@@ -53,7 +53,7 @@ describe("AccountProvider cuando la cuenta no carga", () => {
 
 describe("AccountProvider al navegar", () => {
   it("con el perfil cargado, cambiar de ruta no lo vuelve a pedir", async () => {
-    // Antes cada navegación repetía perfil, avatares y preferencias (22/10/2026).
+    // Antes cada navegación repetía perfil, avatares y configuración (22/10/2026).
     nav.pathname = "/home";
     vi.mocked(apiFetch).mockReset();
     vi.mocked(apiFetch).mockImplementation(async (path) => {

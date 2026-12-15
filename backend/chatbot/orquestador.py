@@ -277,19 +277,20 @@ def _mensaje_de_tool(llamada, resultado):
     }
 
 
-def _correr_tools(ctx, llamadas, segundos):
+def _correr_tools(ctx, llamadas, segundos, hechas):
     """Corre las tools de una vuelta, en orden, con `segundos` para toda la tanda.
 
-    Devuelve dos listas: los mensajes de resultado para el modelo y, para el log,
-    un `nombre(cantidad)` por tool. Una función puede devolver varios valores en
-    Python (una tupla); en Java habría que armar una clase chica para eso.
+    Anota cada tool en `hechas` apenas termina: el mensaje de resultado para el
+    modelo y, para el log, un `nombre(cantidad)`. Así, si el plazo corta la tanda a
+    la mitad, quien la llamó conserva lo que ya terminó (`_buscar`). La lista la
+    comparten dos hilos: `append` de una tupla es atómico en CPython, y quien lee
+    copia la lista antes de usarla.
 
     Corre en un hilo, y un hilo no se puede cancelar desde afuera. Por eso el
     tiempo viaja hacia adentro: `plazo_de_red` deja anotado cuánto queda, y TMDB y
     Ollama lo consultan antes de cada pedido (`catalogo/plazo.py`). Además TMDB usa
     acá un timeout más corto que en el resto de la app (`CHAT_TMDB_TIMEOUT`).
     """
-    resultados, resumen = [], []
     with plazo_de_red(
         segundos,
         timeout_tmdb=settings.CHAT_TMDB_TIMEOUT,
@@ -302,9 +303,12 @@ def _correr_tools(ctx, llamadas, segundos):
                 resultado = {"error": "tool_failed"}
             else:
                 resultado = ejecutar(ctx, llamada.nombre, argumentos)
-            resumen.append(f"{_nombre_para_el_log(llamada)}({_cantidad_de(resultado)})")
-            resultados.append(_mensaje_de_tool(llamada, resultado))
-    return resultados, resumen
+            hechas.append(
+                (
+                    _mensaje_de_tool(llamada, resultado),
+                    f"{_nombre_para_el_log(llamada)}({_cantidad_de(resultado)})",
+                )
+            )
 
 
 def _tools_sin_tiempo(llamadas):
@@ -627,27 +631,36 @@ async def _buscar(turno, vuelta):
     `False` si no había tiempo para correrlas o si se pasaron: en los dos casos el
     modelo las recibe como fallidas y `_conversar` pasa a la respuesta final.
 
-    Si se pasan, el `Corte` deja de esperarlas pero el hilo sigue hasta que la tool
+    Si se pasan, el modelo recibe con su resultado las que ya terminaron (aunque
+    fueran las primeras de la tanda, no se tira lo hecho) y las demás como fallidas.
+    El `Corte` deja de esperarlas pero el hilo sigue hasta que la tool
     termina (un hilo no se puede cancelar). Termina enseguida, porque adentro TMDB y
     Ollama tienen el mismo límite (`plazo_de_red`). Mientras tanto, lo próximo que
     vaya al hilo (las sagas, el guardado) espera detrás.
     """
     segundos = turno.plazo.queda(reserva=turno.reserva())
     a_tiempo = segundos > 0
+    hechas = []
     if a_tiempo:
         corte = turno.plazo.cortar(reserva=turno.reserva())
         try:
-            resultados, resumen = await corte.esperar(
-                en_hilo(_correr_tools, turno.ctx, vuelta.llamadas, segundos)
+            await corte.esperar(
+                en_hilo(_correr_tools, turno.ctx, vuelta.llamadas, segundos, hechas)
             )
         except TimeoutError:
             if not corte.vencio():
                 raise
             logger.warning("El plazo cortó las tools")
             a_tiempo = False
+    # Una copia: el hilo de una tanda cortada puede seguir agregando.
+    hechas = list(hechas)
+    resultados = [mensaje for mensaje, _ in hechas]
+    resumen = [linea for _, linea in hechas]
     if not a_tiempo:
         turno.sin_tiempo = "busqueda"
-        resultados, resumen = _tools_sin_tiempo(vuelta.llamadas)
+        faltan, en_log = _tools_sin_tiempo(vuelta.llamadas[len(hechas) :])
+        resultados += faltan
+        resumen += en_log
     turno.tools_pedidas.extend(resumen)
     turno.mensajes.append(_mensaje_del_asistente(vuelta))
     turno.mensajes.extend(resultados)

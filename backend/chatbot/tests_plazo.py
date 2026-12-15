@@ -13,6 +13,7 @@ El `Corte` real se prueba aparte, al final, con un límite de 0 segundos.
 """
 
 import asyncio
+import threading
 from unittest.mock import patch
 
 from django.test import SimpleTestCase, override_settings
@@ -238,6 +239,53 @@ class CerrarConLoQueHayTests(BasePlazo):
         self.assertIn("tool_failed", resultado["content"])
         self.assertEqual(aviso["role"], "system")
         self.assertIn("tools=descubrir(sin_tiempo)", linea)
+        self.assertIn("sin_tiempo=busqueda", linea)
+
+    async def test_si_el_plazo_corta_a_la_mitad_conserva_las_tools_que_terminaron(self):
+        primera_lista, soltar = threading.Event(), threading.Event()
+        self.addCleanup(soltar.set)
+
+        def rapida(ctx, **argumentos):
+            primera_lista.set()
+            return {"resultados": [{"id_tmdb": 1}]}
+
+        def colgada(ctx, **argumentos):
+            soltar.wait(5)
+            return {"resultados": []}
+
+        en_hilo = orquestador.en_hilo
+
+        async def cortar_tras_la_primera(funcion, *args, **kwargs):
+            if funcion is not orquestador._correr_tools:
+                return await en_hilo(funcion, *args, **kwargs)
+            tarea = asyncio.ensure_future(en_hilo(funcion, *args, **kwargs))
+            self.addCleanup(tarea.cancel)
+            await asyncio.to_thread(primera_lista.wait, 5)
+            # La primera terminó y la segunda sigue: vence el plazo.
+            self.reloj.avanzar(30)
+
+        with (
+            patch.dict(FUNCIONES, {"descubrir": rapida, "detalle": colgada}),
+            patch("chatbot.orquestador.en_hilo", cortar_tras_la_primera),
+        ):
+            linea = await self.linea(
+                [
+                    [
+                        self.reloj.pasan(2),
+                        tool("descubrir"),
+                        tool("detalle", _id="2", id_tmdb=1, tipo="movie"),
+                    ],
+                    ["Con lo que hay."],
+                ]
+            )
+        soltar.set()
+
+        asistente, primera, segunda, aviso = self.proveedor.pedidos[1][-4:]
+        self.assertEqual(len(asistente["tool_calls"]), 2)
+        self.assertIn('"id_tmdb": 1', primera["content"])
+        self.assertIn("tool_failed", segunda["content"])
+        self.assertEqual(aviso["role"], "system")
+        self.assertIn("tools=descubrir(1),detalle(sin_tiempo)", linea)
         self.assertIn("sin_tiempo=busqueda", linea)
 
     async def test_si_no_queda_tiempo_para_buscar_las_tools_no_corren(self):

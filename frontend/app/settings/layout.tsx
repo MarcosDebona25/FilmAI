@@ -6,6 +6,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: `${t("settings")} | FilmAI` };
 }
 
-export default function PreferenciasLayout({ children }: { children: React.ReactNode }) {
+export default function ConfiguracionLayout({ children }: { children: React.ReactNode }) {
   return children;
 }

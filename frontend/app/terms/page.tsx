@@ -23,7 +23,7 @@ export default async function TermsPage() {
   return (
     <main
       id="contenido"
-      className="mx-auto flex max-w-[70rem] flex-col gap-5 px-5 pt-4 pb-12 sm:px-10 md:gap-10 md:pt-8 md:pb-24"
+      className="mx-auto flex max-w-[67.5rem] flex-col gap-5 px-5 pt-4 pb-12 sm:px-10 md:gap-10 md:pt-8 md:pb-24"
     >
       <div className="flex flex-col gap-2.5 md:gap-3">
         <TermsBackLink />

@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor, within } from "./render";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import PerfilPage from "@/app/profile/page";
-import PreferenciasPage from "@/app/settings/page";
+import ConfiguracionPage from "@/app/settings/page";
 import { NavigationGuard } from "@/components/NavigationGuard";
 import { Avatar } from "@/components/Avatar";
 import { apiFetch } from "@/lib/api";
@@ -26,12 +26,12 @@ const { account, router } = vi.hoisted(() => ({
       { id: 1, src: "/one.png" },
       { id: 2, src: "/two.png" },
     ],
-    preferencias: { perfil_publico: true },
+    configuracion: { perfil_publico: true },
     cargando: false,
     error: null,
     recargar: vi.fn(),
     actualizarPerfil: vi.fn(),
-    actualizarPreferencia: vi.fn(),
+    actualizarConfiguracion: vi.fn(),
     limpiar: vi.fn(),
   },
   router: { push: vi.fn(), replace: vi.fn() },
@@ -141,14 +141,14 @@ describe("edición de perfil", () => {
     render(
       <NavigationGuard>
         <PerfilPage />
-        <a href="/settings">Ir a preferencias</a>
+        <a href="/settings">Ir a configuración</a>
       </NavigationGuard>
     );
     await userEvent.click(screen.getByRole("button", { name: "Editar perfil" }));
     fireEvent.change(screen.getByLabelText("Nombre", { exact: true }), {
       target: { value: "Otro" },
     });
-    await userEvent.click(screen.getByRole("link", { name: "Ir a preferencias" }));
+    await userEvent.click(screen.getByRole("link", { name: "Ir a configuración" }));
     expect(router.push).not.toHaveBeenCalled();
     await userEvent.click(screen.getByRole("button", { name: "Salir sin guardar" }));
     expect(router.push).toHaveBeenCalledWith("/settings");
@@ -178,7 +178,7 @@ describe("edición de perfil", () => {
   });
 });
 it("baja de cuenta: conserva cancelación y usa la advertencia aprobada", async () => {
-  render(<PreferenciasPage />);
+  render(<ConfiguracionPage />);
   await userEvent.click(screen.getByRole("button", { name: "Dar de baja la cuenta" }));
   // `alertdialog`: confirma una acción irreversible, con el foco en Cancelar.
   expect(screen.getByRole("alertdialog")).toHaveTextContent(

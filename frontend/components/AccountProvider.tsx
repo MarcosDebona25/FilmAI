@@ -36,7 +36,7 @@ export type Perfil = {
 };
 
 export type AvatarOption = { id: number; src: string };
-export type Preferencias = {
+export type Configuracion = {
   idioma: AppLocale | null;
   perfil_publico: boolean;
   notif_recomendaciones: boolean;
@@ -47,15 +47,15 @@ export type Preferencias = {
 type AccountContextValue = {
   perfil: Perfil | null;
   avatares: AvatarOption[];
-  preferencias: Preferencias | null;
+  configuracion: Configuracion | null;
   cargando: boolean;
   /** Llegó alguna cookie de sesión al cargar la página (lo decide el servidor). */
   sesionPosible: boolean;
   error: string | null;
   actualizarPerfil: (perfil: Perfil) => void;
-  actualizarPreferencia: <K extends keyof Preferencias>(
+  actualizarConfiguracion: <K extends keyof Configuracion>(
     campo: K,
-    valor: Preferencias[K]
+    valor: Configuracion[K]
   ) => Promise<void>;
   recargar: () => Promise<void>;
   limpiar: () => void;
@@ -85,7 +85,7 @@ export function AccountProvider({
   // ¿Hubo una sesión? Distingue «se te venció» de «nunca entraste».
   const huboSesion = useRef(sesionPosible);
   // ¿Ya llegó el perfil? Con él cargado, navegar no lo vuelve a pedir: antes
-  // cada cambio de ruta repetía perfil, avatares y preferencias y volvía a
+  // cada cambio de ruta repetía perfil, avatares y configuración y volvía a
   // renderizar todo lo que usa la cuenta (medición del 22/10/2026).
   const perfilCargado = useRef(false);
   // `recargar` lee la ruta de acá y no de una dependencia: así no cambia en
@@ -96,7 +96,7 @@ export function AccountProvider({
   }, [pathname]);
   const [perfil, setPerfil] = useState<Perfil | null>(null);
   const [avatares, setAvatares] = useState<AvatarOption[]>([]);
-  const [preferencias, setPreferencias] = useState<Preferencias | null>(null);
+  const [configuracion, setConfiguracion] = useState<Configuracion | null>(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -106,7 +106,7 @@ export function AccountProvider({
     huboSesion.current = false;
     perfilCargado.current = false;
     setPerfil(null);
-    setPreferencias(null);
+    setConfiguracion(null);
     setAvatares([]);
   }, []);
 
@@ -122,10 +122,10 @@ export function AccountProvider({
       if (nuevoPerfil.idioma && persistLocale(nuevoPerfil.idioma)) router.refresh();
       const [catalogo, ajustes] = await Promise.all([
         apiFetch<AvatarOption[]>("/api/avatars/"),
-        apiFetch<Preferencias>("/api/preferences/"),
+        apiFetch<Configuracion>("/api/settings/"),
       ]);
       setAvatares(catalogo);
-      setPreferencias(ajustes);
+      setConfiguracion(ajustes);
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
         limpiar();
@@ -176,16 +176,16 @@ export function AccountProvider({
     return () => window.removeEventListener(SESION_VENCIDA, alVencer);
   }, [limpiar, pathname, router, t]);
 
-  const actualizarPreferencia = useCallback(
-    async function <K extends keyof Preferencias>(campo: K, valor: Preferencias[K]) {
-      if (!preferencias) return;
-      const anterior = preferencias;
+  const actualizarConfiguracion = useCallback(
+    async function <K extends keyof Configuracion>(campo: K, valor: Configuracion[K]) {
+      if (!configuracion) return;
+      const anterior = configuracion;
       if (campo === "idioma") {
-        const confirmada = await apiFetch<Preferencias>("/api/preferences/", {
+        const confirmada = await apiFetch<Configuracion>("/api/settings/", {
           method: "PUT",
           body: { idioma: valor },
         });
-        setPreferencias(confirmada);
+        setConfiguracion(confirmada);
         setPerfil((current) => (current ? { ...current, idioma: confirmada.idioma } : current));
         if (confirmada.idioma) {
           persistLocale(confirmada.idioma);
@@ -194,19 +194,19 @@ export function AccountProvider({
         return;
       }
       const optimista = { ...anterior, [campo]: valor };
-      setPreferencias(optimista);
+      setConfiguracion(optimista);
       try {
-        const confirmada = await apiFetch<Preferencias>("/api/preferences/", {
+        const confirmada = await apiFetch<Configuracion>("/api/settings/", {
           method: "PUT",
           body: { [campo]: valor },
         });
-        setPreferencias(confirmada);
+        setConfiguracion(confirmada);
       } catch (err) {
-        setPreferencias(anterior);
+        setConfiguracion(anterior);
         throw err;
       }
     },
-    [preferencias, router]
+    [configuracion, router]
   );
 
   // El mismo objeto mientras nada cambie: si no, cada render del proveedor
@@ -216,23 +216,23 @@ export function AccountProvider({
     () => ({
       perfil,
       avatares,
-      preferencias,
+      configuracion,
       cargando,
       sesionPosible,
       error,
       actualizarPerfil: setPerfil,
-      actualizarPreferencia,
+      actualizarConfiguracion,
       recargar,
       limpiar,
     }),
     [
       perfil,
       avatares,
-      preferencias,
+      configuracion,
       cargando,
       sesionPosible,
       error,
-      actualizarPreferencia,
+      actualizarConfiguracion,
       recargar,
       limpiar,
     ]

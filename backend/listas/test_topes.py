@@ -214,7 +214,7 @@ class LimiteDeEscriturasTests(_ConUsuario):
             ListasOrdenView,
             ListasView,
         )
-        from usuarios.cuenta import PreferenciasView
+        from usuarios.cuenta import ConfiguracionView
         from usuarios.perfil import PerfilView
 
         for vista in (
@@ -227,7 +227,7 @@ class LimiteDeEscriturasTests(_ConUsuario):
             ListaItemsView,
             ListaItemDetailView,
             PerfilView,
-            PreferenciasView,
+            ConfiguracionView,
         ):
             with self.subTest(vista=vista.__name__):
                 self.assertIn(EscrituraThrottle, vista.throttle_classes)

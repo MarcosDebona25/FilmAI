@@ -94,7 +94,7 @@ for (const width of [390, 1440])
 
 test("botones consistentes y contraste al menos 4.5", async ({ page }) => {
   await prepararCuenta(page);
-  await page.route("**/api/preferences/", (route) =>
+  await page.route("**/api/settings/", (route) =>
     route.fulfill({ json: { perfil_publico: true } })
   );
   await page.goto("/profile");

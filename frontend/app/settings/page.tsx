@@ -7,7 +7,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
-import { useAccount, type Preferencias } from "@/components/AccountProvider";
+import { useAccount, type Configuracion } from "@/components/AccountProvider";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ConfirmDialog } from "@/components/features/title/ConfirmDialog";
 import { ErrorRetry } from "@/components/ui/ErrorRetry";
@@ -26,7 +26,8 @@ type Interruptor = "perfil_publico" | "notif_recomendaciones" | "notif_resenas" 
 export default function SettingsPage() {
   const t = useTranslations();
   const router = useRouter();
-  const { preferencias, cargando, error, recargar, actualizarPreferencia, limpiar } = useAccount();
+  const { configuracion, cargando, error, recargar, actualizarConfiguracion, limpiar } =
+    useAccount();
   const [guardando, setGuardando] = useState<Interruptor | null>(null);
   const [confirmarBaja, setConfirmarBaja] = useState(false);
   const idioma = useId();
@@ -34,7 +35,7 @@ export default function SettingsPage() {
   async function cambiar(campo: Interruptor, valor: boolean) {
     setGuardando(campo);
     try {
-      await actualizarPreferencia(campo, valor as Preferencias[typeof campo]);
+      await actualizarConfiguracion(campo, valor as Configuracion[typeof campo]);
     } catch {
       toast.error(t("settings.feedback.saveError"));
     } finally {
@@ -69,7 +70,7 @@ export default function SettingsPage() {
           <span className="text-sm text-fg-3">{detalle}</span>
         </span>
         <Switch
-          checked={Boolean(preferencias?.[campo])}
+          checked={Boolean(configuracion?.[campo])}
           onChange={(valor) => void cambiar(campo, valor)}
           labelledBy={etiqueta}
           disabled={guardando !== null}
@@ -83,7 +84,7 @@ export default function SettingsPage() {
   return (
     <main
       id="contenido"
-      className="mx-auto flex max-w-[47.5rem] flex-col gap-9 px-5 pt-4 pb-[7.5rem] md:gap-14 md:px-10 md:pt-12 md:pb-24"
+      className="mx-auto flex max-w-[67.5rem] flex-col gap-9 px-5 pt-4 pb-[7.5rem] md:gap-14 md:px-10 md:pt-12 md:pb-24"
     >
       <div className="flex flex-col gap-2.5 md:gap-3.5">
         <Link
@@ -114,14 +115,14 @@ export default function SettingsPage() {
         </h1>
       </div>
 
-      {cargando && !preferencias && (
+      {cargando && !configuracion && (
         <p role="status" className="text-fg-2">
           {t("settings.loading")}
         </p>
       )}
       {error && <ErrorRetry mensaje={error} onReintentar={() => void recargar()} />}
 
-      {preferencias && (
+      {configuracion && (
         <>
           {/* Id fijo: el footer lleva a `routes.language` (`/settings#t-idioma`). */}
           <section aria-labelledby="t-idioma" className="flex flex-col gap-3.5 md:gap-2">

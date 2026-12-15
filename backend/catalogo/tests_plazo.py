@@ -143,6 +143,12 @@ class OllamaConPlazoTests(SimpleTestCase):
         self.assertLessEqual(generar.call_args.kwargs["timeout"], 4)
         self.assertEqual(generar.call_args.kwargs["reintentos"], 0)
 
+    def test_con_tiempo_de_sobra_la_carga_espera_poco_y_deja_lugar_al_resto(self):
+        with plazo_de_red(15, timeout_tmdb=3, reintentos_tmdb=1):
+            generar = self.embeber(cargado=False)
+
+        self.assertEqual(generar.call_args.kwargs["timeout"], 5)
+
     def test_con_tiempo_de_sobra_el_modelo_cargado_espera_lo_de_siempre(self):
         with plazo_de_red(15, timeout_tmdb=3, reintentos_tmdb=1):
             generar = self.embeber(cargado=True)

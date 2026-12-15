@@ -24,9 +24,9 @@ Un código nuevo se agrega en `backend/filmai/errores/catalogo.py`, se exporta c
 
 ## Idioma de cuenta y del dispositivo
 
-Sin sesión, el selector escribe solo `filmai_locale`. Con sesión, Preferencias guarda primero por `PUT /api/preferences/` y actualiza cuenta, cookie y render después de la confirmación. Un error deja el idioma anterior. Al iniciar sesión o cargar una cuenta, el idioma guardado prevalece; si es nulo, se conserva la resolución del dispositivo. Google recibe el locale vigente al renderizar su botón.
+Sin sesión, el selector escribe solo `filmai_locale`. Con sesión, Configuración guarda primero por `PUT /api/settings/` y actualiza cuenta, cookie y render después de la confirmación. Un error deja el idioma anterior. Al iniciar sesión o cargar una cuenta, el idioma guardado prevalece; si es nulo, se conserva la resolución del dispositivo. Google recibe el locale vigente al renderizar su botón.
 
-Con sesión solo se cambia el idioma en Preferencias. El footer enlaza a `/settings#t-idioma`. Sin sesión, Landing, login y registro muestran `EN | ES`; el footer de escritorio ofrece nombres completos. No hay banderas ni controles de idioma en navbar o avatar.
+Con sesión solo se cambia el idioma en Configuración. El footer enlaza a `/settings#t-idioma`. Sin sesión, Landing, login y registro muestran `EN | ES`; el footer de escritorio ofrece nombres completos. No hay banderas ni controles de idioma en navbar o avatar.
 
 Los enlaces de los correos usan rutas inglesas sin parámetro de idioma. El usuario confirmó el 08/10/2026 que al abrirlos se respeta cookie → navegador → inglés del dispositivo receptor, aunque el correo esté escrito en otro idioma.
 
@@ -74,7 +74,7 @@ Se siembran las filas `ok` (435) y `fragmento` (35). Quedan fuera `muestra` (70,
 | -------------------- | ----------------- | ---------------------- | -------------------------------------- |
 | Cuenta               | Account           | Cuenta                 | Cuenta del usuario, distinta de perfil |
 | Perfil               | Profile           | Perfil                 | Datos personales                       |
-| Preferencias         | Settings          | Preferencias           | Configuración y selector de idioma     |
+| Configuración        | Settings          | Configuración          | Configuración y selector de idioma     |
 | Inicio de sesión     | Log in            | Ingresar               | Acción de autenticarse                 |
 | Registro             | Sign up           | Registrarse            | Alta de cuenta                         |
 | Calificación         | Rating            | Calificación           | Nota entera de 1 a 10                  |

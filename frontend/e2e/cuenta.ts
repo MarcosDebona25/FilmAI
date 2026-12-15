@@ -19,7 +19,7 @@ const initialProfile = {
 
 export async function prepararCuenta(page: Page, idioma: AppLocale | null = null) {
   let perfil = { ...initialProfile, idioma };
-  let preferencias = {
+  let configuracion = {
     idioma,
     perfil_publico: true,
     notif_recomendaciones: true,
@@ -43,15 +43,15 @@ export async function prepararCuenta(page: Page, idioma: AppLocale | null = null
       })),
     })
   );
-  await page.route("**/api/preferences/", async (route) => {
+  await page.route("**/api/settings/", async (route) => {
     if (route.request().method() === "PUT") {
-      preferencias = { ...preferencias, ...route.request().postDataJSON() };
-      perfil = { ...perfil, idioma: preferencias.idioma };
+      configuracion = { ...configuracion, ...route.request().postDataJSON() };
+      perfil = { ...perfil, idioma: configuracion.idioma };
     }
-    await route.fulfill({ json: preferencias });
+    await route.fulfill({ json: configuracion });
   });
   await page.route("**/api/auth/username-available/**", (route) =>
     route.fulfill({ json: { disponible: true } })
   );
-  return { getPerfil: () => perfil, getPreferencias: () => preferencias };
+  return { getPerfil: () => perfil, getConfiguracion: () => configuracion };
 }

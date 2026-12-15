@@ -19,6 +19,9 @@ from usuarios.models import EstadoCuenta
     DEBUG=False,
     EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend",
     FRONTEND_URL="https://frontend.filmai.test",
+    # Sin la URL pública del logo que puede traer el `.env` local: estos tests
+    # esperan el logo servido por `FRONTEND_URL`, como en el CI.
+    CORREOS_URL_LOGO="",
 )
 class CorreosContratoTests(TestCase):
     """Ejercita cada flujo de envío; no reconstruye las plantillas en el test."""

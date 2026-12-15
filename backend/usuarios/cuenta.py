@@ -1,4 +1,4 @@
-"""Preferencias propias y baja lógica de la cuenta (CU-007)."""
+"""Configuración propia y baja lógica de la cuenta (CU-007)."""
 
 from typing import ClassVar
 
@@ -20,7 +20,7 @@ from .models import EstadoCuenta, Usuario
 from .perfil import bloquear_usuario, cerrar_sesion
 
 
-class PreferenciasSerializer(FronteraErroresMixin, serializers.ModelSerializer):
+class ConfiguracionSerializer(FronteraErroresMixin, serializers.ModelSerializer):
     idioma = serializers.ChoiceField(
         choices=settings.IDIOMAS_SOPORTADOS, required=False, allow_null=False
     )
@@ -42,7 +42,7 @@ class PreferenciasSerializer(FronteraErroresMixin, serializers.ModelSerializer):
         return instance
 
 
-class PreferenciasLecturaSerializer(PreferenciasSerializer):
+class ConfiguracionLecturaSerializer(ConfiguracionSerializer):
     """Las cuentas anteriores pueden leerse con idioma nulo, sin permitir borrarlo."""
 
     idioma = serializers.ChoiceField(
@@ -50,24 +50,24 @@ class PreferenciasLecturaSerializer(PreferenciasSerializer):
     )
 
 
-class PreferenciasView(GenericAPIView):
-    serializer_class = PreferenciasSerializer
+class ConfiguracionView(GenericAPIView):
+    serializer_class = ConfiguracionSerializer
     permission_classes: ClassVar[list] = [permissions.IsAuthenticated]
     # Límite común de escrituras (26/10/2026); las lecturas no cuentan.
     throttle_classes: ClassVar[list] = [EscrituraThrottle]
 
-    @extend_schema(responses=PreferenciasLecturaSerializer)
+    @extend_schema(responses=ConfiguracionLecturaSerializer)
     def get(self, request):
-        return Response(PreferenciasLecturaSerializer(request.user).data)
+        return Response(ConfiguracionLecturaSerializer(request.user).data)
 
-    @extend_schema(responses=PreferenciasLecturaSerializer)
+    @extend_schema(responses=ConfiguracionLecturaSerializer)
     def put(self, request):
         with transaction.atomic():
             usuario = bloquear_usuario(request)
             serializer = self.get_serializer(usuario, data=request.data, partial=True)
             serializer.is_valid(raise_exception=True)
             serializer.save()
-        return Response(PreferenciasLecturaSerializer(usuario).data)
+        return Response(ConfiguracionLecturaSerializer(usuario).data)
 
 
 class DesactivarCuentaView(GenericAPIView):
