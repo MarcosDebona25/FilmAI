@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 
-from .models import Usuario
+from .models import EstadoCuenta, Usuario
 
 # Campos que otorgan poder. Quien no es superusuario los ve pero no los cambia:
 # con `change_usuario` solo se puede editar a otros usuarios, no concederse más
@@ -111,6 +111,14 @@ class UsuarioAdmin(BaseUserAdmin):
             },
         ),
     )
+
+    def save_model(self, request, obj, form, change):
+        # Quien da de alta desde el panel responde por la cuenta. El modelo nace
+        # «pendiente» y acá no sale el correo de confirmación: sin esto, la
+        # cuenta no podría ingresar y la limpieza diaria la borraría.
+        if not change:
+            obj.estado = EstadoCuenta.ACTIVA
+        super().save_model(request, obj, form, change)
 
     # --- Límites para quien no es superusuario ---
     # `UserAdmin` de Django trata «puede cambiar usuarios» como «administra

@@ -147,7 +147,7 @@ Segundo repaso de CU-001 a CU-021, admin incluido, leyendo el código. Se mantie
 
 El resto son precisiones: la reserva de una cuenta pendiente dura entre 24 y 48 horas, la pantalla del enlace de confirmación vencido y la del inválido es la misma, el tope de 1000 títulos es solo de las listas personalizadas, y los nombres de botones, secciones y mensajes son los de la app en español.
 
-Queda por probar en ejecución el alta y el borrado de usuarios desde el admin.
+El alta y el borrado de usuarios desde el admin se probaron después en ejecución (ver «Las cuentas creadas desde el admin nacen activas», en Cuentas y autenticación).
 
 Archivos: `docs/02_Especificación de Requerimientos.md`, `README.md`
 
@@ -328,6 +328,14 @@ Archivos: `traducciones/claves.csv`, `traducciones/claves-extra.csv`, `frontend/
 El registro por correo libera las cuentas pendientes vencidas antes de comprobar si el nombre está tomado (F4, 20/10). El alta con Google lo hacía solo para el correo, y el cambio de nombre en el perfil, para ninguno. En esos dos formularios el chequeo en vivo decía «Disponible» y al guardar se rechazaba el nombre, hasta la limpieza de la madrugada. Ahora los tres llaman a `liberar_pendientes_vencidas(nombre_usuario=…)`. Una pendiente vigente sigue reservando su nombre. En el perfil solo corre si el nombre cambia.
 
 Archivos: `backend/usuarios/serializers.py`, `backend/usuarios/test_seguridad_pendientes.py`
+
+### 15/12/2026 — Las cuentas creadas desde el admin nacen activas
+
+Una cuenta creada desde el admin quedaba «pendiente», sin correo de confirmación ni aviso de que había que activarla a mano. No podía ingresar y la limpieza diaria la borraba a los dos días. Ahora `UsuarioAdmin.save_model` la crea activa. Riesgo aceptado: nadie verifica ese correo; responde quien la carga. Editar una cuenta no cambia su estado. Descartado: sumar el campo «estado» al formulario de alta (un paso más, fácil de pasar por alto).
+
+Borrar un usuario funciona si no tiene reseñas, y arrastra sus listas, su chat y sus calificaciones. Con reseñas el admin lo bloquea, porque no permite borrarlas. Se deja así: protege lo publicado, y para sacar a alguien alcanza con pasarlo a «baja».
+
+Archivos: `backend/usuarios/admin.py`, `backend/usuarios/test_admin_alta.py`, `docs/02_Especificación de Requerimientos.md`
 
 ---
 
