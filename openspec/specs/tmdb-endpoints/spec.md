@@ -250,12 +250,17 @@ inglés los nombres vacíos.
 
 ### Requirement: Suggestions (13/11/2026)
 
-`GET /api/catalogo/suggest/` MUST be public, take `q` (trimmed, 2 to 50 characters; otherwise 400 (Bad Request) with `min_length` or `max_length`) and `tipo` (`all` by default, or `person`; otherwise 400 (Bad Request) `invalid_choice`), and answer `{results}` with at most 5 items, each with `media_type`. It MUST make one TMDB call, `search/multi` page 1 without adult content, cached for 1 hour like `search`, and MUST keep TMDB's order:
+`GET /api/catalogo/suggest/` MUST be public, take `q` (trimmed, 2 to 50 characters; otherwise 400 (Bad Request) with `min_length` or `max_length`) and `tipo` (`all` by default, or `person`; otherwise 400 (Bad Request) `invalid_choice`), and answer `{results}` with at most 5 items, each with `media_type`. It MUST make one TMDB call, `search/multi` page 1 without adult content, cached for 1 hour like `search`, and MUST keep TMDB's order for titles:
 
 - movies and shows that pass the relevance rule of Buscar (5 votes or more, popularity 5 or more, or a title equal to the text); if none of them passes, the titles as received;
-- at most 2 people whose `known_for_department` is `Acting` or `Directing` and whose popularity is 1 or more, each with `rol` (`actor` or `director`), `gender` and `profile_path`.
+- at most 2 people whose `known_for_department` is `Acting` or `Directing` and whose popularity is 1 or more, each with `rol` (`actor` or `director`), `gender` and `profile_path`. People MUST be ordered by popularity times the sum of `vote_count` of their `known_for` titles, highest first, keeping TMDB's order on a tie or without `known_for`; the chosen people MUST take the places that the first 2 eligible people had in TMDB's order (15/12/2026).
 
-With `tipo=person` it MUST return only people, up to 5. In Spanish it MUST fill only empty titles and names from English. It MUST NOT enqueue the materialization of its results. It MUST use its own throttle scope `sugerencias` (120 requests per minute per IP) and count its TMDB calls in the existing caps.
+With `tipo=person` it MUST return only people, up to 5, in that same order. In Spanish it MUST fill only empty titles and names from English. It MUST NOT enqueue the materialization of its results. It MUST use its own throttle scope `sugerencias` (120 requests per minute per IP) and count its TMDB calls in the existing caps.
+
+#### Scenario: Track record over today's popularity
+
+- GIVEN TMDB's `search/multi` for «stallone» returns Scarlet Rose Stallone (popularity 25.4, 901 votes in `known_for`) before Sylvester Stallone (9.3, 25 365)
+- THEN Sylvester Stallone comes first, in Scarlet's place, and Scarlet second
 
 #### Scenario: A person query
 

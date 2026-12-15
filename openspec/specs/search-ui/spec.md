@@ -33,13 +33,13 @@ The field MUST look like the navbar magnifier field (same pill, colors, border, 
 
 ### Requirement: Field suggestions (14/11/2026)
 
-The field MUST suggest like the navbar magnifier (`navbar-search`): the same `suggest/` request, timings (250 ms after the last keystroke, from 2 characters), per-language cache, groups «People» and «Titles», keyboard, ARIA 1.2 combobox with `aria-activedescendant` and polite live region, and a list that closes on Escape (first Escape), Tab, blur or an error. The list MUST open under the field without moving the chip or the filters, and MUST NOT end with «See all results» (the page already shows them). Choosing a person MUST set `person` and `role` and remove the text (field and `q`), keeping the other filters; choosing a title MUST open `/{type}/{id}?from=search`. Enter with no active option MUST close the list and search the text in titles as before: a title called «Nolan» has to stay searchable. The field MUST keep searching while the user types.
+The field MUST suggest like the navbar magnifier (`navbar-search`): the same `suggest/` request, timings (250 ms after the last keystroke, from 2 characters), per-language cache, groups «People» and «Titles», keyboard, ARIA 1.2 combobox with `aria-activedescendant` and polite live region, and a list that closes on Escape (first Escape), Tab, blur or an error. The list MUST open under the field without moving the chip or the filters, and MUST NOT end with «See all results» (the page already shows them). Choosing a person MUST open `/search?person={id}&role={rol}` like the navbar magnifier: it removes the text (field and `q`), the type, the filters and the order, so the same person always shows the same filmography (15/12/2026; before, a genre left set turned Stallone's 143 titles into 21); choosing a title MUST open `/{type}/{id}?from=search`. Enter with no active option MUST close the list and search the text in titles as before: a title called «Nolan» has to stay searchable. The field MUST keep searching while the user types.
 
 #### Scenario: Choosing a person
 
-- GIVEN `/search?q=ryan&type=movie` and the list shows «Ryan Gosling · Actor»
+- GIVEN `/search?q=ryan&type=movie&genre=12&sort=newest` and the list shows «Ryan Gosling · Actor»
 - WHEN the user picks it
-- THEN the URL becomes `/search?type=movie&person=30614&role=actor`
+- THEN the URL becomes `/search?person=30614&role=actor`
 - AND the field is empty and the chip reads «Ryan Gosling · Actor»
 
 #### Scenario: Choosing a title
@@ -56,7 +56,7 @@ The field MUST suggest like the navbar magnifier (`navbar-search`): the same `su
 
 ### Requirement: «Looking for…?» notice (14/11/2026)
 
-With text `q` and no person filter, above the results, the page MUST show one line «Looking for {name}? See their titles» (with a small photo and the role) when the `suggest/` answer for that same text (same function and cache as the field) has a person whose name, lowercased and without accents, contains every word of the text. Only the first matching person MUST be offered; with none, nothing. «See their titles» MUST be a real button that sets `person` and `role` and removes `q`.
+With text `q` and no person filter, above the results, the page MUST show one line «Looking for {name}? See their titles» (with a small photo and the role) when the `suggest/` answer for that same text (same function and cache as the field) has a person whose name, lowercased and without accents, contains every word of the text. Only the first matching person MUST be offered; with none, nothing. «See their titles» MUST be a real button that does what choosing that person in the field does: `person` and `role`, without `q`, type, filters or order. The people come ordered by the backend (`tmdb-endpoints`, «Suggestions»), so the first match is the best known one: «stallone» offers Sylvester, not Scarlet Rose.
 
 #### Scenario: A name typed in the field
 

@@ -1838,3 +1838,40 @@ Archivos: este archivo y `docs/05_Plan_de_Desarrollo.md` (el script quedó fuera
 **Lo que queda abierto en el plan** (Marcos, 14/12/2026; lo hace Gonza): repasar cada caso de uso, del CU-001 al CU-021; probar a mano el reenvío de la confirmación y el restablecimiento de contraseña pasando por Brevo; y la instalación limpia siguiendo el README, con prioridad muy baja: el informe final se puede hacer sin ella. Agregado el 15/12/2026 (Marcos): al terminar todo lo anterior, Gonza cierra constatando que el canvas de Claude Design coincida con las interfaces del código, pantalla por pantalla, en escritorio y en celular. Marcos ya lo hizo el 14/12/2026 («Canvas alineado con el código»); esto es un segundo repaso.
 
 Archivos: `backend/chatbot/contexto.py`, `prompts.py`, `tests_contexto.py`, `tests_orquestador.py`, `openspec/specs/chat-api/spec.md`, `docs/05_Plan_de_Desarrollo.md`
+
+### 15/12/2026 — Buscar: elegir una persona limpia los filtros, y las personas sugeridas van por trayectoria
+
+**Qué pasaba.** Buscar «Stallone» dio 143 resultados una vez y 21 otra. Explorar y la lupa piden el mismo `explore/`; lo que cambia es la URL que arman. Medido contra el stack local el 15/12/2026:
+
+| Camino | Qué muestra | Total |
+| --- | --- | --- |
+| «Stallone» + Enter (lupa o Explorar) | títulos con ese texto | 12 |
+| Elegir «Sylvester Stallone» | su filmografía como actor | 143 (144 sin rol, 118 solo películas, 25 solo series) |
+| Lo mismo con el género Aventura puesto | filmografía filtrada | 21 |
+| Elegir «Scarlet Rose Stallone» | su filmografía | 8 |
+
+La lupa arma la URL de la persona desde una búsqueda vacía (`urlDePersona`). En Explorar, `elegir()` hacía `cambiar({ q: "", persona, rol })`, que conservaba el tipo, el género, el año, la nota y el orden ya puestos: con Aventura, la misma persona daba 21. Además, las personas sugeridas venían en el orden de TMDB, y para «stallone» la primera era Scarlet Rose (popularidad 25,4) y no Sylvester (9,3). El aviso «¿Buscabas a…?» ofrecía a Scarlet.
+
+**Qué cambia.**
+
+- **Explorar limpia todo al elegir una persona** (de la lista o del aviso «¿Buscabas a…?»): va a `urlDePersona`, igual que la lupa, sin texto, tipo, filtros ni orden. Lo que se haga después con la persona ya puesta (la ✕ del chip, el tipo, «Clear filters») sigue conservando lo demás.
+- **Personas por trayectoria** en `suggest/`: se ordenan por popularidad × suma de `vote_count` de sus `known_for`, que vienen en la misma respuesta de `search/multi` (no suma llamadas). Se usa el producto y no solo los votos para no premiar a alguien de mucha obra hoy olvidado. Los títulos no se mueven: las personas elegidas ocupan los puestos que TMDB les daba a las 2 primeras. En un empate o sin `known_for` queda el orden de TMDB. Con los datos de hoy: «stallone» da Sylvester y Scarlet; «hanks», Tom y Colin; «nolan», Christopher Nolan primero; «scott», Ridley Scott y Scott Glenn.
+
+**Recomendaciones de la ficha: se dejan como están (Marcos, 15/12/2026).** Los candidatos locales piden nota mayor a 0, póster y que no sean softcore; no hay piso de votos porque `ProduccionAudiovisual` no guarda la cantidad de votos. El relleno de TMDB pide 10 votos (`MIN_VOTOS_TMDB`). El piso del chatbot es de nota (`CHAT_PISO_NOTA`, 6), más 50 votos solo en `descubrir`. Medido en 300 fichas al azar, un piso de nota 6 en los candidatos locales:
+
+- saca en promedio 2,3 de las 20 tarjetas, y el 80 % de las fichas pierde alguna;
+- casi no cuesta parecido: la distancia del vecino 20 pasa de 0,349 a 0,351 (mediana), y las fichas que piden relleno a TMDB, del 9 % al 10 %;
+- pero saca títulos que la ficha quiere mostrar: Rocky V y Rocky VI de Rocky, Dune: Part Three de Dune, Hulk y Destroyer de Breaking Bad.
+
+En la base hay 196 títulos con nota 9 o más y casi sin votos (noticieros, por ejemplo). Solo un piso de votos los filtraría, y eso necesita una columna nueva sincronizada con TMDB. Queda anotado, sin hacer.
+
+**Revisión antes del PR** (tres agentes en paralelo, todo verificado leyendo el código o con un test que falla sin el arreglo):
+
+- Arreglado: un `known_for` o un `vote_count` con otra forma (texto, número suelto, booleano, entero enorme) daba un 500 (Internal Server Error) que `search_multi` dejaba una hora en la caché; ahora cuenta como 0. Una persona que TMDB repite con otra en el medio ocupaba dos puestos y sacaba a la otra; ahora se deja la primera vez (`_pares_de_personas`). El docstring de `_combinar` decía que las personas de los puestos eran las mismas 2 primeras de TMDB: son las 2 de más trayectoria entre todas, y un test lo fija. Otro test fija el corte a 5 después de combinar.
+- Consecuencia aceptada de la decisión: al elegir una persona, «Atrás» no recupera los filtros que había (Buscar usa `replaceState`).
+- La captura `test_datos/tmdb_buscar_personas.json` no trae `known_for`: con ella, las personas empatan y los tests de «nolan», «tom» y «chihiro» siguen viendo el orden de TMDB. El orden nuevo lo prueban los casos armados de `OrdenDePersonasTests`.
+- Pendientes, de antes de este tramo: el botón «See their titles» se desmonta con el foco adentro y el foco pasa a `body`; en celular el teclado queda abierto después de elegir una sugerencia; la región viva del combobox no borra el anuncio al vaciar el campo, así que la misma cantidad de sugerencias no se vuelve a anunciar (también en la lupa).
+
+**Tests**: `catalogo/tests_sugerencias.py` (`OrdenDePersonasTests`: el caso Stallone, los puestos de TMDB, una tercera persona que entra, el corte a 5, `tipo=person`, empate y sin `known_for`, datos raros, personas repetidas) y `frontend/tests/search-view.test.tsx` (elegir una persona saca tipo, filtros y orden; los dos tests de elegir esperan la URL sin `type`). Specs: `openspec/specs/search-ui/spec.md` («Field suggestions», «Looking for…?») y `openspec/specs/tmdb-endpoints/spec.md` («Suggestions»).
+
+Archivos: `backend/catalogo/services/sugerencias.py`, `backend/catalogo/tests_sugerencias.py`, `frontend/components/features/SearchView.tsx`, `frontend/tests/search-view.test.tsx`, `openspec/specs/search-ui/spec.md`, `openspec/specs/tmdb-endpoints/spec.md`, `docs/02_Especificación de Requerimientos.md` (CU de búsqueda)

@@ -132,7 +132,8 @@ class ResultadosTests(SugerenciasBase):
         resultados = self.ok(q="chihiro")
 
         # Hay 3 personas con popularidad de 1 o más (Yamamoto, Suzuki,
-        # Hashimoto): entran las 2 primeras de TMDB.
+        # Hashimoto). Entran las 2 de más trayectoria; esta captura no trae
+        # `known_for`, así que empatan en 0 y queda el orden de TMDB.
         personas = [r["name"] for r in resultados if r["media_type"] == "person"]
         self.assertEqual(personas, ["Chihiro Yamamoto", "Chihiro Suzuki"])
 
@@ -288,6 +289,193 @@ class ResultadosTests(SugerenciasBase):
 
         for encolado in self.encolados:
             encolado.assert_not_called()
+
+
+def persona(id_, nombre, popularidad, votos_conocidos):
+    """Una persona de `search/multi` con un título conocido de esos votos."""
+    return {
+        "id": id_,
+        "media_type": "person",
+        "name": nombre,
+        "known_for_department": "Acting",
+        "popularity": popularidad,
+        "gender": 2,
+        "profile_path": None,
+        "known_for": [{"id": id_ * 10, "vote_count": votos_conocidos}],
+    }
+
+
+def serie(id_, nombre):
+    return {
+        "id": id_,
+        "media_type": "tv",
+        "name": nombre,
+        "first_air_date": "2023-01-01",
+        "poster_path": "/p.jpg",
+        "vote_average": 7,
+        "vote_count": 100,
+        "popularity": 7,
+    }
+
+
+class OrdenDePersonasTests(SugerenciasBase):
+    """Entre las personas manda la trayectoria, no solo la popularidad (15/12/2026).
+
+    Valores de TMDB del 15/12/2026 para «stallone»: Scarlet Rose Stallone tiene
+    25,4 de popularidad y 901 votos entre sus títulos conocidos; Sylvester, 9,3
+    y 25 365. TMDB pone a Scarlet primero.
+    """
+
+    def setUp(self):
+        super().setUp()
+        self.tmdb.respuestas = {
+            "stallone": {
+                "results": [
+                    persona(3258734, "Scarlet Rose Stallone", 25.4, 901),
+                    persona(16483, "Sylvester Stallone", 9.3, 25365),
+                    serie(222236, "The Family Stallone"),
+                    persona(1, "Frank Stallone Jr.", 1.1, 19154),
+                ]
+            }
+        }
+
+    def test_la_trayectoria_pone_a_sylvester_antes_que_a_scarlet(self):
+        resultados = self.ok(q="stallone")
+
+        nombres = [r.get("name") for r in resultados]
+        # Las personas ocupan los dos primeros puestos (los de TMDB), pero
+        # Sylvester (9,3 por 25 365) va antes que Scarlet (25,4 por 901). Frank Jr.
+        # tiene 1,1 por 19 154, menos que Scarlet: el tope de 2 lo deja afuera.
+        self.assertEqual(
+            nombres,
+            ["Sylvester Stallone", "Scarlet Rose Stallone", "The Family Stallone"],
+        )
+
+    def test_las_personas_quedan_en_los_puestos_que_les_daba_tmdb(self):
+        self.tmdb.respuestas = {
+            "stallone": {
+                "results": [
+                    serie(1, "Primera"),
+                    persona(2, "Poca obra", 25, 900),
+                    serie(3, "Segunda"),
+                    persona(4, "Mucha obra", 9, 25000),
+                ]
+            }
+        }
+
+        nombres = [r.get("name") for r in self.ok(q="stallone")]
+
+        self.assertEqual(nombres, ["Primera", "Mucha obra", "Segunda", "Poca obra"])
+
+    def test_con_tipo_person_tambien_ordena(self):
+        resultados = self.ok(q="stallone", tipo="person")
+
+        self.assertEqual(
+            [r["name"] for r in resultados],
+            ["Sylvester Stallone", "Scarlet Rose Stallone", "Frank Stallone Jr."],
+        )
+
+    def test_sin_known_for_queda_el_orden_de_tmdb(self):
+        sin = [{**persona(i, f"P{i}", 5, 0), "known_for": []} for i in (1, 2, 3)]
+        self.tmdb.respuestas = {"pe": {"results": sin}}
+
+        nombres = [r["name"] for r in self.ok(q="pe", tipo="person")]
+
+        self.assertEqual(nombres, ["P1", "P2", "P3"])
+
+    def test_una_persona_sin_known_for_va_despues_de_las_que_tienen(self):
+        sin_obra = {**persona(1, "Sin obra", 30, 0)}
+        del sin_obra["known_for"]
+        self.tmdb.respuestas = {
+            "pe": {"results": [sin_obra, persona(2, "Con obra", 2, 500)]}
+        }
+
+        nombres = [r["name"] for r in self.ok(q="pe")]
+
+        self.assertEqual(nombres, ["Con obra", "Sin obra"])
+
+    def test_una_tercera_persona_con_mas_trayectoria_entra(self):
+        # Frank Jr. es el tercero de TMDB, pero con 1,1 por 30 000 supera a
+        # Scarlet (25,4 por 901): ocupa el segundo puesto de persona.
+        resultados = self.tmdb.respuestas["stallone"]["results"]
+        resultados[3] = persona(1, "Frank Stallone Jr.", 1.1, 30000)
+
+        nombres = [r.get("name") for r in self.ok(q="stallone")]
+
+        self.assertEqual(
+            nombres,
+            ["Sylvester Stallone", "Frank Stallone Jr.", "The Family Stallone"],
+        )
+
+    def test_el_corte_de_5_deja_a_la_de_mas_trayectoria(self):
+        # El segundo puesto de persona queda fuera de los 5: el que sobrevive es
+        # para la de más trayectoria, aunque TMDB la pusiera después.
+        self.tmdb.respuestas = {
+            "pe": {
+                "results": [
+                    *(serie(i, f"T{i}") for i in range(1, 5)),
+                    persona(10, "Poca obra", 25, 900),
+                    persona(11, "Mucha obra", 9, 25000),
+                ]
+            }
+        }
+
+        nombres = [r.get("name") for r in self.ok(q="pe")]
+
+        self.assertEqual(nombres, ["T1", "T2", "T3", "T4", "Mucha obra"])
+
+    def test_datos_raros_en_known_for_cuentan_como_cero(self):
+        # Ninguno rompe la respuesta: un 500 quedaría una hora en la caché.
+        raras = [
+            {**persona(1, "Votos en texto", 50, 0), "known_for": [{"vote_count": "9"}]},
+            {**persona(2, "Votos en lista", 50, 0), "known_for": [{"vote_count": [1]}]},
+            {**persona(3, "Known for número", 50, 0), "known_for": 5},
+            {
+                **persona(4, "Votos booleanos", 50, 0),
+                "known_for": [{"vote_count": True}],
+            },
+            {
+                **persona(5, "Votos enormes", 50, 0),
+                "known_for": [{"vote_count": 10**400}],
+            },
+            persona(6, "Normal", 1, 10),
+        ]
+        self.tmdb.respuestas = {"pe": {"results": raras}}
+
+        nombres = [r["name"] for r in self.ok(q="pe", tipo="person")]
+
+        # La única con trayectoria es «Normal»; las demás empatan en 0.
+        self.assertEqual(
+            nombres,
+            [
+                "Normal",
+                "Votos en texto",
+                "Votos en lista",
+                "Known for número",
+                "Votos booleanos",
+            ],
+        )
+
+    def test_una_persona_repetida_no_rompe(self):
+        sly = persona(16483, "Sylvester Stallone", 9.3, 25365)
+        self.tmdb.respuestas = {"stallone": {"results": [sly, dict(sly)]}}
+
+        nombres = [r["name"] for r in self.ok(q="stallone")]
+
+        self.assertEqual(nombres, ["Sylvester Stallone"])
+
+    def test_una_persona_repetida_con_otra_en_el_medio_no_saca_a_la_otra(self):
+        sly = persona(16483, "Sylvester Stallone", 9.3, 25365)
+        scarlet = persona(3258734, "Scarlet Rose Stallone", 25.4, 901)
+        self.tmdb.respuestas = {"stallone": {"results": [sly, scarlet, dict(sly)]}}
+
+        for tipo in ("all", "person"):
+            with self.subTest(tipo=tipo):
+                nombres = [r["name"] for r in self.ok(q="stallone", tipo=tipo)]
+
+                self.assertEqual(
+                    nombres, ["Sylvester Stallone", "Scarlet Rose Stallone"]
+                )
 
 
 class ValidacionTests(SugerenciasBase):
