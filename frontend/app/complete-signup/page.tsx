@@ -283,7 +283,7 @@ export default function CompletarGooglePage() {
         ...(avatarId !== null && { avatar_id: avatarId }),
       });
       if (result.ok) {
-        router.push(routes.explore);
+        router.push(routes.appHome);
         return;
       }
       setCorregidos({});

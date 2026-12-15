@@ -103863,12 +103863,12 @@
     },
     {
       "id": "backend_usuarios_management_commands_seed_rationale_348",
-      "label": "Crea las 3 listas predeterminadas y algunas personalizadas por usuario.",
+      "label": "Reutiliza las 4 listas predeterminadas y crea algunas personalizadas por\u2026",
       "_origin": "ast",
       "community": 435,
       "community_name": "ProduccionAudiovisual",
       "file_type": "rationale",
-      "norm_label": "crea las 3 listas predeterminadas y algunas personalizadas por usuario.",
+      "norm_label": "reutiliza las 4 listas predeterminadas y crea algunas personalizadas por...",
       "source_file": "backend/usuarios/management/commands/seed.py",
       "source_location": "L348"
     },
@@ -415043,5 +415043,5 @@
       "source_file": "docs/decisiones.md"
     }
   ],
-  "built_at_commit": "d4373cdbccae277e29bee9ada1b2aa0d1bb274dc"
+  "built_at_commit": "23a2e1d2d730989df618f664108f78607e8d6ebb"
 }

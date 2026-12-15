@@ -210,6 +210,7 @@ erDiagram
         string source_hash
         string model_version
         enum estado "pending | processing | ready | failed"
+        datetime fecha_creacion
         datetime fecha_actualizacion
         int id_produccion FK
     }

@@ -72,7 +72,7 @@ describe("pantalla 404", () => {
     expect(screen.getByRole("img", { name: en.errors.pages.ticketIllustrationAlt })).toBeVisible();
     expect(screen.getByRole("link", { name: en.nav.main.backHome })).toHaveAttribute(
       "href",
-      routes.explore
+      routes.appHome
     );
     expect(screen.getByRole("link", { name: en.nav.main.explore })).toHaveAttribute(
       "href",
@@ -90,7 +90,7 @@ describe("pantalla 404", () => {
     expect(screen.getByText(en.errors.pages.notFoundSignedOutDescription)).toBeVisible();
     expect(screen.getByRole("link", { name: en.nav.main.backHome })).toHaveAttribute(
       "href",
-      routes.explore
+      routes.appHome
     );
     expect(screen.getByRole("link", { name: en.nav.account.logIn })).toHaveAttribute(
       "href",
@@ -138,7 +138,7 @@ describe("pantalla de error inesperado", () => {
     expect(reset).toHaveBeenCalledOnce();
     expect(screen.getByRole("link", { name: en.nav.main.backHome })).toHaveAttribute(
       "href",
-      routes.explore
+      routes.appHome
     );
     expect(screen.queryByRole("link", { name: en.nav.main.search })).not.toBeInTheDocument();
   });
@@ -250,12 +250,12 @@ describe("encabezado y barra inferior", () => {
     render(<Navbar />, { locale: "en" });
     expect(screen.getByRole("link", { name: en.nav.main.brandHomeLabel })).toHaveAttribute(
       "href",
-      routes.explore
+      routes.appHome
     );
     const nav = screen.getByRole("navigation", { name: en.nav.main.mainLabel });
     expect(within(nav).getByRole("link", { name: en.nav.main.home })).toHaveAttribute(
       "href",
-      routes.explore
+      routes.appHome
     );
     // «Search» ya no es enlace (14/11/2026): lo reemplaza la lupa. «Explore»
     // (21/11/2026) lleva a /search sin texto y convive con ella.
@@ -279,7 +279,7 @@ describe("encabezado y barra inferior", () => {
   });
 
   it("marca la página actual", () => {
-    path.current = routes.explore;
+    path.current = routes.appHome;
     render(<Navbar />, { locale: "en" });
     expect(screen.getByRole("link", { name: en.nav.main.home })).toHaveAttribute(
       "aria-current",
@@ -342,7 +342,7 @@ describe("encabezado y barra inferior", () => {
     const nav = screen.getByRole("navigation", { name: en.nav.main.mainLabel });
     const links = within(nav).getAllByRole("link");
     expect(links.map((link) => link.getAttribute("href"))).toEqual([
-      routes.explore,
+      routes.appHome,
       routes.search,
       routes.lists,
       routes.profile,
@@ -364,7 +364,7 @@ describe("encabezado y barra inferior", () => {
     expect(nav).toHaveClass("grid-cols-3", "md:hidden");
     const links = within(nav).getAllByRole("link");
     expect(links.map((link) => link.getAttribute("href"))).toEqual([
-      routes.explore,
+      routes.appHome,
       routes.search,
       routes.login,
     ]);

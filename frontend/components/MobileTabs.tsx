@@ -24,7 +24,7 @@ export function MobileTabs() {
 
   const tabs = [
     {
-      href: routes.explore,
+      href: routes.appHome,
       label: t("home"),
       icon: <House aria-hidden="true" className="size-[1.375rem]" />,
     },

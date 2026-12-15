@@ -171,7 +171,7 @@ export function SearchView() {
     const [entrada] = performance.getEntriesByType("navigation");
     const inicio = entrada ? new URL(entrada.name).pathname : routes.search;
     if (inicio !== routes.search) router.back();
-    else router.push(routes.explore);
+    else router.push(routes.appHome);
   }
 
   useEffect(() => {

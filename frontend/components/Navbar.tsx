@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 // `NavbarSearch`). El 21/11/2026 vuelve como «Explore»: lleva a /search sin texto
 // (todo el catálogo con filtros) y convive con la lupa, que busca por texto.
 const NAV_LINKS = [
-  { key: "home", href: routes.explore },
+  { key: "home", href: routes.appHome },
   { key: "explore", href: routes.search },
   { key: "lists", href: routes.lists },
 ] as const;
@@ -110,7 +110,7 @@ export function Navbar() {
   if (isAccessPath(pathname)) return null;
 
   const posicion =
-    pathname === routes.explore
+    pathname === routes.appHome
       ? "md:fixed md:inset-x-0"
       : /^\/(movie|tv)\/\d+$/.test(pathname)
         ? "absolute inset-x-0 z-20 md:fixed"
@@ -135,7 +135,7 @@ export function Navbar() {
       </a>
       <div className="page-container max-md:pr-3 flex h-[3.75rem] items-center gap-4 md:gap-10 md:h-auto md:py-3">
         <Link
-          href={routes.explore}
+          href={routes.appHome}
           aria-label={t("main.brandHomeLabel")}
           className="flex items-center gap-2 text-foreground no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:gap-2.5"
         >

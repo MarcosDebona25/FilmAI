@@ -103,7 +103,7 @@ export function NotFoundScreen() {
           </p>
         }
       >
-        <Link href={routes.explore} className={`${primaryButtonClass} ${actionClass}`}>
+        <Link href={routes.appHome} className={`${primaryButtonClass} ${actionClass}`}>
           {nav("backHome")}
         </Link>
         <Link href={routes.login} className={`${secondaryButtonClass} ${actionClass}`}>
@@ -118,7 +118,7 @@ export function NotFoundScreen() {
       title={t("notFoundTitle")}
       description={t("notFoundDescription")}
     >
-      <Link href={routes.explore} className={`${primaryButtonClass} ${actionClass}`}>
+      <Link href={routes.appHome} className={`${primaryButtonClass} ${actionClass}`}>
         {nav("backHome")}
       </Link>
       <Link href={routes.search} className={`${secondaryButtonClass} ${actionClass} gap-2`}>
@@ -148,7 +148,7 @@ export function UnexpectedErrorScreen({ reset }: { reset: () => void }) {
         <RotateCw aria-hidden="true" className="size-[1.125rem]" />
         {common("retry")}
       </button>
-      <Link href={routes.explore} className={`${secondaryButtonClass} ${actionClass}`}>
+      <Link href={routes.appHome} className={`${secondaryButtonClass} ${actionClass}`}>
         {nav("backHome")}
       </Link>
     </ErrorLayout>

@@ -62,7 +62,7 @@ export function Footer() {
         <div className="flex flex-wrap justify-between gap-x-16 gap-y-10">
           <div className="flex max-w-[31.5625rem] flex-1 basis-80 flex-col gap-3 md:gap-4">
             <Link
-              href={routes.explore}
+              href={routes.appHome}
               aria-label={nav("brandHomeLabel")}
               className="inline-flex items-center gap-2 text-foreground no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:gap-2.5"
             >
@@ -85,7 +85,7 @@ export function Footer() {
               <h2 className={headingClass}>{common("explore")}</h2>
               <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
                 <li>
-                  <Link href={routes.explore} className={linkClass}>
+                  <Link href={routes.appHome} className={linkClass}>
                     {nav("home")}
                   </Link>
                 </li>

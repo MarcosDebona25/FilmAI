@@ -177,7 +177,7 @@ export function HomeView({ inicial }: { inicial?: DatosDelHero }) {
     window.history.replaceState(
       null,
       "",
-      nuevo === "all" ? routes.explore : `${routes.explore}?type=${nuevo}`
+      nuevo === "all" ? routes.appHome : `${routes.appHome}?type=${nuevo}`
     );
   }
 

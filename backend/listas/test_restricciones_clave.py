@@ -13,7 +13,7 @@ from .models import ClaveLista, Lista, TipoLista
 
 class RestriccionesClaveTests(TestCase):
     def setUp(self):
-        self.usuario = UsuarioFactory()  # la señal crea las tres predeterminadas
+        self.usuario = UsuarioFactory()  # la señal crea las cuatro predeterminadas
 
     def _rechaza(self, **datos):
         with self.assertRaises(IntegrityError), transaction.atomic():
