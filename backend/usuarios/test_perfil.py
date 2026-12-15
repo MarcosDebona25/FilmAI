@@ -36,7 +36,7 @@ class PerfilTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["pk"], self.usuario.pk)
         self.assertTrue(response.json()["tiene_contrasena_local"])
-        for campo in ("password", "google_id", "is_staff", "is_superuser", "groups"):
+        for campo in ("password", "is_staff", "is_superuser", "groups"):
             self.assertNotIn(campo, response.json())
 
     def test_put_parcial_actualiza_los_cuatro_campos_editables(self):
@@ -113,7 +113,6 @@ class PerfilTests(TestCase):
                 "correo": "otro@example.com",
                 "password": "Robada123!",
                 "estado": "baja",
-                "google_id": "otro-sub",
                 "is_staff": True,
                 "is_superuser": True,
                 "groups": [1],
@@ -524,10 +523,9 @@ class RecuperacionSesionTests(TestCase):
     def test_google_agrega_password_por_email_sin_perder_vinculo(self):
         """El alta local por recuperación conserva el PK y el sub de Google."""
         self.usuario.set_unusable_password()
-        self.usuario.google_id = "google-sub-perfil"
-        self.usuario.save(update_fields=["password", "google_id"])
+        self.usuario.save(update_fields=["password"])
         social = SocialAccount.objects.create(
-            user=self.usuario, provider="google", uid=self.usuario.google_id
+            user=self.usuario, provider="google", uid="google-sub-perfil"
         )
         response = self.client.post(
             "/api/auth/password/reset/",
@@ -547,7 +545,7 @@ class RecuperacionSesionTests(TestCase):
         social.refresh_from_db()
         self.assertTrue(self.usuario.check_password(self.payload["password1"]))
         self.assertEqual(social.user_id, self.usuario.pk)
-        self.assertEqual(social.uid, self.usuario.google_id)
+        self.assertEqual(social.uid, "google-sub-perfil")
         for campo, valor in (
             ("email", self.usuario.correo),
             ("username", self.usuario.nombre_usuario),

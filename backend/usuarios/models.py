@@ -73,14 +73,6 @@ class Usuario(AbstractBaseUser, PermissionsMixin):
         unique=True,
         help_text="Formato correo@dominio.com (CU-001).",
     )
-    google_id = models.CharField(
-        "id de Google",
-        max_length=100,
-        unique=True,
-        null=True,
-        blank=True,
-        help_text="Solo para cuentas creadas con Google OAuth",
-    )
     nombre = models.CharField("nombre", max_length=50)
     apellido = models.CharField("apellido", max_length=50)
     fecha_nacimiento = models.DateField("fecha de nacimiento")
