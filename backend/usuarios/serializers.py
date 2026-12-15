@@ -267,6 +267,7 @@ class GoogleSocialLoginSerializer(FronteraUsuarioMixin, BaseSocialLoginSerialize
                 "Alfanumérico, 5-25 caracteres.", code="username_invalid"
             )
         _rechazar_reservado(value)
+        liberar_pendientes_vencidas(nombre_usuario=value)
         if Usuario.objects.filter(nombre_usuario__iexact=value).exists():
             raise serializers.ValidationError(
                 "El nombre de usuario ya está registrado.", code="username_already_used"
@@ -587,6 +588,7 @@ class UsuarioPerfilSerializer(FronteraUsuarioMixin, serializers.ModelSerializer)
         # Quien ya lo tenía antes de la regla (28/10/2026) puede conservarlo.
         if value.lower() != self.instance.nombre_usuario.lower():
             _rechazar_reservado(value)
+            liberar_pendientes_vencidas(nombre_usuario=value)
         if (
             Usuario.objects.filter(nombre_usuario__iexact=value)
             .exclude(pk=self.instance.pk)

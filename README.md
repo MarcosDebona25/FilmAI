@@ -42,7 +42,7 @@ Desarrollar una aplicación web integral que permita gestionar, calificar y expl
 
 - Calificación en escala numérica de 1 a 10 con widget interactivo de estrellas.
 - Reseñas textuales opcionales (hasta 1000 caracteres) asociadas a cada calificación.
-- Edición y eliminación de reseñas propias desde la ficha de detalle o desde la sección "Mis reseñas".
+- Edición y eliminación de reseñas propias desde la ficha de detalle o desde la sección "Calificaciones y reseñas".
 
 ### Listas personalizadas
 

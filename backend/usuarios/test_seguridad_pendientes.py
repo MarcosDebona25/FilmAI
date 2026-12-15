@@ -13,6 +13,7 @@ from allauth.account.models import EmailAddress
 from django.core import mail
 from django.core.cache import cache
 from django.test import TestCase, override_settings
+from rest_framework.exceptions import ValidationError
 from rest_framework.test import APIClient
 
 from filmai import tests_contrato
@@ -328,3 +329,45 @@ class AltaCompletaConGoogleSobrePendienteVencidaTests(TestCase):
         self.assertEqual(usuario.estado, EstadoCuenta.ACTIVA)
         self.assertEqual(Usuario.objects.filter(correo="ana@example.com").count(), 1)
         self.assertTrue(usuario.socialaccount_set.filter(uid="alta-completa").exists())
+
+    def test_una_pendiente_vencida_no_impide_usar_su_nombre(self):
+        vieja = pendiente(2, correo="otra@example.com", nombre_usuario="NuevoGoogle")
+        usuario = self.alta("ana@example.com")
+        self.assertFalse(Usuario.objects.filter(pk=vieja.pk).exists())
+        self.assertEqual(usuario.nombre_usuario, "nuevogoogle")
+
+    def test_una_pendiente_vigente_sigue_ocupando_su_nombre(self):
+        vigente = pendiente(1, correo="otra@example.com", nombre_usuario="nuevogoogle")
+        with self.assertRaises(ValidationError) as contexto:
+            self.alta("ana@example.com")
+        self.assertEqual(
+            contexto.exception.detail["nombre_usuario"][0].code, "username_already_used"
+        )
+        self.assertTrue(Usuario.objects.filter(pk=vigente.pk).exists())
+
+
+class PerfilSobrePendienteTests(TestCase):
+    """Cambiar el nombre en el perfil sigue la misma regla que el registro."""
+
+    def setUp(self):
+        self.usuario = UsuarioFactory(nombre_usuario="cinefilo1")
+        self.client = APIClient()
+        self.client.force_authenticate(self.usuario)
+
+    def cambiar_nombre(self, nombre):
+        return self.client.put(
+            "/api/profile/", {"nombre_usuario": nombre}, format="json"
+        )
+
+    def test_una_pendiente_vencida_no_impide_usar_su_nombre(self):
+        vieja = pendiente(2, nombre_usuario="reservado1")
+        self.assertEqual(self.cambiar_nombre("reservado1").status_code, 200)
+        self.assertFalse(Usuario.objects.filter(pk=vieja.pk).exists())
+        self.usuario.refresh_from_db()
+        self.assertEqual(self.usuario.nombre_usuario, "reservado1")
+
+    def test_una_pendiente_vigente_sigue_ocupando_su_nombre(self):
+        vigente = pendiente(1, nombre_usuario="reservado1")
+        respuesta = self.cambiar_nombre("reservado1")
+        self.assertEqual(respuesta.json()["code"], "username_already_used")
+        self.assertTrue(Usuario.objects.filter(pk=vigente.pk).exists())

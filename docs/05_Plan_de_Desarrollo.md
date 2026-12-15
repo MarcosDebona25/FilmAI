@@ -206,6 +206,8 @@ Actualizado el **11/11/2026**, el **15/11/2026** y el **19/11/2026**: el canvas 
 
 **Cierre (15/12/2026, Gonza):** al terminar sus demás tareas pendientes (repaso de CU-001 a CU-021, prueba de Brevo e instalación limpia), Gonza constata que el canvas coincida con las interfaces del código, pantalla por pantalla, en escritorio y en celular. Marcos ya lo hizo el 14/12/2026 (ver «Canvas alineado con el código» en `docs/decisiones.md`); este es un segundo repaso. Si encuentra diferencias, corrige el canvas cuando el código está bien, o el código si el canvas es el correcto.
 
+**Estado del repaso (15/12/2026):** CU-001 a CU-021 comparados con el código, por lectura. El doc 02 quedó corregido y se arregló el nombre de usuario de las cuentas pendientes vencidas en el alta con Google y en el perfil (`docs/decisiones.md`). Faltan probar en ejecución el alta y el borrado de usuarios desde el admin, el reenvío y el restablecimiento con Brevo, y la instalación limpia.
+
 - **✅ Completa**: el código coincide con el artboard (escritorio y celular, salvo que se indique).
 - **🔁 Rehacer**: la pantalla existe, pero se implementó antes del canvas y no coincide con el artboard.
 - **🟡 Parcial**: coincide en una variante y falta la otra.
