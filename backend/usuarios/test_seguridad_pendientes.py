@@ -15,6 +15,7 @@ from django.core.cache import cache
 from django.test import TestCase, override_settings
 from rest_framework.exceptions import ValidationError
 from rest_framework.test import APIClient
+from rest_framework_simplejwt.tokens import AccessToken
 
 from filmai import tests_contrato
 
@@ -350,9 +351,14 @@ class PerfilSobrePendienteTests(TestCase):
     """Cambiar el nombre en el perfil sigue la misma regla que el registro."""
 
     def setUp(self):
+        cache.clear()
+        self.addCleanup(cache.clear)
         self.usuario = UsuarioFactory(nombre_usuario="cinefilo1")
+        # Token real: la vista de perfil lo vuelve a validar al bloquear la fila.
         self.client = APIClient()
-        self.client.force_authenticate(self.usuario)
+        self.client.credentials(
+            HTTP_AUTHORIZATION=f"Bearer {AccessToken.for_user(self.usuario)}"
+        )
 
     def cambiar_nombre(self, nombre):
         return self.client.put(
