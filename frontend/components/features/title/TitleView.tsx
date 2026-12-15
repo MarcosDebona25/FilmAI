@@ -225,7 +225,7 @@ export function TitleView({ tipo, id }: { tipo: MediaType; id: number }) {
                   ]
                 : []),
             ]
-          : [{ label: t("nav.main.home"), href: routes.explore }]),
+          : [{ label: t("nav.main.home"), href: routes.appHome }]),
   ];
   const volver = miga[miga.length - 1];
   const enVistas = listas?.find((lista) => lista.clave === "vistas")?.contiene ?? false;

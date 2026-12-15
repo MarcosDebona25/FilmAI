@@ -26,7 +26,7 @@ export default async function LandingPage() {
           {t("description")}
         </p>
         <div className="flex w-full max-w-[23.75rem] flex-col gap-3">
-          <Link href={routes.explore} className={`${primaryButtonClass} gap-2 text-[1.0625rem]`}>
+          <Link href={routes.appHome} className={`${primaryButtonClass} gap-2 text-[1.0625rem]`}>
             {t("explore")}
             <ChevronRight aria-hidden="true" className="size-[1.125rem]" />
           </Link>

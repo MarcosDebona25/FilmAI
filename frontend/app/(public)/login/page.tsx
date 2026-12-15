@@ -139,7 +139,7 @@ function LoginForm() {
   const [loading, setLoading] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
 
-  const destination = destinoSeguro(searchParams.get("next"), routes.explore);
+  const destination = destinoSeguro(searchParams.get("next"), routes.appHome);
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault();

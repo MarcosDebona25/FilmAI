@@ -27,7 +27,7 @@ type Dialogo =
   | { tipo: "eliminar"; lista: ResumenLista };
 
 /**
- * «Lists» según el canvas (L-02). Las tres predeterminadas van fijas arriba;
+ * «Lists» según el canvas (L-02). Las cuatro predeterminadas van fijas arriba;
  * las personalizadas se crean, renombran, eliminan y reordenan. Reordenar se
  * puede con la manija (escritorio), con pulsación larga (celular), con teclado
  * en la manija o con las acciones del menú ⋯ (Move left/right, Move up/down).

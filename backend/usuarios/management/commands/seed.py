@@ -345,7 +345,7 @@ class Command(BaseCommand):
                     resena.save(update_fields=["activa"])
 
     def _crear_listas(self, usuarios, producciones):
-        """Crea las 3 listas predeterminadas y algunas personalizadas por usuario."""
+        """Reutiliza las 4 listas predeterminadas y crea algunas personalizadas por usuario."""
         for usuario in usuarios:
             listas = {}
             # Las listas predeterminadas ya las crea la señal post_save de

@@ -48,8 +48,8 @@ describe("footer del canvas", () => {
     const footer = screen.getByRole("contentinfo");
     const found = links(footer);
 
-    expect(found[en.nav.main.brandHomeLabel]).toHaveAttribute("href", routes.explore);
-    expect(found[en.nav.main.home]).toHaveAttribute("href", routes.explore);
+    expect(found[en.nav.main.brandHomeLabel]).toHaveAttribute("href", routes.appHome);
+    expect(found[en.nav.main.home]).toHaveAttribute("href", routes.appHome);
     expect(found[en.nav.main.explore]).toHaveAttribute("href", routes.search);
     expect(found[en.footer.main.myLists]).toHaveAttribute("href", routes.lists);
     expect(found[en.nav.main.ratingsReviews]).toHaveAttribute("href", routes.myReviews);

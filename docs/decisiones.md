@@ -138,6 +138,33 @@ Antes de quitar cada detalle de implementación (endpoints, migraciones, nombres
 
 Archivos: `docs/01_Presentación Idea-Proyecto.docx.md`, `docs/02_Especificación de Requerimientos.md`, `docs/03_Modelos de Datos y de Diseño.md`, `docs/03_DiagramaCU.md`, `docs/03_DiagramaClases_DiagramaTablas.json` y este archivo.
 
+### 15/12/2026 — Repaso de los casos de uso contra el código
+
+Segundo repaso de CU-001 a CU-021, admin incluido, leyendo el código. Se mantiene el criterio del 15/10: el documento describe lo que hace la app. En dos casos había que elegir entre cambiar la app o el documento y se eligió el documento:
+
+- **Cancelar el registro (CU-001).** No hay botón «Cancelar» ni confirmación: salir del formulario no guarda nada, así que no hay nada que confirmar.
+- **Quitar un título de una lista (CU-012).** La app pide confirmación antes de quitarlo. «Deshacer» queda solo en los cambios de estado y en Viendo, que no piden confirmación.
+
+El resto son precisiones: la reserva de una cuenta pendiente dura entre 24 y 48 horas, la pantalla del enlace de confirmación vencido y la del inválido es la misma, el tope de 1000 títulos es solo de las listas personalizadas, y los nombres de botones, secciones y mensajes son los de la app en español.
+
+El alta y el borrado de usuarios desde el admin se probaron después en ejecución (ver «Las cuentas creadas desde el admin nacen activas», en Cuentas y autenticación).
+
+Archivos: `docs/02_Especificación de Requerimientos.md`, `README.md`
+
+### 15/12/2026 — Auditoría de consistencia entre documentación y código
+
+Tras quitar `Usuario.google_id` quedó el campo en el diagrama del README. Se comparó la documentación con el código de forma mecánica: modelos contra el doc 03 y su JSON, las rutas y los métodos de `openapi.yaml` contra el resolver de Django, los códigos de error, las variables de entorno, los comandos de `manage.py` con sus opciones, los identificadores citados en specs y README, y las reglas de `AGENTS.md`. El resultado fue casi limpio; se corrigieron estos restos:
+
+- **Listas predeterminadas.** Cuatro comentarios decían «3 listas» o «las tres predeterminadas» desde que existe «Viendo» (22/11).
+- **README.** Al modelo `ProduccionEmbedding` le faltaba `fecha_creacion`.
+- **Plan 05.** La fila C-08 apuntaba a `openspec/changes/reviews-api/`, ya archivado; ahora apunta a `openspec/specs/reviews-api/`.
+- **Código HTTP sin nombre.** El título de la entrada del 22/11 sobre Resend y sus referencias llevan ahora 400 (Bad Request).
+- **`routes.explore` pasa a `routes.appHome`.** La clave apuntaba a `/home` (el inicio de la app), pero «Explore» es `/search` desde el 23/11. Es solo el nombre en `frontend/lib/routes.ts` y sus usos; las URL no cambian.
+
+Quedan como decisiones vigentes, sin cambio: `NUM_PROXIES` no hace falta mientras no se despliegue (se definirá con el despliegue); la rama de integración es `develop` y se pasa a `main` cuando se decide dar el salto; el cifrado en reposo (RNF #2 y #12) queda pendiente para producción.
+
+Archivos: `backend/usuarios/signals.py`, `backend/usuarios/management/commands/seed.py`, `backend/listas/test_restricciones_clave.py`, `frontend/lib/routes.ts` y los componentes y tests que lo usan, `frontend/components/features/lists/ListsView.tsx`, `README.md`, `docs/05_Plan_de_Desarrollo.md`
+
 ---
 
 ## Infraestructura
@@ -202,7 +229,7 @@ Se elimina la columna (migración `0011_eliminar_google_id`), que solo aparecía
 
 Descartadas: completar `google_id` copiando el `uid` en el alta (duplica un dato que el login no usa y queda desincronizado si un superusuario edita el `SocialAccount` o si algún día se agrega «desvincular») y dejar la columna documentada como reservada (sigue confundiendo a quien mire la base).
 
-Archivos: `backend/usuarios/models.py`, `admin.py`, `migrations/0011_eliminar_google_id.py`, `test_perfil.py`, `docs/03_Modelos de Datos y de Diseño.md`, `docs/03_DiagramaClases_DiagramaTablas.json`
+Archivos: `backend/usuarios/models.py`, `admin.py`, `migrations/0011_eliminar_google_id.py`, `test_perfil.py`, `docs/03_Modelos de Datos y de Diseño.md`, `docs/03_DiagramaClases_DiagramaTablas.json` y `README.md` (diagrama del modelo de datos; quedó afuera del primer PR y se corrigió aparte)
 
 ---
 
@@ -309,6 +336,20 @@ Revisión de Gonza sobre el #225, aplicada sobre la rama de Marcos (sin cambios 
 - **No se cambia** «Continue with Google» en `/register` con una cuenta ya existente (va directo a `/complete-signup` sin probar antes el login; ya pasaba antes de este PR): queda como hallazgo y decisión de diseño aparte.
 
 Archivos: `traducciones/claves.csv`, `traducciones/claves-extra.csv`, `frontend/messages/{en,es}/common.json`, `frontend/components/access/signup-steps.tsx`, `frontend/app/(public)/register/page.tsx`, `frontend/app/complete-signup/page.tsx`, `frontend/tests/access-screens.test.tsx`, `frontend/tests/complete-signup.test.tsx`.
+
+### 15/12/2026 — El nombre de una pendiente vencida también se libera con Google y en el perfil
+
+El registro por correo libera las cuentas pendientes vencidas antes de comprobar si el nombre está tomado (F4, 20/10). El alta con Google lo hacía solo para el correo, y el cambio de nombre en el perfil, para ninguno. En esos dos formularios el chequeo en vivo decía «Disponible» y al guardar se rechazaba el nombre, hasta la limpieza de la madrugada. Ahora los tres llaman a `liberar_pendientes_vencidas(nombre_usuario=…)`. Una pendiente vigente sigue reservando su nombre. En el perfil solo corre si el nombre cambia.
+
+Archivos: `backend/usuarios/serializers.py`, `backend/usuarios/test_seguridad_pendientes.py`
+
+### 15/12/2026 — Las cuentas creadas desde el admin nacen activas
+
+Una cuenta creada desde el admin quedaba «pendiente», sin correo de confirmación ni aviso de que había que activarla a mano. No podía ingresar y la limpieza diaria la borraba a los dos días. Ahora `UsuarioAdmin.save_model` la crea activa. Riesgo aceptado: nadie verifica ese correo; responde quien la carga. Editar una cuenta no cambia su estado. Descartado: sumar el campo «estado» al formulario de alta (un paso más, fácil de pasar por alto).
+
+Borrar un usuario funciona si no tiene reseñas, y arrastra sus listas, su chat y sus calificaciones. Con reseñas el admin lo bloquea, porque no permite borrarlas. Se deja así: protege lo publicado, y para sacar a alguien alcanza con pasarlo a «baja».
+
+Archivos: `backend/usuarios/admin.py`, `backend/usuarios/test_admin_alta.py`, `docs/02_Especificación de Requerimientos.md`
 
 ---
 
@@ -1286,7 +1327,7 @@ Resend va primero; si no puede tomar un mensaje, ese mismo mensaje sale por Brev
 
 **Lo que se descubrió al inspeccionar el SDK de Resend (2.53.2).** Se clasifica por código HTTP y no por clase: el SDK levanta `ValidationError` también con 401 (Unauthorized) y 403 (Forbidden) (por ejemplo, enviar desde `onboarding@resend.dev` a quien no es el dueño de la cuenta), y todo error de transporte (conexión, DNS, TLS, timeout) llega como un `ResendError` genérico con código 500 (Internal Server Error), sin distinguir un timeout de una conexión caída. El timeout por defecto del SDK es de 30 s; se fijó en 10 s para ambos proveedores, porque dos proveedores lentos sostendrían el registro durante un minuto. `ErrorDeProveedor` guarda solo proveedor, estado y tipo de error y se levanta `from None`: el texto del proveedor puede repetir direcciones (el 403 (Forbidden) de prueba nombra al dueño de la cuenta) y ningún log o traza debe llevarlas.
 
-**Cuando fallan los dos proveedores.** Si todos los activos fallan por algo transitorio, el backend levanta `EnvioFallido`; un error no transitorio (400 (Bad Request) o 422 (Unprocessable Entity)) del primer proveedor sale como `ErrorDeProveedor`. La excepción es el 400 (Bad Request) con que Resend responde a una clave inválida: cuenta como transitorio y pasa a Brevo (#245, entrada «Resend responde 400 a una clave inválida»). Ese `ErrorDeProveedor`, no como `EnvioFallido`, y no se informa como «correo no disponible». Si ya hubo un fallo transitorio, cualquier error del respaldo (aunque sea un 400 (Bad Request) de Brevo por un remitente no verificado) cuenta como «falló también» y termina en `EnvioFallido`, es decir, en `email_unavailable`.
+**Cuando fallan los dos proveedores.** Si todos los activos fallan por algo transitorio, el backend levanta `EnvioFallido`; un error no transitorio (400 (Bad Request) o 422 (Unprocessable Entity)) del primer proveedor sale como `ErrorDeProveedor`. La excepción es el 400 (Bad Request) con que Resend responde a una clave inválida: cuenta como transitorio y pasa a Brevo (#245, entrada «Resend responde 400 (Bad Request) a una clave inválida»). Ese `ErrorDeProveedor`, no como `EnvioFallido`, y no se informa como «correo no disponible». Si ya hubo un fallo transitorio, cualquier error del respaldo (aunque sea un 400 (Bad Request) de Brevo por un remitente no verificado) cuenta como «falló también» y termina en `EnvioFallido`, es decir, en `email_unavailable`.
 
 > Q-08 lo cambió el mismo día (ver abajo): `email_unavailable` ya no significa «ningún proveedor pudo enviar» sino «la cola no aceptó el correo», y los proveedores caídos se reintentan en el worker. La tabla y el párrafo de `EnvioFallido` describen el estado del PR 2 antes de Q-08.
 
@@ -1341,14 +1382,14 @@ Archivos: `backend/filmai/email_backends.py`, `backend/filmai/email_validation.p
 **Resultado (22/11/2026, prueba manual de Marcos con el registro).**
 
 - **(a) Clave de Resend válida.** Salió vía Resend en 0,7 s y Brevo no se llamó.
-- **(b) Clave de Resend inválida.** Destapó un bug: Resend responde 400 (Bad Request) `validation_error`, no 401 (Unauthorized), y el respaldo no pasaba a Brevo. Se corrigió en el #245 (entrada «Resend responde 400 a una clave inválida»). Con el arreglo, el log muestra `invalid_api_key; se reintenta con Brevo` y el correo llegó vía Brevo.
+- **(b) Clave de Resend inválida.** Destapó un bug: Resend responde 400 (Bad Request) `validation_error`, no 401 (Unauthorized), y el respaldo no pasaba a Brevo. Se corrigió en el #245 (entrada «Resend responde 400 (Bad Request) a una clave inválida»). Con el arreglo, el log muestra `invalid_api_key; se reintenta con Brevo` y el correo llegó vía Brevo.
 - **(c) Las dos claves inválidas.** El registro respondió 201 (Created) y el worker reintentó a los 7 s y a los 53 s. Al restaurar las claves y recrear el worker, la tarea pendiente volvió a la cola y el correo salió vía Resend en el reintento siguiente, sin intervención.
 - **Quedan sin probar** (d) Redis caído y el punto 3 (worker detenido): ya los cubren los tests de `test_correos_cola.py`.
 - **Del correo recibido.** En Gmail el logo se ve roto en local porque `localhost` no es accesible (ver «Correos: el logo es el ticket de la navbar»). Los títulos se ven angostos porque Gmail no carga Big Shoulders y usa Arial Narrow; queda para un PR de interfaz.
 
 Archivos: `backend/filmai/tasks.py`, `backend/filmai/correos/servicio.py`, `backend/filmai/settings.py`, `backend/filmai/exceptions.py`, `backend/usuarios/adapter.py`, `backend/usuarios/passwords.py`, `backend/usuarios/throttles.py`, `backend/filmai/errores/catalogo.py`, `backend/filmai/test_correos_cola.py`, `backend/usuarios/test_devolver_cupo.py`, `backend/usuarios/test_errores_registro.py`, `backend/filmai/test_servicio_correos.py`, `openspec/specs/emails/spec.md`
 
-### 22/11/2026 — Resend responde 400 a una clave inválida
+### 22/11/2026 — Resend responde 400 (Bad Request) a una clave inválida
 
 - **Qué pasó.** En la prueba manual del respaldo, con `RESEND_API_KEY` rota, el correo no salió por ningún lado. Resend respondió 400 (Bad Request) `validation_error` con el mensaje «API key is invalid», no 401 (Unauthorized) ni 403 (Forbidden) como dice su documentación. Como el respaldo trataba cualquier 400 como dato inválido, no pasó a Brevo ni reintentó.
 - **Qué se hizo.** `ProveedorResend._traducir` reconoce ese 400 por el mensaje (contiene «api key») y lo marca como transitorio con código `invalid_api_key`. Del mensaje se guarda solo el código, no el texto. Cualquier otro 400 sigue sin pasar a Brevo.

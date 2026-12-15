@@ -3,7 +3,7 @@ Señales de la app `usuarios`.
 
 Al crear un `Usuario` (por cualquier vía: registro tradicional o Google OAuth) se crean automáticamente sus recursos por defecto:
 
-- Las 3 listas predeterminadas (Favoritos, Pendientes, Vistas) — CU-009 / A-01.
+- Las 4 listas predeterminadas (Favoritos, Pendientes, Viendo, Vistas) — CU-009 / A-01.
 - Un chat por defecto — B-01.
 
 Los imports de `listas` y `chatbot` se hacen dentro de la función para evitar imports circulares en el arranque.
