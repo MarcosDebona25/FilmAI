@@ -215,7 +215,7 @@ Se elimina la columna (migración `0011_eliminar_google_id`), que solo aparecía
 
 Descartadas: completar `google_id` copiando el `uid` en el alta (duplica un dato que el login no usa y queda desincronizado si un superusuario edita el `SocialAccount` o si algún día se agrega «desvincular») y dejar la columna documentada como reservada (sigue confundiendo a quien mire la base).
 
-Archivos: `backend/usuarios/models.py`, `admin.py`, `migrations/0011_eliminar_google_id.py`, `test_perfil.py`, `docs/03_Modelos de Datos y de Diseño.md`, `docs/03_DiagramaClases_DiagramaTablas.json`
+Archivos: `backend/usuarios/models.py`, `admin.py`, `migrations/0011_eliminar_google_id.py`, `test_perfil.py`, `docs/03_Modelos de Datos y de Diseño.md`, `docs/03_DiagramaClases_DiagramaTablas.json` y `README.md` (diagrama del modelo de datos; quedó afuera del primer PR y se corrigió aparte)
 
 ---
 

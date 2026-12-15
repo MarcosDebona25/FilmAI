@@ -111,7 +111,6 @@ erDiagram
         string nombre_usuario UK
         string correo UK
         string contrasena
-        string google_id UK
         string nombre
         string apellido
         date fecha_nacimiento
