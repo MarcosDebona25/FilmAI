@@ -40,6 +40,7 @@ import {
   guardarUltimaBusqueda,
   scrollGuardado,
   urlDeBusqueda,
+  urlDePersona,
   type Busqueda,
   type Nota,
   type RolPersona,
@@ -213,14 +214,20 @@ export function SearchView() {
   const filas = filasDeSugerencias(sugerencias ?? [], false);
   const activa = visible ? filas.find((fila) => fila.id === activoId) : undefined;
 
-  /** Una persona pone su filtro y borra el texto (juntos se combinarían); un título abre su ficha. */
+  /**
+   * Una persona abre su filmografía sola, como desde la lupa: sin texto (juntos
+   * se combinarían), tipo, filtros ni orden. Si los conservara, la misma persona
+   * daría otro número según lo que quedó puesto (decisión del 15/12/2026). Un
+   * título abre su ficha.
+   */
   function elegir(fila: Fila) {
     const { sugerencia } = fila;
     if (sugerencia === null) return;
     cerrarLista();
     if (sugerencia.tipo === "person") {
       setTexto("");
-      cambiar({ q: "", persona: sugerencia.id, rol: sugerencia.rol });
+      qAplicada.current = "";
+      window.history.replaceState(null, "", urlDePersona(sugerencia.id, sugerencia.rol));
     } else {
       router.push(routes.title(sugerencia.tipo, sugerencia.id, "search"));
     }

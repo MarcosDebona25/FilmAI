@@ -669,14 +669,29 @@ describe("el campo de Buscar sugiere como la lupa", () => {
 
     fireEvent.click(await screen.findByRole("option", { name: /Ryan Gosling/ }));
 
-    expect(reemplazos.at(-1)).toBe("/search?type=movie&person=30614&role=actor");
+    // Como desde la lupa: el tipo tampoco se conserva (15/12/2026).
+    expect(reemplazos.at(-1)).toBe("/search?person=30614&role=actor");
     expect(campo()).toHaveValue("");
     expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
     // El texto pendiente (350 ms) no pisa el filtro recién puesto.
     await act(async () => {
       await vi.advanceTimersByTimeAsync(500);
     });
-    expect(reemplazos).toEqual(["/search?type=movie&person=30614&role=actor"]);
+    expect(reemplazos).toEqual(["/search?person=30614&role=actor"]);
+  });
+
+  it("elegir una persona saca el tipo, los filtros y el orden, como la lupa", async () => {
+    // El caso real (15/12/2026): con Aventura puesto, Stallone daba 21 en
+    // Buscar y 143 desde la lupa. La misma persona da siempre lo mismo.
+    estado.params = new URLSearchParams(
+      "type=movie&genre=12&year=2002&rating=7&sort=newest&page=3"
+    );
+    render(<SearchView />, { locale: "en" });
+    await escribir("ryan gosl");
+
+    fireEvent.click(await screen.findByRole("option", { name: /Ryan Gosling/ }));
+
+    expect(reemplazos.at(-1)).toBe("/search?person=30614&role=actor");
   });
 
   it("elegir un título abre su ficha con ?from=search", async () => {
@@ -761,7 +776,7 @@ describe("el aviso «¿Buscabas a…?»", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "See their titles" }));
 
-    expect(reemplazos.at(-1)).toBe("/search?type=movie&person=30614&role=actor");
+    expect(reemplazos.at(-1)).toBe("/search?person=30614&role=actor");
     expect(campo()).toHaveValue("");
   });
 
