@@ -103,7 +103,7 @@ class PerfilTests(TestCase):
         src = next(item["src"] for item in opciones if item["id"] == 26)
         self.assertEqual(src, "/avatars/recortados/avatar%20(26).png")
 
-    def test_campos_manipulados_no_modifican_identidad_permisos_ni_preferencias(self):
+    def test_campos_manipulados_no_modifican_identidad_permisos_ni_configuracion(self):
         """La lista de campos permitidos impide escalada y escritura entre módulos."""
         antes = Usuario.objects.values().get(pk=self.usuario.pk)
         response = self.client.put(

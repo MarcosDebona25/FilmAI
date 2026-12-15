@@ -18,7 +18,7 @@ vi.mock("@/lib/api", async (original) => ({
   apiFetch: vi.fn(),
 }));
 vi.mock("@/components/AccountProvider", () => ({
-  useAccount: () => ({ recargar: vi.fn(), actualizarPreferencia: vi.fn(), perfil: null }),
+  useAccount: () => ({ recargar: vi.fn(), actualizarConfiguracion: vi.fn(), perfil: null }),
 }));
 vi.mock("@/lib/account-locale", () => ({ synchronizeAccountLocale: vi.fn() }));
 // El botón real lo dibuja el SDK de Google; acá entrega un id_token al tocarlo.

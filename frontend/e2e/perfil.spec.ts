@@ -106,7 +106,7 @@ test("confirma navegación a un enlace y atrás/adelante sin perder el destino",
 });
 test("disponibilidad verde y roja", async ({ page }) => {
   await prepararCuenta(page);
-  await page.route("**/api/preferences/", (route) =>
+  await page.route("**/api/settings/", (route) =>
     route.fulfill({ json: { perfil_publico: true } })
   );
   await page.route("**/api/auth/username-available/**", (route) =>
@@ -125,7 +125,7 @@ test("adelante con cambios permite continuar editando o confirmar el destino", a
   await prepararCuenta(page);
   await page.goto("/profile");
   await page.getByRole("button", { name: "Menú de Juan Pérez" }).click();
-  await page.getByRole("menuitem", { name: "Preferencias" }).click();
+  await page.getByRole("menuitem", { name: "Configuración" }).click();
   await expect(page).toHaveURL(/\/settings$/);
   await page.evaluate(() => history.back());
   await page.getByRole("button", { name: "Editar perfil" }).click();

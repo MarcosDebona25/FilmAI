@@ -87,7 +87,7 @@ users; its cookie mirror determines the render. The root layout MUST set
 #### Scenario: Change locale with a session
 
 - WHEN the user selects a supported language
-- THEN persist it through `PUT /api/preferences/`
+- THEN persist it through `PUT /api/settings/`
 - AND on success update the cookie and refresh the render
 - AND on failure keep the saved account preference and report a localized error
 

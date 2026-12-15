@@ -1203,6 +1203,12 @@ Decidido por Marcos. Un mensaje en portugués («Na verdade, eu só gostei da ap
 
 Archivos: `backend/chatbot/idioma.py`, `backend/chatbot/tests_idioma.py`, `backend/chatbot/tests_orquestador.py`, `backend/requirements.txt`, `openspec/specs/chat-api/spec.md`, `README.md`
 
+### 15/12/2026 — «Settings» se traduce «Configuración», no «Preferencias»
+
+Decidido por Marcos. La pantalla se llamaba «Preferencias» desde la planificación de julio, anterior a que la interfaz pasara a inglés. Cuando el canvas la nombró «Settings», el español mantuvo el nombre viejo, aunque la traducción habitual de «Settings» es «Configuración». No había una decisión registrada que lo justificara. Cambian el ítem del menú del avatar y el título de la pantalla (`nav.main.settings`), el enlace de idioma del footer, la cláusula de baja de los términos en español y las menciones de la pantalla en los docs 02 y 05 y en `traducciones/guia.md`. El inglés no cambia. También cambian los nombres internos: el endpoint pasa de `/api/preferences/` a `/api/settings/` (en inglés, como las demás rutas), y `PreferenciasView`, `PreferenciasSerializer`, el tipo `Preferencias`, `actualizarPreferencia` y los tests pasan a `Configuracion…`. El contrato OpenAPI se regeneró. Las entradas anteriores de este archivo conservan el nombre viejo porque son históricas; «preferencia» queda solo como sustantivo común (de idioma, de `Accept-Language`).
+
+Archivos: `traducciones/claves.csv`, `traducciones/claves-extra.csv`, `traducciones/guia.md`, `frontend/messages/es/common.json`, `frontend/messages/es/common.d.json.ts`, `frontend/content/legal/terms.es.md`, `frontend/tests/footer.test.tsx`, `frontend/e2e/perfil.spec.ts`, `frontend/e2e/preferencias.spec.ts`, `docs/02_Especificación de Requerimientos.md`, `docs/05_Plan_de_Desarrollo.md`, `README.md`, `PRODUCT.md`, `backend/usuarios/cuenta.py`, `backend/filmai/urls.py`, `backend/usuarios/admin.py`, tests de `backend/usuarios/` y `backend/listas/test_topes.py`, `contracts/openapi.yaml`, `openspec/specs/i18n-core/spec.md`, `frontend/components/{AccountProvider,AccountMenu,LanguageSwitcher}.tsx`, `frontend/app/settings/`, `frontend/e2e/configuracion.spec.ts` (antes `preferencias.spec.ts`) y los tests de Vitest que lo mockean
+
 ---
 
 ## Correos
@@ -1819,6 +1825,6 @@ Archivos: este archivo y `docs/05_Plan_de_Desarrollo.md` (el script quedó fuera
 
 **Tests**: `chatbot/tests_contexto.py` (bloque aparte, sin bloque si no hay reseñas, una reseña no puede cerrarlo, saltos de línea, anonimización y recorte dentro del bloque) y `chatbot/tests_orquestador.py` (la regla nombra las mismas etiquetas que arma `contexto.py`). Spec: `openspec/specs/chat-api/spec.md` («The profile is fresh on every message»).
 
-**Lo que queda abierto en el plan** (Marcos, 14/12/2026; lo hace Gonza): repasar cada caso de uso, del CU-001 al CU-021; probar a mano el reenvío de la confirmación y el restablecimiento de contraseña pasando por Brevo; y la instalación limpia siguiendo el README, con prioridad muy baja: el informe final se puede hacer sin ella.
+**Lo que queda abierto en el plan** (Marcos, 14/12/2026; lo hace Gonza): repasar cada caso de uso, del CU-001 al CU-021; probar a mano el reenvío de la confirmación y el restablecimiento de contraseña pasando por Brevo; y la instalación limpia siguiendo el README, con prioridad muy baja: el informe final se puede hacer sin ella. Agregado el 15/12/2026 (Marcos): al terminar todo lo anterior, Gonza cierra constatando que el canvas de Claude Design coincida con las interfaces del código, pantalla por pantalla, en escritorio y en celular. Marcos ya lo hizo el 14/12/2026 («Canvas alineado con el código»); esto es un segundo repaso.
 
 Archivos: `backend/chatbot/contexto.py`, `prompts.py`, `tests_contexto.py`, `tests_orquestador.py`, `openspec/specs/chat-api/spec.md`, `docs/05_Plan_de_Desarrollo.md`

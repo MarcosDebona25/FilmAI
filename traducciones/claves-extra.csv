@@ -107,7 +107,7 @@ errors.pages.notFoundCode,,label,,Error 404,Error 404,aprobado
 errors.pages.notFoundSignedOutTitle,,label,,No encontramos esa página,We can’t find that page,aprobado
 errors.pages.notFoundSignedOutDescription,,label,,La página que buscás no existe o fue movida. Volvé al inicio o iniciá sesión para retomar donde dejaste.,"The page you’re looking for doesn’t exist or was moved. Go back to Home, or log in to pick up where you left off.",aprobado
 errors.pages.signUpInvite,,label,,"¿Primera vez en FilmAI? <register>Creá una cuenta gratis</register> para calificar películas, guardar tus listas y recibir recomendaciones del asistente de FilmAI.","New to FilmAI? <register>Create a free account</register> to rate films, keep your lists, and get personalized picks from the FilmAI assistant.",aprobado
-footer.main.languageLink,,selector,language,Idioma: {language}. Cambiá el idioma en Preferencias.,Language: {language}. Change it in Settings.,aprobado
+footer.main.languageLink,,selector,language,Idioma: {language}. Cambiá el idioma en Configuración.,Language: {language}. Change it in Settings.,aprobado
 footer.main.askFilmAI,,label,,Preguntale a FilmAI,Ask FilmAI,aprobado
 title.credits.creators,,label,,Creación,Created by,aprobado
 title.metadata.seasons,,label,count,"{count, plural, one {# temporada} other {# temporadas}}","{count, plural, one {# season} other {# seasons}}",aprobado
@@ -203,7 +203,7 @@ title.providers.attribution,,label,,Datos de <link>JustWatch</link>,Data by <lin
 title.providers.signedOut,,label,,Iniciá sesión para ver dónde verla en tu país,Log in to see where to watch it in your country,aprobado
 common.media.addedOnLabel,,label,date,Agregada a esta lista el {date},Added to this list on {date},aprobado
 common.media.startedOnLabel,,label,date,Empezada el {date},Started {date},aprobado
-settings.loading,,status,,Cargando preferencias…,Loading settings…,aprobado
+settings.loading,,status,,Cargando configuración…,Loading settings…,aprobado
 settings.privacy.heading,,label,,Privacidad,Privacy,aprobado
 settings.privacy.futureNotice,,label,,"Estas preferencias se guardan, pero todavía no cambian la visibilidad de reseñas o listas ni activan correos.","These preferences are saved, but they do not yet change the visibility of reviews or lists or enable emails.",aprobado
 settings.privacy.publicProfileLabel,,label,,Perfil público,Public profile,aprobado

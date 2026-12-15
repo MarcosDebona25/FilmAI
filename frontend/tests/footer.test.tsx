@@ -10,7 +10,7 @@ const path = vi.hoisted(() => ({ current: "/terms" }));
 const account = vi.hoisted(() => ({
   perfil: null as null | Record<string, unknown>,
   cargando: false,
-  actualizarPreferencia: vi.fn(),
+  actualizarConfiguracion: vi.fn(),
 }));
 
 vi.mock("next/navigation", () => ({
@@ -41,7 +41,7 @@ const links = (container: HTMLElement) =>
   );
 
 describe("footer del canvas", () => {
-  it("con sesión: columnas, idioma hacia Preferencias y avisos legales", () => {
+  it("con sesión: columnas, idioma hacia Configuración y avisos legales", () => {
     account.perfil = { nombre: "Juan" };
     chat.habilitado = true;
     render(<Footer />, { locale: "en" });
@@ -113,7 +113,7 @@ describe("footer del canvas", () => {
       )
     ).toBeVisible();
     expect(found[es.footer.main.creditsLink]).toHaveAttribute("href", `${routes.terms}#credits`);
-    expect(within(footer).queryByRole("link", { name: /Preferencias\./ })).toBeNull();
+    expect(within(footer).queryByRole("link", { name: /Configuración\./ })).toBeNull();
   });
 
   it("la marca va a Home y la descripción cambia de escritorio a celular", () => {

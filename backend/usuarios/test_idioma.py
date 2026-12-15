@@ -11,18 +11,18 @@ from .factories import UsuarioFactory
 from .models import Usuario
 
 
-class PreferenciasIdiomaTests(TestCase):
+class ConfiguracionIdiomaTests(TestCase):
     def setUp(self):
         self.usuario = UsuarioFactory()
         token = RefreshToken.for_user(self.usuario).access_token
         self.client.defaults["HTTP_AUTHORIZATION"] = f"Bearer {token}"
 
-    def test_cambio_de_idioma_persiste_y_conserva_otras_preferencias(self):
-        """Elegir ES/EN no cambia las demás preferencias omitidas."""
+    def test_cambio_de_idioma_persiste_y_conserva_el_resto_de_la_configuracion(self):
+        """Elegir ES/EN no cambia el resto de la configuración omitida."""
         for idioma in ("es", "en"):
             with self.subTest(idioma=idioma):
                 response = self.client.put(
-                    "/api/preferences/",
+                    "/api/settings/",
                     {"idioma": idioma},
                     content_type="application/json",
                 )
@@ -32,7 +32,7 @@ class PreferenciasIdiomaTests(TestCase):
                 self.assertEqual(response.json()["idioma"], idioma)
                 self.assertEqual(response.json()["perfil_publico"], True)
                 self.assertEqual(
-                    self.client.get("/api/preferences/").json()["idioma"], idioma
+                    self.client.get("/api/settings/").json()["idioma"], idioma
                 )
 
     def test_valores_invalidos_no_borran_la_preferencia_guardada(self):
@@ -42,7 +42,7 @@ class PreferenciasIdiomaTests(TestCase):
         for valor in ("fr", "es-AR", "", None, ["en"]):
             with self.subTest(valor=valor):
                 response = self.client.put(
-                    "/api/preferences/",
+                    "/api/settings/",
                     {"idioma": valor},
                     content_type="application/json",
                 )
@@ -51,7 +51,7 @@ class PreferenciasIdiomaTests(TestCase):
                 self.assertEqual(self.usuario.idioma, "es")
 
     def test_usuario_y_perfil_exponen_idioma_solo_lectura(self):
-        """El cambio de idioma tiene su operación de preferencias, no edición de perfil."""
+        """El cambio de idioma tiene su operación de configuración, no edición de perfil."""
         for ruta in ("/api/auth/user/", "/api/profile/"):
             with self.subTest(ruta=ruta):
                 self.assertIsNone(self.client.get(ruta).json()["idioma"])
