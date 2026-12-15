@@ -37,7 +37,6 @@ class UsuarioAdmin(BaseUserAdmin):
         "fecha_registro",
         "fecha_aceptacion_terminos",
         "last_login",
-        "google_id",
     )
 
     # --- Formulario de edición ---
@@ -87,7 +86,6 @@ class UsuarioAdmin(BaseUserAdmin):
                     "fecha_registro",
                     "fecha_aceptacion_terminos",
                     "last_login",
-                    "google_id",
                 )
             },
         ),

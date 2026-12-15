@@ -113,7 +113,7 @@ En la entidad Mensaje, el atributo autor permite distinguir si el mensaje provie
 
 **Observaciones:**
 
-La herencia entre Persona, Usuario y Administrador fue eliminada: existe una única tabla Usuario que concentra los campos de identidad (nombreUsuario, correo, contraseña, googleId) junto con los campos propios del usuario. El nombre de usuario es único sin distinguir mayúsculas. El rol de administrador se representa con un atributo de la cuenta.
+La herencia entre Persona, Usuario y Administrador fue eliminada: existe una única tabla Usuario que concentra los campos de identidad (nombreUsuario, correo, contraseña) junto con los campos propios del usuario. El nombre de usuario es único sin distinguir mayúsculas. El rol de administrador se representa con un atributo de la cuenta.
 
 El campo "contexto" del Chat se guarda como JSONB (JSON Binary) porque la información almacenada puede variar según el desarrollo de la conversación y no siempre sigue una estructura fija; por ejemplo, los títulos ya recomendados, para no repetirlos. PostgreSQL permite buscar y actualizar partes del JSONB, así que es una forma práctica y flexible de manejar estos datos sin complicar el modelo.
 
@@ -126,8 +126,8 @@ El campo "contexto" del Chat se guarda como JSONB (JSON Binary) porque la inform
 - fechaAceptacionTerminos (TIMESTAMP, nulo): momento en que la cuenta aceptó los Términos y Condiciones al registrarse. Es nulo solo en cuentas anteriores a esa exigencia.
 - perfilPublico (BOOLEAN): reservado para controlar la visibilidad del perfil. Hoy se guarda sin efecto, hasta que exista una vista pública del perfil (mejora futura).
 - notifRecomendaciones, notifReseñas y notifNovedades (BOOLEAN): preferencias de notificación por correo sobre recomendaciones semanales, reseñas en las listas del usuario y novedades de FilmAI. Hoy se guardan, pero esos correos todavía no se envían (mejora futura).
-- googleId (VARCHAR(100), único, nulo): identificador estable de la cuenta de Google; no se usa el correo como identificador. Una cuenta creada con Google no tiene una contraseña utilizable hasta que el usuario la establezca mediante la recuperación de contraseña.
 - contraseña (VARCHAR(128)): aloja el hash de bcrypt (RNF #2).
+- La vinculación con Google no es un campo de Usuario: se registra aparte, con el identificador estable que entrega Google, y es la única referencia que se usa para reconocer la cuenta; no se usa el correo como identificador. Una misma cuenta de Google se vincula con un único usuario. Una cuenta creada con Google no tiene una contraseña utilizable hasta que el usuario la establezca mediante la recuperación de contraseña.
 
 El estado de la cuenta (pendiente de confirmación, activa o baja) es el único dato que define si puede usarse. La baja (CU-007) solo cambia ese estado y cierra las sesiones: la fila del usuario y todas sus relaciones se conservan, sin borrados en cascada. Los nombres y apellidos compuestos conservan un espacio entre palabras; antes de guardarlos se quitan los espacios iniciales, finales y repetidos.
 

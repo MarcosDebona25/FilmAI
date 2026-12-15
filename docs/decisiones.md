@@ -194,6 +194,16 @@ Archivos: `.env.example`
 Se eliminaron `Persona` y `Administrador`: queda un solo `Usuario` como `AUTH_USER_MODEL`, y los administradores son `is_staff`/`is_superuser` del Django Admin (la herencia multitabla era especulativa y chocaba con el modelo de usuario). `is_active` se deriva de `estado` (pendiente → activa → baja), única fuente de verdad. Unicidades en la base: `(id_tmdb, tipo)` (TMDB repite ids entre películas y series), `(usuario, produccion)` en calificaciones, `(usuario, nombre)` en listas y `(lista, produccion)` en ítems. La reseña es `OneToOne` con la calificación y `Mensaje.texto` es `TextField`.
 Archivos: `backend/usuarios/models.py`, `backend/catalogo/models.py`
 
+### 15/12/2026 — Se elimina `Usuario.google_id`: el vínculo con Google vive solo en `SocialAccount`
+
+Una cuenta creada con Google (Maite, id 639 en la base local) tenía `google_id` nulo. Su vínculo estaba bien, pero en otra tabla. Desde el 22/08/2026 el alta y el login con Google los resuelve allauth, que guarda el `sub` del `id_token` en `SocialAccount.uid` y busca la cuenta por `(provider, uid)` (`adapter.populate_user` y `GoogleSocialLoginSerializer`). Ningún código escribía `google_id`: era una columna del modelo original que quedó vacía en todas las cuentas y daba a entender que las cuentas de Google no estaban vinculadas.
+
+Se elimina la columna (migración `0011_eliminar_google_id`), que solo aparecía en el admin y en tres tests. Así queda una única fuente de verdad, que es el patrón de allauth, python-social-auth, Supabase (`auth.identities`) y Auth0 (`identities`): el usuario en una tabla y cada vínculo con un proveedor en otra, por `(proveedor, uid)`. No cambia nada para el usuario de la app y no se pierden datos, porque la columna estaba vacía. Para ver el identificador de Google de una cuenta hay que mirar `SocialAccount`, que en el admin está reservado a superusuarios (F5).
+
+Descartadas: completar `google_id` copiando el `uid` en el alta (duplica un dato que el login no usa y queda desincronizado si un superusuario edita el `SocialAccount` o si algún día se agrega «desvincular») y dejar la columna documentada como reservada (sigue confundiendo a quien mire la base).
+
+Archivos: `backend/usuarios/models.py`, `admin.py`, `migrations/0011_eliminar_google_id.py`, `test_perfil.py`, `docs/03_Modelos de Datos y de Diseño.md`, `docs/03_DiagramaClases_DiagramaTablas.json`
+
 ---
 
 ## Cuentas y autenticación
