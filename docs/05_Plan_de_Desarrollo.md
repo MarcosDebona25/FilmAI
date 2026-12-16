@@ -208,7 +208,7 @@ Actualizado el **11/11/2026**, el **15/11/2026** y el **19/11/2026**: el canvas 
 
 **Estado del repaso (15/12/2026):** CU-001 a CU-021 comparados con el código, por lectura. El doc 02 quedó corregido y se arregló el nombre de usuario de las cuentas pendientes vencidas en el alta con Google y en el perfil (`docs/decisiones.md`). El alta, el borrado y la moderación desde el admin se probaron en ejecución: las cuentas creadas ahí ahora nacen activas. Faltan el reenvío y el restablecimiento con Brevo, y la instalación limpia.
 
-**Repaso del canvas (16/12/2026):** en curso, por lectura. Corregido en el código: los pósters en celular de Landing, Log in y la confirmación del correo (`docs/decisiones.md`). Faltan ajustar en el canvas varias diferencias chicas y comparar los correos, el acceso a la documentación interna, Terms en escritorio y la mayoría de las propuestas.
+**Repaso del canvas (16/12/2026):** terminado, por lectura del código y de los artboards. Corregido en el código: los pósters en celular de Landing, Log in y la confirmación del correo. Corregido en el canvas: 21 artboards con diferencias chicas («Segundo repaso del canvas» en `docs/decisiones.md`). De las tareas de cierre faltan el reenvío y el restablecimiento con Brevo, y la instalación limpia.
 
 - **✅ Completa**: el código coincide con el artboard (escritorio y celular, salvo que se indique).
 - **🔁 Rehacer**: la pantalla existe, pero se implementó antes del canvas y no coincide con el artboard.

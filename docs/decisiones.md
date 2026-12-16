@@ -1602,6 +1602,23 @@ El alto tiene un tope según la pantalla (45 % en Landing y 30 % en la franja), 
 
 Archivos: `frontend/components/access/AccessShell.tsx`, `frontend/app/(public)/page.tsx`, `frontend/app/(public)/login/page.tsx`, `frontend/app/confirm-email/[key]/page.tsx`, `frontend/components/access/ConfirmationSent.tsx`, `frontend/e2e/acceso.spec.ts`
 
+### 16/12/2026 — Segundo repaso del canvas
+
+Repaso de Gonza posterior al de Marcos («Canvas alineado con el código», 14/12/2026): se compararon los artboards del lienzo con el código, en escritorio y en celular. Salvo los pósters de acceso (entrada anterior), el código era el correcto y se corrigió el canvas:
+
+- **Pantallas (15 artboards).** Home, Explore, Listas, detalle de lista, Ficha, Ratings & reviews, My profile, Settings, Log in y Terms: medidas, textos e íconos que habían quedado de versiones anteriores, entre ellos el avatar de 40 px del menú y el enlace «Explore» del pie.
+- **Buscador de la navbar (2).** Los encabezados suman «Explore»; sin sesión no aparece «Lists» y «Sign up» es dorado. El campo vacío muestra la tecla «/», y las notas van con punto, como en inglés.
+- **Watching (3).** El estado vacío, el botón «Filters» y el enlace «‹ Lists» del celular, como en la app. En la ficha de celular, la tercera acción dice «Lists».
+- **Hoja del sistema (1).** La barra inferior dice «Explore», los campos usan el borde `#6b6b85` y las acciones de la ficha muestran un solo botón de estado con su menú, en lugar de Watched y Watchlist por separado.
+
+Coincidían y no se tocaron: el registro con Google, «Dónde ver», el nombre de las listas, el acceso a la documentación interna y los textos de los cuatro correos.
+
+Quedan dos diferencias conocidas. En los correos, el título mide 48 px en el canvas y 40 px en la app. Los cuatro artboards «block while saving» muestran el comportamiento correcto, pero con íconos y un aviso más simples que los de la app: son demostraciones, y el diseño final está en los artboards principales.
+
+El repaso fue por lectura, no comparando capturas de cada pantalla. De los artboards corregidos se dibujaron seis antes de publicarlos: los dos del buscador, los dos de la página de Watching, Terms y la hoja del sistema.
+
+Archivos: el canvas (fuera del repositorio), `docs/05_Plan_de_Desarrollo.md` y este archivo.
+
 ---
 
 ## Seguridad
