@@ -171,7 +171,7 @@
           "parent": "1",
           "source": "cls-chat",
           "target": "cls-mensaje",
-          "label": "1..1 ─ 1..* (composición)"
+          "label": "1..1 ─ 0..* (composición)"
         },
         {
           "id": "e-usuario-estado",
