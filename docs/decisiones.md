@@ -161,9 +161,21 @@ Tras quitar `Usuario.google_id` quedó el campo en el diagrama del README. Se co
 - **Código HTTP sin nombre.** El título de la entrada del 22/11 sobre Resend y sus referencias llevan ahora 400 (Bad Request).
 - **`routes.explore` pasa a `routes.appHome`.** La clave apuntaba a `/home` (el inicio de la app), pero «Explore» es `/search` desde el 23/11. Es solo el nombre en `frontend/lib/routes.ts` y sus usos; las URL no cambian.
 
-Quedan como decisiones vigentes, sin cambio: `NUM_PROXIES` no hace falta mientras no se despliegue (se definirá con el despliegue); la rama de integración es `develop` y se pasa a `main` cuando se decide dar el salto; el cifrado en reposo (RNF #2 y #12) queda pendiente para producción.
+Quedan como decisiones vigentes, sin cambio: `NUM_PROXIES` no hace falta mientras no se despliegue (se definirá con el despliegue); la rama de integración es `develop` y se pasa a `main` cuando se decide dar el salto; el cifrado en reposo (RNF #2) queda pendiente para producción.
 
 Archivos: `backend/usuarios/signals.py`, `backend/usuarios/management/commands/seed.py`, `backend/listas/test_restricciones_clave.py`, `frontend/lib/routes.ts` y los componentes y tests que lo usan, `frontend/components/features/lists/ListsView.tsx`, `README.md`, `docs/05_Plan_de_Desarrollo.md`
+
+### 16/12/2026 — Repaso de los RNF del doc 02
+
+Repaso conceptual del doc 02 contra el código. Cambios en términos del dominio:
+
+- **Alcance.** Suma «Más como este» al pie de cada ficha. A diferencia de la fila del inicio y de las sugerencias de las listas, no depende del usuario: se calcula desde la ficha y se ve sin sesión.
+- **RNF #5.** Decía «renovarse durante 7 días», que se lee como 7 días desde el login. Por la rotación de la `refresh`, cada renovación entrega otra con 7 días completos: la sesión vence tras 7 días sin uso y no tiene un tope absoluto. El CU-003 se ajustó igual. Descartado por ahora: un tope absoluto desde el login, porque ningún requerimiento lo pide.
+- **RNF #6.** «Agregación adicional» no era medible. Ahora distingue si el chatbot debe buscar títulos (herramientas) o no, y separa el comienzo de la respuesta (5 s) de la respuesta completa (15 s), porque llega por streaming. Mismo cambio en las observaciones del CU-013 y el CU-018. Las categorías del set dorado (`simple` y `agregacion` en `golden.yaml` y `chatear --golden`) siguen correspondiendo y no cambian.
+- **RNF #12.** Repetía el #2 y pedía «encriptar los correos», que contradice al CU-001: el correo no se cifra aparte porque el login y la unicidad lo buscan por su valor, y no puede hashearse porque se usa para enviar correos. Se reemplaza por el requisito que faltaba: HTTPS entre el navegador y el servidor (las cookies del JWT ya exigen HTTPS con `JWT_AUTH_SECURE`). Se conserva el número para no renumerar los RNF siguientes. El cifrado en reposo sigue en el RNF #2, pendiente para producción.
+- **RNF #13.** Suma la inyección de instrucciones en el chatbot, que ningún RNF cubría. Ya está implementada: el prompt trata como datos los resultados de las tools y las reseñas delimitadas, y las tools solo leen.
+
+Archivos: `docs/02_Especificación de Requerimientos.md`
 
 ---
 

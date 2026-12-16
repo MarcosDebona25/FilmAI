@@ -546,9 +546,9 @@
     "semantic_hash": ""
   },
   "docs/02_Especificaci\u00f3n de Requerimientos.md": {
-    "mtime": 1797369005.485535,
-    "seen": 1797429309.0085611,
-    "ast_hash": "8a5ec2e59129bcc25036e16a184b8d2b",
+    "mtime": 1797433937.1329982,
+    "seen": 1797433985.3742478,
+    "ast_hash": "cb3b32cec44d90e8c29354a253b7ada5",
     "semantic_hash": ""
   },
   "docs/03_DiagramaCU.md": {
@@ -582,9 +582,9 @@
     "semantic_hash": ""
   },
   "docs/decisiones.md": {
-    "mtime": 1797424465.5945008,
-    "seen": 1797429309.0085678,
-    "ast_hash": "841c20a3e536df16ccc85ed57139ee81",
+    "mtime": 1797433948.3758616,
+    "seen": 1797433985.3744445,
+    "ast_hash": "8d4a86263bf2a93839e20fec7cd4e62a",
     "semantic_hash": ""
   },
   "frontend/README.md": {
@@ -2316,8 +2316,8 @@
     "semantic_hash": ""
   },
   "frontend/messages/en/common.d.json.ts": {
-    "mtime": 1797370295.825057,
-    "seen": 1797429309.0082903,
+    "mtime": 1797431817.533327,
+    "seen": 1797433985.364268,
     "ast_hash": "f753847483a09fdd056d5e534279e62f",
     "semantic_hash": ""
   },
@@ -2346,8 +2346,8 @@
     "semantic_hash": ""
   },
   "frontend/messages/es/common.d.json.ts": {
-    "mtime": 1797370295.829057,
-    "seen": 1797429309.0082927,
+    "mtime": 1797431817.5375988,
+    "seen": 1797433985.36432,
     "ast_hash": "051f842275bf85158b31718ed966d647",
     "semantic_hash": ""
   },
