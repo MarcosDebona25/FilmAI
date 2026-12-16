@@ -16,8 +16,7 @@ from django.conf import settings
 from openai import AsyncOpenAI
 
 _MAX_TOKENS = 800
-# Mayor que el turno a propósito: el tope real, `LLM_TIMEOUT_SECONDS`, lo pone el
-# orquestador con un `Corte` alrededor de cada llamada (`chatbot/plazo.py`).
+# Mayor que el turno a propósito: el tope real, `LLM_TIMEOUT_SECONDS`, lo pone el orquestador con un `Corte` alrededor de cada llamada (`chatbot/plazo.py`).
 _TIMEOUT_SEGUNDOS = 30
 _REINTENTOS = 1
 
@@ -88,8 +87,7 @@ class ProveedorLLM(Protocol):
 
     # Con `esquemas` vacío el modelo no recibe tools y solo puede escribir texto.
     # `tool_choice="required"` lo obliga a pedir al menos una tool (la búsqueda
-    # forzada del orquestador); `None` lo deja decidir a él. Un `= None` en la firma
-    # es un argumento opcional: en Java sería una sobrecarga del método.
+    # forzada del orquestador); `None` lo deja decidir a él. Un `= None` en la firma es un argumento opcional
 
 
 async def leer_stream(stream):
@@ -147,7 +145,7 @@ def _uso_de(usage):
 
 
 class ProveedorOpenAICompatible:
-    """Cualquier API con el formato de OpenAI: hoy, DeepSeek."""
+    """Cualquier API con el formato de OpenAI"""
 
     def __init__(self, *, base_url, modelo, api_key, thinking):
         self.base_url = base_url

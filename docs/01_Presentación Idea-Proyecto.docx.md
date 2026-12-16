@@ -23,7 +23,7 @@ En la actualidad, muchas personas dedican tiempo significativo a buscar películ
 
 El problema central que aborda este proyecto es la dificultad para elegir buenas películas o series y el tiempo que se invierte en explorarlas de manera efectiva. Los usuarios a menudo terminan consumiendo contenido por azar o basándose únicamente en listas genéricas, críticas externas o sugerencias superficiales, lo que reduce la satisfacción de la experiencia de entretenimiento.
 
-Para resolver esta problemática, el proyecto propone una plataforma web que integra un chatbot inteligente basado en modelos de lenguaje. Este sistema permitirá a los usuarios recibir recomendaciones personalizadas, rápidas y fundamentadas en su historial de visualización, valoraciones y preferencias particulares. Además, la plataforma almacenará y organizará las películas y series vistas por cada usuario, facilitando el seguimiento de su experiencia y mejorando la eficiencia en la selección de contenido.
+Para resolver esta problemática, el proyecto propone una plataforma web que integra un chatbot inteligente basado en modelos de lenguaje. Este sistema permitirá a los usuarios recibir recomendaciones personalizadas, rápidas y fundamentadas en base a su historial de visualización, valoraciones y preferencias particulares. Además, la plataforma almacenará y organizará las películas y series vistas por cada usuario, facilitando el seguimiento de su experiencia y mejorando la eficiencia en la selección de contenido.
 
 De esta manera, el proyecto no solo busca optimizar el tiempo de búsqueda de entretenimiento, sino también mejorar la calidad de la elección de contenido, ofreciendo una experiencia personalizada, ágil y satisfactoria para cada usuario.
 
@@ -42,4 +42,4 @@ Desarrollar una aplicación web integral que permita a los usuarios gestionar, c
 
 ### 4. Población
 
-Usuarios casuales del mundo del entretenimiento audiovisual que quieran registrar sus visualizaciones y tener asistencia a la hora de elegir una nueva opción de entretenimiento, ya sea que usen la plataforma en inglés o en español.
+Usuarios casuales del mundo del entretenimiento audiovisual que quieran registrar sus visualizaciones y tener asistencia a la hora de elegir una nueva opción de entretenimiento, usando la plataforma en inglés o en español.
