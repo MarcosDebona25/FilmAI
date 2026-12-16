@@ -1590,6 +1590,18 @@ Decidido por Marcos. Las pantallas de cuenta, reseñas y lectura usaban cuatro a
 
 Archivos: `frontend/app/terms/page.tsx`, `frontend/app/profile/page.tsx`, `frontend/app/settings/page.tsx` y este archivo.
 
+### 16/12/2026 — Pósters en celular en las pantallas de acceso
+
+Salió del repaso del canvas contra el código: en celular, los artboards de Landing, Log in y la confirmación del correo muestran el collage de pósters, y la app lo ocultaba por debajo de 1024 px sin una decisión que lo justificara. Gonza eligió corregir el código.
+
+- **Landing**: collage arriba, hasta 380 px, con el logo montado sobre el degradado.
+- **Log in y confirmación del correo** (correo enviado, cuenta confirmada y enlace vencido): franja de hasta 220 px con el logo adentro. El logo del contenido se oculta, para que no haya dos.
+- **Sign up y alta con Google**: siguen sin collage en celular, como en el canvas.
+
+El alto tiene un tope según la pantalla (45 % en Landing y 30 % en la franja), que el canvas no dibuja: sin él, en un celular chico los botones de Landing quedaban más abajo. Riesgo aceptado: en 360 × 640, el botón de Log in queda debajo del borde y hay que deslizar. En escritorio no cambia nada. Se quitó la variante `background` de `AccessShell`, que nadie usaba.
+
+Archivos: `frontend/components/access/AccessShell.tsx`, `frontend/app/(public)/page.tsx`, `frontend/app/(public)/login/page.tsx`, `frontend/app/confirm-email/[key]/page.tsx`, `frontend/components/access/ConfirmationSent.tsx`, `frontend/e2e/acceso.spec.ts`
+
 ---
 
 ## Seguridad

@@ -490,7 +490,10 @@ describe("registro en pasos", () => {
 
       responder(true);
       await waitFor(() => expect(barra()).toHaveAttribute("aria-valuenow", "3"));
-      expect(screen.getByRole("button", { name: signUp.avatarChoose })).toHaveFocus();
+      // El foco se mueve en un efecto posterior al cambio de paso.
+      await waitFor(() =>
+        expect(screen.getByRole("button", { name: signUp.avatarChoose })).toHaveFocus()
+      );
     });
 
     it("si el usuario resulta en uso se queda en el paso con el error en el campo", async () => {
