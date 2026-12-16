@@ -7,7 +7,7 @@ Material del informe que se entrega el 18/12/2026. El informe se arma en un Goog
 | Apartado | De dónde sale |
 | --- | --- |
 | Carátula | Formato de las plantillas originales, con fecha 18/12/2026 |
-| Plantillas 01, 02 y 03 | `docs/01`, `docs/02` y `docs/03`, con sus fechas de presentación originales |
+| Plantillas 01, 02 y 03 | `docs/01`, `docs/02` y `docs/03`, con fecha 18/12/2026 |
 | Decisiones del proyecto | [`decisiones.md`](decisiones.md) |
 | Tecnologías utilizadas | [`tecnologias.md`](tecnologias.md) |
 | Interfaces del sistema | [`capturas/`](capturas), numeradas igual que las figuras |
