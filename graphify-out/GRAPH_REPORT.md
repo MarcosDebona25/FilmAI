@@ -1,7 +1,7 @@
 # Graph Report - FilmAI  (2026-12-16)
 
 ## Corpus Check
-- 845 files · ~864,497 words
+- 845 files · ~864,851 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 32 file(s) not represented in the graph (top: (none) 13, .eml 8, .toml 5)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `2f4bf677`
+- Built from commit: `786d862a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -1747,11 +1747,11 @@ Nodes (13): _anulada_hace_poco(), Validación de sesiones JWT, incluida su renov
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `UsuarioFactory` connect `UsuarioFactory` to `ComandoGoldenTests`, `catalogo/tests.py`, `QueriesNoCrecenConLasFilasTests`, `ClaveDeConfirmacionEnLogsTests`, `RecuperacionSesionTests`, `ErroresPerfilTests`, `ResenaModeradaTests`, `presupuesto.py`, `filmai_exception_handler`, `TMDBNotFound`, `LimiteLoginAdminTests`, `filmai/tests.py`, `ListasEndpointsTests`, `ContrasenaTests`, `refrescar_vencidos`, `_ParchesDeMaterializacion`, `pedir`, `CasosConHistorialTests`, `ServicioFalso`, `poner_estado`, `perfil.py`, `avatares.py`, `PerfilSobrePendienteTests`, `liberar_pendientes_vencidas`, `.rafaga`, `GoogleOAuthTests`, `OrquestadorFalso`, `TitulosPorIdiomaTests`, `Resultado`, `SeedSoloResenasTests`, `ListaFactory`, `FechaDeRecomendadosTests`, `IngresoDocumentacionTests`, `Texto`, `Tiene`, `LoginSerializer`, `ErroresContrasenaTests`, `.poblar`, `MisResenasFiltrosTests`, `RecuperarContrasenaTests`, `Requirements`, `ComandoChatearTests`, `RenovacionBorraCookiesTests`, `PerfilTests`, `Usuario`, `RecorteDeRecomendadosTests`, `listas/tests_sugerencias.py`, `ArmarPerfilTests`, `IdiomaDelDestinatarioTests`, `ResenaAdminTests`, `._calificacion_existente`, `AdminStaffParcialTests`, `ProvidersViewTests`, `listas/views.py`, `IdentidadListaTests`, `django_db`, `RelojJWTTests`, `ConfiguracionIdiomaTests`, `CodigosValidacionListasTests`, `LoginDualTests`, `HistorialTests`, `CorreosContratoTests`, `CorreoNoEncoladoTests`, `BajaCuentaTests`, `pendiente`, `Command`, `usuarios/views.py`, `ErrorValidacion`?**
-  _High betweenness centrality (0.195) - this node is a cross-community bridge._
+  _High betweenness centrality (0.198) - this node is a cross-community bridge._
 - **Why does `ProduccionAudiovisual` connect `ProduccionAudiovisual` to `catalogo/tests.py`, `materializar`, `_ParchesDeMaterializacion`, `construir_texto_canonico`, `refrescar_vencidos`, `Requirement: Catalog rows are refreshed before 6 months`, `similares.py`, `.produccion`, `BuscarSemanticoTests`, `chatbot/views.py`, `catalogo/views.py`, `UsuarioFactory`, `SeedSoloResenasTests`, `Tiene`, `PrepararTests`, `generar_embedding`, `catalog-daily-sync capability`, `RefrescoRealTests`, `Usuario`, `tool`, `ArmarPerfilTests`, `pagina`, `ResenaAdminTests`, `materializar_listado_en_segundo_plano`, `._calificacion_existente`, `sync_catalogo_diaria`, `backfill_embeddings`, `listas/views.py`, `crear`, `MovieDetailView`, `SeedCatalogoTests`, `ProduccionAudiovisual`, `tests_corpus_resenas.py`, `Command`, `Requirement: History`, `materializar_produccion`, `VistasDeDetalleMaterializanTests`, `VencimientoDeProcessingTests`?**
-  _High betweenness centrality (0.158) - this node is a cross-community bridge._
+  _High betweenness centrality (0.161) - this node is a cross-community bridge._
 - **Why does `anio()` connect `HomeView.tsx` to `Contrato del stream del chat (`POST /api/chat/messages/`)`, `Requirements`, `Requirement: History`, `SearchView.tsx`, `.tipo`?**
-  _High betweenness centrality (0.134) - this node is a cross-community bridge._
+  _High betweenness centrality (0.128) - this node is a cross-community bridge._
 - **Are the 129 inferred relationships involving `UsuarioFactory` (e.g. with `CalificacionFactory` and `ResenaAdminTests`) actually correct?**
   _`UsuarioFactory` has 129 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 80 inferred relationships involving `ProduccionAudiovisual` (e.g. with `ProduccionAudiovisualFactory` and `ProduccionAudiovisual`) actually correct?**

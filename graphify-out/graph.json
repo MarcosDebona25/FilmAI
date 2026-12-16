@@ -61289,7 +61289,7 @@
       "file_type": "code",
       "norm_label": "abrir()",
       "source_file": "frontend/tests/access-screens.test.tsx",
-      "source_location": "L614"
+      "source_location": "L617"
     },
     {
       "id": "frontend_tests_access_screens_test_barra",
@@ -61349,7 +61349,7 @@
       "file_type": "code",
       "norm_label": "enviar()",
       "source_file": "frontend/tests/access-screens.test.tsx",
-      "source_location": "L683"
+      "source_location": "L686"
     },
     {
       "id": "frontend_tests_access_screens_test_iralpaso2",
@@ -211367,7 +211367,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "frontend/tests/access-screens.test.tsx",
-      "source_location": "L615",
+      "source_location": "L618",
       "weight": 1.0
     },
     {
@@ -211379,7 +211379,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "frontend/tests/access-screens.test.tsx",
-      "source_location": "L684",
+      "source_location": "L687",
       "weight": 1.0
     },
     {
@@ -211391,7 +211391,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "frontend/tests/access-screens.test.tsx",
-      "source_location": "L686",
+      "source_location": "L689",
       "weight": 1.0
     },
     {
@@ -214679,7 +214679,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "frontend/tests/access-screens.test.tsx",
-      "source_location": "L614",
+      "source_location": "L617",
       "weight": 1.0
     },
     {
@@ -214691,7 +214691,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "frontend/tests/access-screens.test.tsx",
-      "source_location": "L683",
+      "source_location": "L686",
       "weight": 1.0
     },
     {
@@ -394383,7 +394383,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "frontend/tests/access-screens.test.tsx",
-      "source_location": "L561",
+      "source_location": "L564",
       "weight": 1.0
     },
     {
@@ -394395,7 +394395,7 @@
       "confidence_score": 0.85,
       "context": "argument",
       "source_file": "frontend/tests/access-screens.test.tsx",
-      "source_location": "L574",
+      "source_location": "L577",
       "weight": 1.0
     },
     {
@@ -424205,5 +424205,5 @@
       "source_file": "docs/decisiones.md"
     }
   ],
-  "built_at_commit": "2f4bf6778a5ef26795c15b9abac0b8fadca288df"
+  "built_at_commit": "786d862aeb6a41ebbd8fc4cd51e338286bdefb7e"
 }
