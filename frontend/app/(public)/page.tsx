@@ -11,8 +11,8 @@ export default async function LandingPage() {
   const t = await getTranslations("auth.landing");
   const nav = await getTranslations("nav");
   return (
-    <AccessShell>
-      <div className="flex flex-col items-center gap-9 text-center lg:pt-[4.6875rem]">
+    <AccessShell poster="hero">
+      <div className="flex flex-col items-center gap-6 text-center lg:gap-9 lg:pt-[4.6875rem]">
         <div className="flex items-center gap-4 sm:gap-[1.125rem]">
           <TicketMark width={72} height={54} className="max-sm:h-[2.4375rem] max-sm:w-[3.25rem]" />
           <h1
@@ -42,7 +42,7 @@ export default async function LandingPage() {
         </div>
         <Link
           href={routes.terms}
-          className="inline-flex min-h-11 items-center text-[0.8125rem] text-fg-3 underline underline-offset-[3px] max-sm:absolute max-sm:bottom-3 max-sm:left-1/2 max-sm:-translate-x-1/2"
+          className="inline-flex min-h-11 items-center text-[0.8125rem] text-fg-3 underline underline-offset-[3px] max-lg:mt-auto"
         >
           {nav("main.terms")}
         </Link>

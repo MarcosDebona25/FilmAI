@@ -154,3 +154,41 @@ test("terminos en celular: índice plegable y regreso a la portada", async ({ pa
   await expect(page).toHaveURL(/#s-3$/);
   await sinDesborde(page);
 });
+
+// El collage de pósters en celular (canvas «Access»): arriba en la Landing, en
+// franja con el logo en Log in y en la confirmación; Sign up no lo lleva.
+for (const [nombre, width, height] of [
+  ["celular", 390, 844],
+  ["celular chico", 360, 640],
+] as const) {
+  test(`collage de pósters en ${nombre}`, async ({ page, baseURL }) => {
+    await page.setViewportSize({ width, height });
+    await prepararIdioma(page, baseURL!, "en");
+    await page.route("**/api/auth/registration/verify-email/", (route) =>
+      route.fulfill({ json: { code: "email_confirmed" } })
+    );
+    const collage = page.getByAltText(en.auth.landing.posterCollageAlt);
+    const logo = page.getByRole("link", { name: en.nav.main.brandLandingLabel });
+
+    await page.goto("/");
+    await expect(collage).toBeVisible();
+    // El collage no empuja los botones fuera de la primera pantalla.
+    await expect(page.getByRole("link", { name: en.nav.account.signUp })).toBeInViewport({
+      ratio: 1,
+    });
+    await sinDesborde(page);
+
+    for (const ruta of ["/login", "/confirm-email/buena"]) {
+      await page.goto(ruta);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      await expect(collage).toBeVisible();
+      // Uno solo: el de la franja, no también el del contenido.
+      await expect(logo).toHaveCount(1);
+      await sinDesborde(page);
+    }
+
+    await page.goto("/register");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(collage).toBeHidden();
+  });
+}

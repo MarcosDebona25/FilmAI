@@ -190,9 +190,9 @@ function LoginForm() {
   }
 
   return (
-    <AccessShell>
+    <AccessShell poster="band">
       <div className="flex w-full max-w-[25rem] flex-col gap-[1.375rem]">
-        <AccessLogo className="mb-6 self-start" />
+        <AccessLogo className="mb-6 self-start max-lg:hidden" />
         <div>
           <h1 className="mb-3 font-display text-[3rem] leading-[0.95] sm:text-[3.75rem]">
             {nav("logIn")}

@@ -64,7 +64,7 @@ function ExpiredLink() {
 
   return (
     <div className="flex w-full max-w-[30rem] flex-col gap-[1.375rem]">
-      <AccessLogo className="mb-6 self-start" />
+      <AccessLogo className="mb-6 self-start max-lg:hidden" />
       <div className="mb-[0.9375rem] flex items-center gap-4">
         <span
           aria-hidden="true"
@@ -145,7 +145,7 @@ export default function ConfirmarCorreoPage() {
   }, [params]);
 
   return (
-    <AccessShell>
+    <AccessShell poster="band">
       {estado === "cargando" && (
         <p role="status" className="text-muted-foreground">
           {t("loading")}
@@ -153,7 +153,7 @@ export default function ConfirmarCorreoPage() {
       )}
       {estado === "ok" && (
         <div className="flex w-full max-w-[30rem] flex-col gap-[1.375rem]">
-          <AccessLogo className="mb-6 self-start" />
+          <AccessLogo className="mb-6 self-start max-lg:hidden" />
           <div className="mb-[0.9375rem] flex items-center gap-4">
             <span
               aria-hidden="true"

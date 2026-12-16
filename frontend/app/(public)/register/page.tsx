@@ -320,7 +320,7 @@ export default function RegisterPage() {
 
   if (enviadoA) {
     return (
-      <AccessShell>
+      <AccessShell poster="band">
         <ConfirmationSent email={enviadoA} />
       </AccessShell>
     );

@@ -54,7 +54,7 @@ export function ConfirmationSent({ email }: { email: string }) {
   const waiting = remaining > 0;
   return (
     <div className="flex w-full max-w-[30rem] flex-col items-center gap-[1.375rem] text-center">
-      <AccessLogo className="mb-6 self-start" />
+      <AccessLogo className="mb-6 self-start max-lg:hidden" />
       <h1 className="mb-[0.9375rem] font-display text-[2.75rem] leading-[0.95] sm:text-[3.25rem]">
         {t("inboxTitle")}
       </h1>
