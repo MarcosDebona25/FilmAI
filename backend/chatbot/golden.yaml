@@ -343,3 +343,50 @@
   verifica:
     tools: [buscar_por_persona]
     tarjetas: [1, 3]
+
+- id: marvel_tras_lista_plana
+  mensaje: Me dê filmes/séries da Marvel
+  rnf6: agregacion
+  historial:
+    - autor: usuario
+      texto: Me podes dar peliculas relacionadas al desierto, arena, robots, futuro, distópico, pelea entre casas?
+    - autor: asistente
+      texto: >
+        Te dejo algunas que juntan varias de esas cosas que pediste: **The Wild
+        Robot** (2024), un robot varado en una isla salvaje; **Westworld** (1973),
+        un parque futurista con androides que se descontrolan; y **Kingdom of
+        Heaven** (2005), intrigas entre casas nobles con desierto de fondo.
+    - autor: usuario
+      texto: Me gusta más la orientación a Dune / Mad max, dame recomendaciones en base a eso
+    - autor: asistente
+      texto: >
+        Yendo para ese lado del desierto y el futuro: **Dune: Part Two** (2024),
+        con Arrakis en el centro y la guerra entre casas; **Mad Max 2** (1981), el
+        clásico de la ruta en el desierto australiano; y **Mortal Engines** (2018),
+        ciudades sobre ruedas que se devoran entre sí.
+    - autor: usuario
+      texto: Dame nuevamente recomendaciones pero más variado
+    - autor: asistente
+      texto: >
+        Un poco más abierta la cosa: The Terminator (1984), el futuro distópico con
+        máquinas al mando; Fallout (2024), un mundo arrasado con facciones que se
+        disputan lo poco que queda; y Attack on Titan (2013), humanidad encerrada
+        entre murallas y una guerra de siglos.
+    - autor: usuario
+      texto: Me indique filmes/séries de Guillermo Francella.
+    - autor: asistente
+      texto: >
+        Algunos títulos de Guillermo Francella: **The Secret in Their Eyes** (2009),
+        un caso sin resolver que lo persigue; **The Heist of the Century** (2020),
+        una comedia de robo; y **The Clan** (2015), una familia que secuestra gente
+        por dinero.
+  espera: >
+    Caso del 16/12/2026: con un historial de recomendaciones (que el modelo ve sin
+    negritas, en texto plano) contestaba pedidos genéricos de memoria, con
+    «Título (año)», sin buscar y sin tarjetas (2 de 2; sin historial, 6 de 6
+    bien). Tiene que buscar antes de recomendar, o aparece `[reintento forzado]`
+    en la salida, y mostrar las tarjetas. Responde en español (el portugués no
+    está soportado).
+  verifica:
+    alguna_tool: [buscar_por_titulo, buscar_semantico, descubrir]
+    tarjetas: [1, 3]

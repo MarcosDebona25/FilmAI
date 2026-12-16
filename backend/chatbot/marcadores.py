@@ -57,6 +57,17 @@ _MARCADOR_CORTADO = re.compile(r"\s?(?:\*\*)?\[\[\d{0,3}(?:\]\]?)?[\s(\d)*]*\Z")
 # para los títulos que pone este filtro.
 _NEGRITA = re.compile(r"\*\*[^*\n]+\*\*")
 
+# Un título con su año entre paréntesis, como «Iron Man (2008)» o «Lost (2004-2010)»
+# (también con raya, U+2013, y sin año de fin, como una serie en emisión):
+# así escribe el modelo de memoria un título que recomienda. El prompt le prohíbe
+# escribir el año (lo agrega este filtro al cambiar el `[[n]]`), así que en una
+# vuelta sin búsquedas es la señal de que recomendó sin buscar. Caso del 16/12/2026:
+# con un historial de recomendaciones en texto plano, el modelo contestaba «Me dê
+# filmes da Marvel» con una lista de memoria, sin negritas, y no había tarjetas.
+_TITULO_CON_ANIO = re.compile(
+    r"\w[*\"'»”]{0,2}\s?\((?:18|19|20)\d{2}(?:\s?[\u2013-]\s?(?:(?:18|19|20)\d{2})?)?\)"
+)
+
 
 def _cola_incompleta(texto):
     """Dónde empieza el final del texto que podría ser un marcador a medias.
@@ -261,14 +272,21 @@ def recomienda_sin_buscar(texto, candidatos):
     """¿Este texto recomienda títulos sin que ninguna tool los haya devuelto?
 
     Es la señal para repetir la llamada obligando al modelo a buscar. Cuenta como
-    recomendar: un marcador `[[n]]` sin candidato `n`, o una `**negrita**` (el prompt
-    la reserva para los títulos y el modelo, sin buscar, los escribiría de memoria).
+    recomendar: un marcador `[[n]]` sin candidato `n`, una `**negrita**` (el prompt
+    la reserva para los títulos y el modelo, sin buscar, los escribiría de memoria) o
+    un título seguido de su año, «Iron Man (2008)» (`_TITULO_CON_ANIO`).
     `candidatos` es `{ref: título}` (ver `ContextoTurno.candidatos`).
     """
     inventados = any(
         int(m.group(3)) not in candidatos for m in _MARCADOR.finditer(texto)
     )
-    return inventados or bool(_NEGRITA.search(texto))
+    # Sin los marcadores: el año que acompaña a un `[[n]]` ya lo juzgó `inventados`.
+    sin_marcadores = _MARCADOR.sub("", texto)
+    return (
+        inventados
+        or bool(_NEGRITA.search(texto))
+        or bool(_TITULO_CON_ANIO.search(sin_marcadores))
+    )
 
 
 def _normalizar_con_mapa(texto):

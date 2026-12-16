@@ -15,7 +15,11 @@ from django.test import SimpleTestCase
 from catalogo.exceptions import TMDBError
 from chatbot.eventos import Texto
 from chatbot.llm import ProveedorFalso, Uso
-from chatbot.marcadores import FiltroDeMarcadores, una_parte_por_saga
+from chatbot.marcadores import (
+    FiltroDeMarcadores,
+    recomienda_sin_buscar,
+    una_parte_por_saga,
+)
 from chatbot.models import Mensaje, TipoAutor
 from chatbot.orquestador import _LARGO_DE_PREAMBULO, responder
 from chatbot.prompts import armar_sistema
@@ -692,6 +696,20 @@ class ReintentoForzadoTests(BaseMarcadores):
         self.assertEqual(self.proveedor.tool_choices, [None, "required", None])
         self.assertEqual(eventos[-1].texto, "Mirá **Moon** (2009)")
 
+    async def test_un_titulo_con_su_anio_sin_buscar_tambien_repite(self):
+        # Caso del 16/12/2026: una lista de memoria en texto plano, sin negritas.
+        eventos = await self.correr(
+            [
+                ["- Iron Man (2008): el arranque del universo."],
+                [tool("descubrir")],
+                ["Mirá [[1]]"],
+            ]
+        )
+
+        self.assertEqual(self.proveedor.tool_choices, [None, "required", None])
+        self.assertEqual(eventos[-1].texto, "Mirá **Moon** (2009)")
+        self.assertEqual([t["id_tmdb"] for t in eventos[-1].tarjetas], [1])
+
     async def test_el_primer_intento_descartado_nunca_llega_al_usuario(self):
         eventos = await self.correr(
             [["Intento [[9]] fallido"], [tool("descubrir")], ["Mirá [[2]]"]]
@@ -777,6 +795,37 @@ class ReintentoForzadoTests(BaseMarcadores):
 
         self.assertIn(
             "reintento_forzado=no", next(m for m in log.output if "Turno:" in m)
+        )
+
+
+class RecomiendaSinBuscarTests(SimpleTestCase):
+    """Qué cuenta como recomendar sin buscar, en un texto escrito sin tools."""
+
+    def test_un_titulo_con_su_anio_cuenta(self):
+        self.assertTrue(recomienda_sin_buscar("Te va Iron Man (2008).", {}))
+
+    def test_una_serie_con_rango_de_anios_cuenta(self):
+        self.assertTrue(recomienda_sin_buscar("Fallout (2024\u2013) es ideal.", {}))
+        self.assertTrue(recomienda_sin_buscar("Lost (2004-2010) también.", {}))
+
+    def test_un_titulo_entre_comillas_con_su_anio_cuenta(self):
+        self.assertTrue(recomienda_sin_buscar("Mirá «Heat» (1995).", {}))
+
+    def test_un_anio_suelto_no_cuenta(self):
+        self.assertFalse(recomienda_sin_buscar("Las de 2008 me gustan más.", {}))
+
+    def test_un_numero_entre_parentesis_que_no_es_anio_no_cuenta(self):
+        self.assertFalse(recomienda_sin_buscar("Elegí una opción (1500).", {}))
+
+    def test_un_marcador_valido_con_su_anio_no_cuenta(self):
+        # El año pegado a un `[[n]]` lo juzga el marcador, que acá es válido.
+        self.assertFalse(
+            recomienda_sin_buscar("Mirá [[1]] (2013).", {1: "Log Horizon"})
+        )
+
+    def test_un_titulo_de_referencia_sin_anio_no_cuenta(self):
+        self.assertFalse(
+            recomienda_sin_buscar("Algo como Arrival, pero más lento.", {})
         )
 
 

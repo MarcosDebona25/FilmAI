@@ -546,9 +546,9 @@
     "semantic_hash": ""
   },
   "docs/02_Especificaci\u00f3n de Requerimientos.md": {
-    "mtime": 1797433937.1329982,
-    "seen": 1797433985.3742478,
-    "ast_hash": "cb3b32cec44d90e8c29354a253b7ada5",
+    "mtime": 1797440695.639039,
+    "seen": 1797441125.6507537,
+    "ast_hash": "319bf4e7a4b790be302165d4142a6284",
     "semantic_hash": ""
   },
   "docs/03_DiagramaCU.md": {
@@ -582,9 +582,9 @@
     "semantic_hash": ""
   },
   "docs/decisiones.md": {
-    "mtime": 1797433948.3758616,
-    "seen": 1797433985.3744445,
-    "ast_hash": "8d4a86263bf2a93839e20fec7cd4e62a",
+    "mtime": 1797440906.2885108,
+    "seen": 1797441125.6510396,
+    "ast_hash": "a9803bfe110e62be0f4f31dd94827978",
     "semantic_hash": ""
   },
   "frontend/README.md": {
@@ -2316,8 +2316,8 @@
     "semantic_hash": ""
   },
   "frontend/messages/en/common.d.json.ts": {
-    "mtime": 1797431817.533327,
-    "seen": 1797433985.364268,
+    "mtime": 1797436909.289975,
+    "seen": 1797441125.6335602,
     "ast_hash": "f753847483a09fdd056d5e534279e62f",
     "semantic_hash": ""
   },
@@ -2346,8 +2346,8 @@
     "semantic_hash": ""
   },
   "frontend/messages/es/common.d.json.ts": {
-    "mtime": 1797431817.5375988,
-    "seen": 1797433985.36432,
+    "mtime": 1797436909.298775,
+    "seen": 1797441125.6336772,
     "ast_hash": "051f842275bf85158b31718ed966d647",
     "semantic_hash": ""
   },
@@ -4704,9 +4704,9 @@
     "semantic_hash": ""
   },
   "backend/chatbot/golden.yaml": {
-    "mtime": 1797191329.5382833,
-    "seen": 1797429309.0085216,
-    "ast_hash": "1b50b441e2c1941b1a911cc72827bde8",
+    "mtime": 1797440773.595568,
+    "seen": 1797441125.6476884,
+    "ast_hash": "d6e5bb3fe3da318d8ba22053db908647",
     "semantic_hash": ""
   },
   "docs/tmdb-legales/Consideraciones Legales TMDB.txt": {
@@ -4830,15 +4830,15 @@
     "semantic_hash": ""
   },
   "backend/chatbot/marcadores.py": {
-    "mtime": 1795318689.7322323,
-    "seen": 1797429309.007698,
-    "ast_hash": "4f7ef2258243554827d2f0b7ea53dc6b",
+    "mtime": 1797440906.2848477,
+    "seen": 1797441125.5925968,
+    "ast_hash": "a85accbaddb37bbb54d8755203cf66da",
     "semantic_hash": ""
   },
   "backend/chatbot/tests_marcadores.py": {
-    "mtime": 1797191329.5382833,
-    "seen": 1797429309.00773,
-    "ast_hash": "cf106d201f23706035024c0739eef422",
+    "mtime": 1797440906.2855308,
+    "seen": 1797441125.5948973,
+    "ast_hash": "8be746749e1bb9c80bf27b4fd4bc8060",
     "semantic_hash": ""
   },
   "backend/catalogo/migrations/0008_lapida_tmdb.py": {
