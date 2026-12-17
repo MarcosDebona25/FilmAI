@@ -161,9 +161,33 @@ Tras quitar `Usuario.google_id` quedó el campo en el diagrama del README. Se co
 - **Código HTTP sin nombre.** El título de la entrada del 22/11 sobre Resend y sus referencias llevan ahora 400 (Bad Request).
 - **`routes.explore` pasa a `routes.appHome`.** La clave apuntaba a `/home` (el inicio de la app), pero «Explore» es `/search` desde el 23/11. Es solo el nombre en `frontend/lib/routes.ts` y sus usos; las URL no cambian.
 
-Quedan como decisiones vigentes, sin cambio: `NUM_PROXIES` no hace falta mientras no se despliegue (se definirá con el despliegue); la rama de integración es `develop` y se pasa a `main` cuando se decide dar el salto; el cifrado en reposo (RNF #2 y #12) queda pendiente para producción.
+Quedan como decisiones vigentes, sin cambio: `NUM_PROXIES` no hace falta mientras no se despliegue (se definirá con el despliegue); la rama de integración es `develop` y se pasa a `main` cuando se decide dar el salto; el cifrado en reposo (RNF #2) queda pendiente para producción.
 
 Archivos: `backend/usuarios/signals.py`, `backend/usuarios/management/commands/seed.py`, `backend/listas/test_restricciones_clave.py`, `frontend/lib/routes.ts` y los componentes y tests que lo usan, `frontend/components/features/lists/ListsView.tsx`, `README.md`, `docs/05_Plan_de_Desarrollo.md`
+
+### 16/12/2026 — Repaso de los RNF del doc 02
+
+Repaso conceptual del doc 02 contra el código. Cambios en términos del dominio:
+
+- **Alcance.** Suma «Más como este» al pie de cada ficha. A diferencia de la fila del inicio y de las sugerencias de las listas, no depende del usuario: se calcula desde la ficha y se ve sin sesión.
+- **RNF #5.** Decía «renovarse durante 7 días», que se lee como 7 días desde el login. Por la rotación de la `refresh`, cada renovación entrega otra con 7 días completos: la sesión vence tras 7 días sin uso y no tiene un tope absoluto. El CU-003 se ajustó igual. Descartado por ahora: un tope absoluto desde el login, porque ningún requerimiento lo pide.
+- **RNF #6.** «Agregación adicional» no era medible. Ahora distingue si el chatbot debe buscar títulos (herramientas) o no, y separa el comienzo de la respuesta (5 s) de la respuesta completa (15 s), porque llega por streaming. Mismo cambio en las observaciones del CU-013 y el CU-018. Las categorías del set dorado (`simple` y `agregacion` en `golden.yaml` y `chatear --golden`) siguen correspondiendo y no cambian.
+- **RNF #12.** Repetía el #2 y pedía «encriptar los correos», que contradice al CU-001: el correo no se cifra aparte porque el login y la unicidad lo buscan por su valor, y no puede hashearse porque se usa para enviar correos. Se reemplaza por el requisito que faltaba: HTTPS entre el navegador y el servidor (las cookies del JWT ya exigen HTTPS con `JWT_AUTH_SECURE`). Se conserva el número para no renumerar los RNF siguientes. El cifrado en reposo sigue en el RNF #2, pendiente para producción.
+- **RNF #13.** Suma la inyección de instrucciones en el chatbot, que ningún RNF cubría. Ya está implementada: el prompt trata como datos los resultados de las tools y las reseñas delimitadas, y las tools solo leen.
+
+Archivos: `docs/02_Especificación de Requerimientos.md`
+
+---
+
+### 16/12/2026 — Repaso de los CU del chatbot (doc 02)
+
+Repaso del CU-013, el CU-014 y el CU-018 contra el código. Cambios en términos del dominio:
+
+- **CU-013, 5.B (respuesta en curso).** Decía que el sistema rechaza la consulta y pide esperar, pero en el mismo panel eso no pasa: mientras hay una respuesta, el botón de enviar pasa a ser «Cancelar» y Enter no envía (`ChatInput.tsx`). El rechazo existe para otra pestaña o dispositivo: el candado por chat (`limites.py`) responde 409 (Conflict) con `chat_request_in_progress` y el panel muestra el aviso. El flujo se separó en 5.B.1 (panel) y 5.B.2 (otra pestaña).
+- **CU-013, idioma.** «Si no puede identificarlo» no explicaba por qué un mensaje en portugués recibe respuesta en español. El detector (`idioma.py`) solo reconoce español e inglés; cualquier otro idioma, o un mensaje demasiado corto, cae al idioma activo, que para el chatbot (siempre con sesión) es el de la cuenta (`idioma_efectivo`). El texto ahora lo dice.
+- **CU-018, anonimización.** La redacción mezclaba «perfil» con los textos del usuario. El contexto que recibe el modelo no lleva nombre ni correo; lo que se anonimiza son los textos que escribió el usuario, con dos niveles (`anonimizar.py`): estricto en reseñas y nombres de listas, y de conversación en el chat, donde un nombre suelto queda para poder buscar a una persona del cine que se llama igual. Limitaciones conocidas, sin cambios: un nombre suelto en el chat llega al proveedor, y solo se reconocen los datos de la cuenta y el formato de correo (no teléfonos, direcciones ni datos de terceros).
+
+Archivos: `docs/02_Especificación de Requerimientos.md`
 
 ---
 
@@ -1191,6 +1215,19 @@ Pasada sobre los hallazgos de la medición del piso de nota (38 consultas por pi
 Corrida final, con el piso en 6 y 45 consultas: 44 de 45 casos del set dorado en verde, 3,3 s de promedio, sin marcado filtrado. El rojo es `sin_filtros_de_mas`: el modelo agrega `tipo: "movie"` en 2 de 8 repeticiones de «Quiero ver algo de terror». Es variación del modelo y no lo causa este cambio; queda para el repaso de flujos.
 
 Archivos: `backend/chatbot/tools/busqueda.py`, `tools/esquemas.py`, `prompts.py`, `orquestador.py`, `tests_tools.py`, `tests_orquestador.py`, `backend/filmai/settings.py`, `openspec/specs/chat-api/spec.md`
+
+---
+
+### 16/12/2026 — Chatbot: un título con su año también fuerza la búsqueda
+
+En el repaso del CU-013, tres pedidos seguidos («Me dê filmes/séries da Marvel» y dos de acción) salieron sin tarjetas. El log mostraba `tools=ninguna` y `reintento_forzado=no`: el modelo recomendó de memoria, con «Título (año)» en texto plano, y la búsqueda forzada no se activó porque solo miraba un `[[n]]` inventado o una negrita.
+
+- **Causa: el historial, no el idioma.** Reproducido con `chatear --golden` y la misma conversación: con el historial, Marvel falló 2 de 2 (en portugués y en español; en español además lo rechazó); sin historial, 6 de 6 bien, en portugués incluido. `_historial` le saca las negritas a las respuestas guardadas del asistente, así que el modelo ve sus recomendaciones anteriores como «Título (año): sinopsis» en texto plano y las imita sin buscar. Es el mismo efecto de imitación que se registró el 13/11/2026 con los rechazos.
+- **Arreglo: la red de seguridad.** `recomienda_sin_buscar` también cuenta como recomendación un título seguido de su año (`_TITULO_CON_ANIO`: `(2008)`, `(2024–)`, `(2004-2010)`), fuera de los `[[n]]`. El prompt ya prohíbe escribir el año de un título (lo agrega el filtro de marcadores) y pide buscar incluso para dar un dato, así que en una vuelta sin búsquedas el año es una falta. Si salta de más, cuesta un reintento, uno por turno como máximo. Con el cambio, la misma conversación dio 8 de 8 casos con búsqueda y tarjetas.
+- **Lo que no cubre.** Una recomendación de memoria sin año ni negrita, y un rechazo indebido como el de Marvel en español. La causa de fondo (cómo ve el modelo su historial) queda abierta: cambiarla toca todos los turnos con historial y hay que medirla aparte con el set dorado.
+- **Set dorado.** Suma `marvel_tras_lista_plana` (25 casos, el tope del test). Set completo con el cambio, antes de sumarlo: 23 de 24. El rojo, `sin_filtros_de_mas`, es la variación conocida del modelo (agrega `tipo`) y no pasó por el reintento. El caso nuevo, 2 de 2 en ok.
+
+Archivos: `backend/chatbot/marcadores.py`, `backend/chatbot/tests_marcadores.py`, `backend/chatbot/golden.yaml`
 
 ---
 
